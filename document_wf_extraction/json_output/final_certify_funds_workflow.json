@@ -1,0 +1,109 @@
+{
+  "id": "f2b73cb1-fbae-4c4b-b48b-1a39982cffa8",
+  "name": "Certify Funds",
+  "description": "Process for certifying and validating available funds before equipment purchase authorization.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "96eec9af-8593-412c-8d28-7b56bf4137ed": {
+      "id": "96eec9af-8593-412c-8d28-7b56bf4137ed",
+      "data": {
+        "type": "Start",
+        "name": "Notify FCO",
+        "description": "Funds Certifying Official is notified by PROCURE and calls up approved EPR."
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "68634960-b420-4568-b0e4-228284be3381": {
+      "id": "68634960-b420-4568-b0e4-228284be3381",
+      "data": {
+        "type": "General",
+        "name": "Determine Fund Availability",
+        "description": "FCO determines if sufficient funds are available for commitment using DBEX system."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8451dba8-e3ff-4798-93a6-182a3daf22cd": {
+      "id": "8451dba8-e3ff-4798-93a6-182a3daf22cd",
+      "data": {
+        "type": "General",
+        "name": "Verify Funds Citation",
+        "description": "FCO verifies the funds citation and checks if sufficient funds are available."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "882cea7e-8581-4882-8306-b2c194d500a6": {
+      "id": "882cea7e-8581-4882-8306-b2c194d500a6",
+      "data": {
+        "type": "General",
+        "name": "Certify Funds",
+        "description": "FCO electronically certifies funds for the EPR in PROCURE system if available."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "45acd596-c692-4cae-b20a-e434af8c84c5": {
+      "id": "45acd596-c692-4cae-b20a-e434af8c84c5",
+      "data": {
+        "type": "General",
+        "name": "Create Commitment Transaction",
+        "description": "PROCURE creates a commitment transaction that is transmitted to DBEX system."
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "96eec9af-8593-412c-8d28-7b56bf4137ed",
+        "branchType": "output",
+        "branchId": "96eec9af-8593-412c-8d28-7b56bf4137ed-output"
+      },
+      "target": {
+        "taskId": "68634960-b420-4568-b0e4-228284be3381",
+        "branchType": "input",
+        "branchId": "68634960-b420-4568-b0e4-228284be3381-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "68634960-b420-4568-b0e4-228284be3381",
+        "branchType": "output",
+        "branchId": "68634960-b420-4568-b0e4-228284be3381-output"
+      },
+      "target": {
+        "taskId": "8451dba8-e3ff-4798-93a6-182a3daf22cd",
+        "branchType": "input",
+        "branchId": "8451dba8-e3ff-4798-93a6-182a3daf22cd-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8451dba8-e3ff-4798-93a6-182a3daf22cd",
+        "branchType": "output",
+        "branchId": "8451dba8-e3ff-4798-93a6-182a3daf22cd-output"
+      },
+      "target": {
+        "taskId": "882cea7e-8581-4882-8306-b2c194d500a6",
+        "branchType": "input",
+        "branchId": "882cea7e-8581-4882-8306-b2c194d500a6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "882cea7e-8581-4882-8306-b2c194d500a6",
+        "branchType": "output",
+        "branchId": "882cea7e-8581-4882-8306-b2c194d500a6-output"
+      },
+      "target": {
+        "taskId": "45acd596-c692-4cae-b20a-e434af8c84c5",
+        "branchType": "input",
+        "branchId": "45acd596-c692-4cae-b20a-e434af8c84c5-input"
+      }
+    }
+  ]
+}

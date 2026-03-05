@@ -1,0 +1,204 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-02-26 12:03:33
+PDF: Business-Process-Analysis-Workflow-Template
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 6
+Final workflows: 3
+Duplicates removed: 3
+Duplicate groups: 2
+LLM Summary: Identified two groups of duplicate workflows. The first group includes three workflows describing the PBHCI referral intake and screening process, with the text-based workflow selected as the best version. The second group includes two workflows describing the patient intake process for warm transfer, with the diagram-based workflow selected as the best version due to its potentially better detail despite fewer steps.
+
+Tokens used: 1887 input, 371 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 3 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: All three describe the PBHCI referral intake and screening process. Workflow #0 is text-based (11 steps), Workflow #2 is diagram (9 steps), Workflow #4 is diagram (13 steps). Text workflow #0 has 18% more steps than diagram #2, and 17% less steps than diagram #4. Since differences are <20%, selecting TEXT version #0 (more detailed text).
+
+✓ KEPT - Workflow #0
+  Name: PBHCI referral intake and screening process
+  Source: text
+  Pages: 8-16
+  Steps: 11
+  Description: This workflow outlines the process for handling new referrals to PBHCI (HMBA) services, including patient contact, screening, eligibility determinatio...
+
+✗ REMOVED - Workflow #2
+  Name: PBHCI Patient Screening
+  Source: diagram
+  Pages: N/A
+  Steps: 9
+  Description: This workflow manages the process of screening patients for PBHCI (Primary and Behavioral Health Care Integration) eligibility, from initial patient i...
+
+✗ REMOVED - Workflow #4
+  Name: PBHCI Patient Screening Referral
+  Source: diagram
+  Pages: N/A
+  Steps: 13
+  Description: This workflow manages the process of referring patients to Primary and Behavioral Health Care Integration (PBHCI) screening, from initial interest ass...
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 2: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.9
+Reason: Both describe the patient intake process for warm transfer. Workflow #3 is text-based (26 steps), Workflow #5 is diagram (13 steps). Text workflow #3 has 100% more steps than diagram #5. Since difference is >=30%, selecting diagram #5 as it may be significantly better detailed.
+
+✗ REMOVED - Workflow #3
+  Name: New Patient Central Intake
+  Source: diagram
+  Pages: N/A
+  Steps: 26
+  Description: This workflow manages the complete patient intake process from initial PCP referral through eligibility verification, screening, assessment, treatment...
+
+✓ KEPT - Workflow #5
+  Name: Patient Warm Transfer Intake
+  Source: diagram
+  Pages: N/A
+  Steps: 13
+  Description: This workflow manages the patient intake process when a warm transfer is accepted, including collecting patient information (NOMs, vitals, samples), r...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: PBHCI referral intake and screening process
+Source: text
+Pages: 8-16
+Steps: 11
+Description: This workflow outlines the process for handling new referrals to PBHCI (HMBA) services, including patient contact, screening, eligibility determination, and warm transfer procedures.
+
+First 3 steps:
+  1. Evaluate patient interest and initiate referral
+  2. Contact patient for appointment scheduling
+  3. Conduct initial screening assessment
+  ... and 8 more steps
+
+
+✓ KEPT - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Facilitated workflow development process
+Source: text
+Pages: 21-24
+Steps: 7
+Description: This workflow outlines the collaborative process for creating optimized business process narratives through structured facilitation and stakeholder engagement.
+
+First 3 steps:
+  1. Establish facilitation protocol guidelines
+  2. Ensure decision-maker participation
+  3. Gather organizational input sources
+  ... and 4 more steps
+
+
+✗ REMOVED - Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: PBHCI Patient Screening
+Source: diagram
+Pages: N/A
+Steps: 9
+Description: This workflow manages the process of screening patients for PBHCI (Primary and Behavioral Health Care Integration) eligibility, from initial patient interest through contact attempts, appointment scheduling, screening completion, and transfer to care management for eligible patients.
+
+First 3 steps:
+  1. Patient interested?
+  2. Document for follow up
+  3. Refer to PBHCI for screening
+  ... and 6 more steps
+
+
+✗ REMOVED - Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: New Patient Central Intake
+Source: diagram
+Pages: N/A
+Steps: 26
+Description: This workflow manages the complete patient intake process from initial PCP referral through eligibility verification, screening, assessment, treatment planning, and appointment scheduling. It includes decision points for determining appropriate services and pathways leading to either ongoing appointment series or discharge back to the referring provider.
+
+First 3 steps:
+  1. PCP REFERRAL
+  2. REFERRAL
+  3. PATIENT
+  ... and 23 more steps
+
+
+✗ REMOVED - Workflow #4
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: PBHCI Patient Screening Referral
+Source: diagram
+Pages: N/A
+Steps: 13
+Description: This workflow manages the process of referring patients to Primary and Behavioral Health Care Integration (PBHCI) screening, from initial interest assessment through eligibility determination and transfer to care management. It includes decision points for patient contact, appointment attendance, and eligibility status with corresponding sub-workflows for each outcome.
+
+First 3 steps:
+  1. Patient interested?
+  2. Document for follow up
+  3. Refer to PBHCI for screening
+  ... and 10 more steps
+
+
+✓ KEPT - Workflow #5
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Patient Warm Transfer Intake
+Source: diagram
+Pages: N/A
+Steps: 13
+Description: This workflow manages the patient intake process when a warm transfer is accepted, including collecting patient information (NOMs, vitals, samples), referring to primary care, and handling patient appointments. If the warm transfer is declined, it routes to an alternative no warm transfer workflow.
+
+First 3 steps:
+  1. Accept Warm Transfer?
+  1. -5 days
+  2. See No Warm Transfer Workflow
+  ... and 10 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: PBHCI referral intake and screening process
+Source: text
+Pages: 8-16
+Steps: 11
+Description: This workflow outlines the process for handling new referrals to PBHCI (HMBA) services, including patient contact, screening, eligibility determination, and warm transfer procedures.
+
+
+Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Facilitated workflow development process
+Source: text
+Pages: 21-24
+Steps: 7
+Description: This workflow outlines the collaborative process for creating optimized business process narratives through structured facilitation and stakeholder engagement.
+
+
+Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Patient Warm Transfer Intake
+Source: diagram
+Pages: N/A
+Steps: 13
+Description: This workflow manages the patient intake process when a warm transfer is accepted, including collecting patient information (NOMs, vitals, samples), referring to primary care, and handling patient appointments. If the warm transfer is declined, it routes to an alternative no warm transfer workflow.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

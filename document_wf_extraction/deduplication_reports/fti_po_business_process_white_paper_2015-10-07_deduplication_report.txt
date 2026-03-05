@@ -1,0 +1,98 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-02-27 14:58:31
+PDF: fti_po_business_process_white_paper_2015-10-07
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 2
+Final workflows: 1
+Duplicates removed: 1
+Duplicate groups: 1
+LLM Summary: One duplicate group was identified, consisting of Workflows #0 and #1, which describe the same procurement process. Workflow #1 was selected as the best version due to its completeness and additional details.
+
+Tokens used: 1156 input, 252 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.9
+Reason: Workflows #0 and #1 describe the same business process of procuring telecommunications services from an FTI vendor. Workflow #0 is text-based with 7 steps, while Workflow #1 is diagram-based with 12 steps. The step count difference is ((12-7)/7) * 100 = 71%, which is greater than 30%. However, Workflow #1 contains more detailed steps, including funding and status tracking, which are not present in Workflow #0. Therefore, Workflow #1 is selected as the best version.
+
+✗ REMOVED - Workflow #0
+  Name: Full Telecommunications Service Procurement Workflow
+  Source: text
+  Pages: 3-6
+  Steps: 7
+  Description: This workflow outlines the complete process for procuring telecommunications services from the FTI Vendor, starting with requirement formulation throu...
+
+✓ KEPT - Workflow #1
+  Name: FTI Vendor Service Procurement
+  Source: diagram
+  Pages: N/A
+  Steps: 12
+  Description: This workflow manages the end-to-end process of procuring services from an FTI vendor through an Interagency Data Base (IDB). It covers requirements d...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✗ REMOVED - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Full Telecommunications Service Procurement Workflow
+Source: text
+Pages: 3-6
+Steps: 7
+Description: This workflow outlines the complete process for procuring telecommunications services from the FTI Vendor, starting with requirement formulation through to invoice validation. It includes customer engagement, quote generation, order placement, service implementation, and financial validation steps.
+
+First 3 steps:
+  1. Formulate Telecommunications Service Requirements
+  2. Convey Requirements to Implementation Database
+  3. Generate Vendor Quote Request
+  ... and 4 more steps
+
+
+✓ KEPT - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: FTI Vendor Service Procurement
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow manages the end-to-end process of procuring services from an FTI vendor through an Interagency Data Base (IDB). It covers requirements definition, cost estimation, vendor quoting, funding allocation, service implementation, and financial tracking until final invoicing and acceptance.
+
+First 3 steps:
+  1. Requirements Definition
+  2. Generate Cost Estimate
+  3. Alternatives Analysis
+  ... and 9 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: FTI Vendor Service Procurement
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow manages the end-to-end process of procuring services from an FTI vendor through an Interagency Data Base (IDB). It covers requirements definition, cost estimation, vendor quoting, funding allocation, service implementation, and financial tracking until final invoicing and acceptance.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

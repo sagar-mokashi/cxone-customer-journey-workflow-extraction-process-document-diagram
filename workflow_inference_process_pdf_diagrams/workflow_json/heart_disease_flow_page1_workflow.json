@@ -1,0 +1,273 @@
+{
+  "id": "0a0e4b72-65fb-497a-be9d-5c40b9ddb29a",
+  "name": "Cardiac Patient Care Pathway",
+  "description": "This workflow manages the complete care pathway for patients with suspected myocardial infarction (MI), from emergency triage through acute treatment, evaluation, potential revascularization procedures, and ongoing ambulatory care and rehabilitation.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "034cbc94-7ef9-434e-a741-f8b7ecefc4ca": {
+      "id": "034cbc94-7ef9-434e-a741-f8b7ecefc4ca",
+      "data": {
+        "type": "Start",
+        "name": "Patient has acute symptoms",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "f885afb5-ecdb-44f2-9d68-7c5220d531d2": {
+      "id": "f885afb5-ecdb-44f2-9d68-7c5220d531d2",
+      "data": {
+        "type": "Decision",
+        "name": "Triage in ER: Evidence of MI?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"38c47fd2-f910-4353-b101-516a0e1318b1\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"0e797f71-72fb-4950-b611-bfb0952065b6\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ea28791e-1524-4d8d-8cf3-a6caea0c4572": {
+      "id": "ea28791e-1524-4d8d-8cf3-a6caea0c4572",
+      "data": {
+        "type": "General",
+        "name": "Early anti-ischemia/infarction therapy",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "679b7779-d693-4ebe-9a7f-b0c49e7f9ef4": {
+      "id": "679b7779-d693-4ebe-9a7f-b0c49e7f9ef4",
+      "data": {
+        "type": "General",
+        "name": "Inpatient evaluation and therapy",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9c039ab6-b8b3-4012-ab07-73036069ac71": {
+      "id": "9c039ab6-b8b3-4012-ab07-73036069ac71",
+      "data": {
+        "type": "Decision",
+        "name": "Invasive evaluation done?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"3cde8c78-c636-44bd-8326-098c815c6a21\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"1a3e7700-44e6-4419-aa57-11bb1786a026\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "67499918-0f04-40a2-ad93-e6f1f14ff689": {
+      "id": "67499918-0f04-40a2-ad93-e6f1f14ff689",
+      "data": {
+        "type": "General",
+        "name": "Ambulatory care: Rehab and follow-up",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "90a7f588-59fb-47ee-a6a0-f98e15577d97": {
+      "id": "90a7f588-59fb-47ee-a6a0-f98e15577d97",
+      "data": {
+        "type": "General",
+        "name": "Ambulatory care: Initial evaluation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d8469b33-28e5-4ed5-9b42-d57523d1cfad": {
+      "id": "d8469b33-28e5-4ed5-9b42-d57523d1cfad",
+      "data": {
+        "type": "Decision",
+        "name": "Procedure indicated?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"e4d21ad5-653d-4331-a033-ce27729b2ccd\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"f661b5c1-ec45-44b9-9b36-845a2b00f8b8\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "017d436a-547f-4859-9254-652905f4cb38": {
+      "id": "017d436a-547f-4859-9254-652905f4cb38",
+      "data": {
+        "type": "General",
+        "name": "Ambulatory care: Follow-up care",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3a0f63e7-295a-4763-be00-796fa342afef": {
+      "id": "3a0f63e7-295a-4763-be00-796fa342afef",
+      "data": {
+        "type": "General",
+        "name": "Revascularization procedure",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "034cbc94-7ef9-434e-a741-f8b7ecefc4ca",
+        "branchType": "output",
+        "branchId": "034cbc94-7ef9-434e-a741-f8b7ecefc4ca-output"
+      },
+      "target": {
+        "taskId": "f885afb5-ecdb-44f2-9d68-7c5220d531d2",
+        "branchType": "input",
+        "branchId": "f885afb5-ecdb-44f2-9d68-7c5220d531d2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "38c47fd2-f910-4353-b101-516a0e1318b1",
+        "branchType": "output",
+        "branchId": "38c47fd2-f910-4353-b101-516a0e1318b1-output"
+      },
+      "target": {
+        "taskId": "ea28791e-1524-4d8d-8cf3-a6caea0c4572",
+        "branchType": "input",
+        "branchId": "ea28791e-1524-4d8d-8cf3-a6caea0c4572-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ea28791e-1524-4d8d-8cf3-a6caea0c4572",
+        "branchType": "output",
+        "branchId": "ea28791e-1524-4d8d-8cf3-a6caea0c4572-output"
+      },
+      "target": {
+        "taskId": "679b7779-d693-4ebe-9a7f-b0c49e7f9ef4",
+        "branchType": "input",
+        "branchId": "679b7779-d693-4ebe-9a7f-b0c49e7f9ef4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "679b7779-d693-4ebe-9a7f-b0c49e7f9ef4",
+        "branchType": "output",
+        "branchId": "679b7779-d693-4ebe-9a7f-b0c49e7f9ef4-output"
+      },
+      "target": {
+        "taskId": "9c039ab6-b8b3-4012-ab07-73036069ac71",
+        "branchType": "input",
+        "branchId": "9c039ab6-b8b3-4012-ab07-73036069ac71-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3cde8c78-c636-44bd-8326-098c815c6a21",
+        "branchType": "output",
+        "branchId": "3cde8c78-c636-44bd-8326-098c815c6a21-output"
+      },
+      "target": {
+        "taskId": "67499918-0f04-40a2-ad93-e6f1f14ff689",
+        "branchType": "input",
+        "branchId": "67499918-0f04-40a2-ad93-e6f1f14ff689-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0e797f71-72fb-4950-b611-bfb0952065b6",
+        "branchType": "output",
+        "branchId": "0e797f71-72fb-4950-b611-bfb0952065b6-output"
+      },
+      "target": {
+        "taskId": "90a7f588-59fb-47ee-a6a0-f98e15577d97",
+        "branchType": "input",
+        "branchId": "90a7f588-59fb-47ee-a6a0-f98e15577d97-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1a3e7700-44e6-4419-aa57-11bb1786a026",
+        "branchType": "output",
+        "branchId": "1a3e7700-44e6-4419-aa57-11bb1786a026-output"
+      },
+      "target": {
+        "taskId": "d8469b33-28e5-4ed5-9b42-d57523d1cfad",
+        "branchType": "input",
+        "branchId": "d8469b33-28e5-4ed5-9b42-d57523d1cfad-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e4d21ad5-653d-4331-a033-ce27729b2ccd",
+        "branchType": "output",
+        "branchId": "e4d21ad5-653d-4331-a033-ce27729b2ccd-output"
+      },
+      "target": {
+        "taskId": "67499918-0f04-40a2-ad93-e6f1f14ff689",
+        "branchType": "input",
+        "branchId": "67499918-0f04-40a2-ad93-e6f1f14ff689-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f661b5c1-ec45-44b9-9b36-845a2b00f8b8",
+        "branchType": "output",
+        "branchId": "f661b5c1-ec45-44b9-9b36-845a2b00f8b8-output"
+      },
+      "target": {
+        "taskId": "3a0f63e7-295a-4763-be00-796fa342afef",
+        "branchType": "input",
+        "branchId": "3a0f63e7-295a-4763-be00-796fa342afef-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "90a7f588-59fb-47ee-a6a0-f98e15577d97",
+        "branchType": "output",
+        "branchId": "90a7f588-59fb-47ee-a6a0-f98e15577d97-output"
+      },
+      "target": {
+        "taskId": "017d436a-547f-4859-9254-652905f4cb38",
+        "branchType": "input",
+        "branchId": "017d436a-547f-4859-9254-652905f4cb38-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3a0f63e7-295a-4763-be00-796fa342afef",
+        "branchType": "output",
+        "branchId": "3a0f63e7-295a-4763-be00-796fa342afef-output"
+      },
+      "target": {
+        "taskId": "67499918-0f04-40a2-ad93-e6f1f14ff689",
+        "branchType": "input",
+        "branchId": "67499918-0f04-40a2-ad93-e6f1f14ff689-input"
+      }
+    }
+  ]
+}

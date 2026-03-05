@@ -1,0 +1,574 @@
+{
+  "pdf_name": "PDG02_Documents_and_Records_Process_Description",
+  "total_workflows": 6,
+  "workflows": [
+    {
+      "workflow_name": "Document Control and Records Management Process",
+      "description": "This workflow outlines the comprehensive process for managing documents and records within nuclear facilities, ensuring compliance with regulatory standards and maintaining long-term evidence of activities.",
+      "source": "text",
+      "workflow_type": "sequential",
+      "confidence_score": 0.95,
+      "section_indicator": "3.0",
+      "pdf_page_range": "11-20",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Receive New or Revised Document/Record",
+          "step_type": "start",
+          "description": "Receiving encompasses the identification and classification of documents. It includes receiving the information from the originator, ensuring that quality standards are used, and using a document management system to index and store the information.",
+          "page_reference": "Page 16",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Store Document/Record",
+          "step_type": "general",
+          "description": "Storing considers the identification of the media, storage location, placement, maintenance, and protection of information. This step ensures that documents and records are properly stored and maintained.",
+          "page_reference": "Page 16",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Retrieve Document/Record",
+          "step_type": "general",
+          "description": "Retrieval involves accessing the information stored, but may include an established set of access restrictions to determine whether the information can be removed, reproduced, or viewed.",
+          "page_reference": "Page 16",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Distribute Document/Record",
+          "step_type": "general",
+          "description": "Controlled documents are distributed in accordance with established lists or otherwise made available at the location where the activity is performed. Generally, records are not distributed, but may be to facilitate retrieval.",
+          "page_reference": "Page 16",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Destroy Document/Record",
+          "step_type": "end",
+          "description": "Information may be purged based on business, legal, and regulatory requirements in accordance with an approved process. This step ensures that documents and records are destroyed when no longer needed.",
+          "page_reference": "Page 16",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Nuclear Plant Operations Management",
+      "description": "This workflow manages the core processes of a nuclear power plant to produce electricity, coordinating work management, plant operations, engineering, materials, fuel management, and support services. The process hierarchy breaks down from 9 main processes into 46 subprocesses, activities, and tasks to ensure safe and efficient electricity production.",
+      "source": "diagram",
+      "source_image": "page_8_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[\"EUCG Code | 9 Processes\"]\n    B[\"EUCG Code | 46 Subprocesses\"]\n    C[\"Activity level\"]\n    D[\"Task\"]\n    E[\"Electricity Production\"]\n    F[\"Operate Plant\"]\n    G[\"Design Engineering / Configuration Management\"]\n    H[\"Work Management\"]\n    I[\"Plant Engineering / Equipment Reliability\"]\n    J[\"Materials & Services\"]\n    K[\"Support Services\"]\n    L[\"Loss Prevention\"]\n    M[\"Training\"]\n    N[\"Nuclear Fuel\"]\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> C\n    F --> E\n    G --> H\n    H --> I\n    H --> F\n    H --> J\n    J --> H\n    K --> G\n    K --> J\n    N --> I\n    N --> J",
+      "mermaid_file": "page_8_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "EUCG Code | 9 Processes",
+          "step_type": "general",
+          "description": "EUCG Code | 9 Processes",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "EUCG Code | 46 Subprocesses",
+          "step_type": "general",
+          "description": "EUCG Code | 46 Subprocesses",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Activity level",
+          "step_type": "general",
+          "description": "Activity level",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Task",
+          "step_type": "general",
+          "description": "Task",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 5,
+          "step_name": "Electricity Production",
+          "step_type": "general",
+          "description": "Electricity Production",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 6,
+          "step_name": "Operate Plant",
+          "step_type": "general",
+          "description": "Operate Plant",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 7,
+          "step_name": "Design Engineering / Configuration Management",
+          "step_type": "general",
+          "description": "Design Engineering / Configuration Management",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Work Management",
+          "step_type": "decision",
+          "description": "Work Management",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 9,
+            "Branch 2": 6,
+            "Branch 3": 10
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Plant Engineering / Equipment Reliability",
+          "step_type": "general",
+          "description": "Plant Engineering / Equipment Reliability",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 10,
+          "step_name": "Materials & Services",
+          "step_type": "general",
+          "description": "Materials & Services",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 11,
+          "step_name": "Support Services",
+          "step_type": "decision",
+          "description": "Support Services",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 7,
+            "Branch 2": 10
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Loss Prevention",
+          "step_type": "general",
+          "description": "Loss Prevention",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 13,
+          "step_name": "Training",
+          "step_type": "general",
+          "description": "Training",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 14,
+          "step_name": "Nuclear Fuel",
+          "step_type": "decision",
+          "description": "Nuclear Fuel",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 9,
+            "Branch 2": 10
+          }
+        }
+      ]
+    },
+    {
+      "workflow_name": "Records Management Process",
+      "description": "This workflow manages the complete lifecycle of organizational records from receipt and verification through storage, maintenance, retrieval, and eventual destruction. It ensures proper handling, indexing, storage, and compliant disposal of both physical and electronic records.",
+      "source": "diagram",
+      "source_image": "page_16_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((\"From OR and DC\"))\n    B[\"RM1.1-Verify quality\"]\n    C[\"RM1.2-Index and transform record, if needed\"]\n    D[\"RM2.1-Store hard copy/electronic record\"]\n    E[\"RM2.2-Declare record\"]\n    F[\"RM2.3-Distribute to retrieval locations\"]\n    G[\"RM2.4-Maintain storage location\"]\n    H[\"RM2.5-Assess storage maintenance\"]\n    I([\"Waste\"])\n    J[\"RM2.6-Migrate to new medium\"]\n    K[\"RM3.1-View and verify\"]\n    L[\"RM3.2-Reproduce/ export\"]\n    M[\"RM4.1-Identify records to be destroyed\"]\n    N[\"RM4.2-Determine if records are on legal hold\"]\n    O[\"RM4.3-Communicate intent to destroy\"]\n    P[\"RM4.5-Receive confirmation\"]\n    Q[\"RM4.6-Determine method of destruction\"]\n    R[\"RM4.7-Perform destruction\"]\n    S[\"RM4.4-Originator destroys local copies\"]\n    T[\"RM4.8-Document the destruction\"]\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    E --> G\n    G --> H\n    H --> I\n    H --> J\n    K --> L\n    K --> M\n    M --> N\n    N --> O\n    O --> P\n    O --> S\n    P --> Q\n    Q --> R\n    R --> T",
+      "mermaid_file": "page_16_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "From OR and DC",
+          "step_type": "general",
+          "description": "From OR and DC",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "RM1.1-Verify quality",
+          "step_type": "general",
+          "description": "RM1.1-Verify quality",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "RM1.2-Index and transform record, if needed",
+          "step_type": "general",
+          "description": "RM1.2-Index and transform record, if needed",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "RM2.1-Store hard copy/electronic record",
+          "step_type": "general",
+          "description": "RM2.1-Store hard copy/electronic record",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "RM2.2-Declare record",
+          "step_type": "decision",
+          "description": "RM2.2-Declare record",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 6,
+            "Branch 2": 7
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "RM2.3-Distribute to retrieval locations",
+          "step_type": "general",
+          "description": "RM2.3-Distribute to retrieval locations",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "RM2.4-Maintain storage location",
+          "step_type": "general",
+          "description": "RM2.4-Maintain storage location",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "RM2.5-Assess storage maintenance",
+          "step_type": "decision",
+          "description": "RM2.5-Assess storage maintenance",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 9,
+            "Branch 2": 10
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Waste",
+          "step_type": "general",
+          "description": "Waste",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 10,
+          "step_name": "RM2.6-Migrate to new medium",
+          "step_type": "general",
+          "description": "RM2.6-Migrate to new medium",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "RM3.1-View and verify",
+          "step_type": "decision",
+          "description": "RM3.1-View and verify",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 12,
+            "Branch 2": 13
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "RM3.2-Reproduce/ export",
+          "step_type": "general",
+          "description": "RM3.2-Reproduce/ export",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 13,
+          "step_name": "RM4.1-Identify records to be destroyed",
+          "step_type": "general",
+          "description": "RM4.1-Identify records to be destroyed",
+          "page_reference": "Diagram",
+          "next_steps": 14
+        },
+        {
+          "step_number": 14,
+          "step_name": "RM4.2-Determine if records are on legal hold",
+          "step_type": "general",
+          "description": "RM4.2-Determine if records are on legal hold",
+          "page_reference": "Diagram",
+          "next_steps": 15
+        },
+        {
+          "step_number": 15,
+          "step_name": "RM4.3-Communicate intent to destroy",
+          "step_type": "decision",
+          "description": "RM4.3-Communicate intent to destroy",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 16,
+            "Branch 2": 19
+          }
+        },
+        {
+          "step_number": 16,
+          "step_name": "RM4.5-Receive confirmation",
+          "step_type": "general",
+          "description": "RM4.5-Receive confirmation",
+          "page_reference": "Diagram",
+          "next_steps": 17
+        },
+        {
+          "step_number": 17,
+          "step_name": "RM4.6-Determine method of destruction",
+          "step_type": "general",
+          "description": "RM4.6-Determine method of destruction",
+          "page_reference": "Diagram",
+          "next_steps": 18
+        },
+        {
+          "step_number": 18,
+          "step_name": "RM4.7-Perform destruction",
+          "step_type": "general",
+          "description": "RM4.7-Perform destruction",
+          "page_reference": "Diagram",
+          "next_steps": 20
+        },
+        {
+          "step_number": 19,
+          "step_name": "RM4.4-Originator destroys local copies",
+          "step_type": "general",
+          "description": "RM4.4-Originator destroys local copies",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 20,
+          "step_name": "RM4.8-Document the destruction",
+          "step_type": "general",
+          "description": "RM4.8-Document the destruction",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Document Control Management",
+      "description": "This workflow manages the processing, classification, and indexing of documents and records. It determines whether items are controlled documents requiring submission to Document Control or records requiring indexing, with transformation steps as needed.",
+      "source": "diagram",
+      "source_image": "page_18_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[OR2.2-Transform document, if needed]\n    B{OR3-Controlled document?}\n    C{OR3.1-Controlled document?}\n    D[OR3.2-Index document]\n    E[OR3.3-Submit to Document Control]\n    F[OR3.4-Index record]",
+      "mermaid_file": "page_18_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "OR2.2-Transform document, if needed",
+          "step_type": "general",
+          "description": "OR2.2-Transform document, if needed",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 2,
+          "step_name": "OR3-Controlled document?",
+          "step_type": "general",
+          "description": "OR3-Controlled document?",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 3,
+          "step_name": "OR3.1-Controlled document?",
+          "step_type": "general",
+          "description": "OR3.1-Controlled document?",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 4,
+          "step_name": "OR3.2-Index document",
+          "step_type": "general",
+          "description": "OR3.2-Index document",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 5,
+          "step_name": "OR3.3-Submit to Document Control",
+          "step_type": "general",
+          "description": "OR3.3-Submit to Document Control",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 6,
+          "step_name": "OR3.4-Index record",
+          "step_type": "general",
+          "description": "OR3.4-Index record",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Records Management Process",
+      "description": "This workflow manages the lifecycle of documents by updating their status, maintaining storage locations, assessing maintenance needs, and determining whether items qualify as records for transmission to Records Management or destruction.",
+      "source": "diagram",
+      "source_image": "page_20_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[\"DC2.2-Update status in index\"]\n    B[\"DC2.3-Maintain storage location\"]\n    C[\"DC2.4-Assess storage maintenance\"]\n    D{\"DC3-Is this a record?\"}\n    E{\"DC3.1-Is it defined as a record?\"}\n    F[\"DC3.2-Transmit file to Records Management\"]\n    G((\"DC3.3-File or destroy original\"))\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G",
+      "mermaid_file": "page_20_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "DC2.2-Update status in index",
+          "step_type": "general",
+          "description": "DC2.2-Update status in index",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "DC2.3-Maintain storage location",
+          "step_type": "general",
+          "description": "DC2.3-Maintain storage location",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "DC2.4-Assess storage maintenance",
+          "step_type": "general",
+          "description": "DC2.4-Assess storage maintenance",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "DC3-Is this a record?",
+          "step_type": "general",
+          "description": "DC3-Is this a record?",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "DC3.1-Is it defined as a record?",
+          "step_type": "general",
+          "description": "DC3.1-Is it defined as a record?",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "DC3.2-Transmit file to Records Management",
+          "step_type": "general",
+          "description": "DC3.2-Transmit file to Records Management",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "DC3.3-File or destroy original",
+          "step_type": "general",
+          "description": "DC3.3-File or destroy original",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Records Destruction Process",
+      "description": "This workflow manages the systematic identification, authorization, and destruction of records that have reached the end of their retention period. It ensures legal compliance, stakeholder notification, proper destruction methods, and complete documentation of the destruction process.",
+      "source": "diagram",
+      "source_image": "page_26_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[RM4.1-Identify records to be destroyed]\n    B[RM4.2-Determine if records are on legal hold]\n    C[RM4.3-Communicate intent to destroy]\n    D[RM4.4-Originator destroys local copies]\n    E[RM4.5-Receive confirmation]\n    F[RM4.6-Determine method of destruction]\n    G[RM4.7-Perform destruction]\n    H[RM4.8-Document the destruction]\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G --> H",
+      "mermaid_file": "page_26_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "RM4.1-Identify records to be destroyed",
+          "step_type": "general",
+          "description": "RM4.1-Identify records to be destroyed",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "RM4.2-Determine if records are on legal hold",
+          "step_type": "general",
+          "description": "RM4.2-Determine if records are on legal hold",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "RM4.3-Communicate intent to destroy",
+          "step_type": "general",
+          "description": "RM4.3-Communicate intent to destroy",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "RM4.4-Originator destroys local copies",
+          "step_type": "general",
+          "description": "RM4.4-Originator destroys local copies",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "RM4.5-Receive confirmation",
+          "step_type": "general",
+          "description": "RM4.5-Receive confirmation",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "RM4.6-Determine method of destruction",
+          "step_type": "general",
+          "description": "RM4.6-Determine method of destruction",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "RM4.7-Perform destruction",
+          "step_type": "general",
+          "description": "RM4.7-Perform destruction",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "RM4.8-Document the destruction",
+          "step_type": "general",
+          "description": "RM4.8-Document the destruction",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    }
+  ]
+}

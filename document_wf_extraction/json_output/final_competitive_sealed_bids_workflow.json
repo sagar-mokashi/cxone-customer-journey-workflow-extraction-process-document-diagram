@@ -1,0 +1,153 @@
+{
+  "id": "60998698-1702-4acd-adb7-0cffd550df05",
+  "name": "Competitive Sealed Bids",
+  "description": "Complete procurement workflow using competitive sealed bidding process, including invitation for bids, public notice, bid opening, evaluation, and award procedures.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "0f44a06e-4b91-4786-b208-e4dc830b1f14": {
+      "id": "0f44a06e-4b91-4786-b208-e4dc830b1f14",
+      "data": {
+        "type": "Start",
+        "name": "Determine Conditions for Use",
+        "description": "Contracts awarded by competitive sealed bidding after exemption from reverse auction approved per Section 3.106.22"
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "a171496d-d36e-469f-a723-911a56c1b299": {
+      "id": "a171496d-d36e-469f-a723-911a56c1b299",
+      "data": {
+        "type": "General",
+        "name": "Issue Invitation for Bids",
+        "description": "Invitation for Bids issued including purchase description and contractual terms and conditions"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c341a6be-2ae1-4a58-a910-ade10027df63": {
+      "id": "c341a6be-2ae1-4a58-a910-ade10027df63",
+      "data": {
+        "type": "General",
+        "name": "Provide Public Notice",
+        "description": "Public notice made when anticipated expenditure exceeds $50,000 in compliance with Section 31-7-13(c)"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9c68a4e3-2184-4812-8961-d67d969a725f": {
+      "id": "9c68a4e3-2184-4812-8961-d67d969a725f",
+      "data": {
+        "type": "General",
+        "name": "Open Bids Publicly",
+        "description": "Bids opened publicly with witnesses at designated time and place, names and amounts recorded"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c363aaa7-cdd2-4264-8816-9f588c4918c3": {
+      "id": "c363aaa7-cdd2-4264-8816-9f588c4918c3",
+      "data": {
+        "type": "General",
+        "name": "Accept and Evaluate Bids",
+        "description": "Bids unconditionally accepted without alteration and evaluated based on requirements in Invitation for Bids"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "69bc4c89-8c49-4f56-a96d-5fac3572fb43": {
+      "id": "69bc4c89-8c49-4f56-a96d-5fac3572fb43",
+      "data": {
+        "type": "General",
+        "name": "Correct or Withdraw Bids",
+        "description": "Correction or withdrawal of inadvertently erroneous bids permitted in accordance with regulations"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "60fd9273-b569-4739-a59b-b0c3594e7584": {
+      "id": "60fd9273-b569-4739-a59b-b0c3594e7584",
+      "data": {
+        "type": "General",
+        "name": "Award Contract",
+        "description": "Contract awarded with reasonable promptness by written notice to lowest responsible bidder"
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "0f44a06e-4b91-4786-b208-e4dc830b1f14",
+        "branchType": "output",
+        "branchId": "0f44a06e-4b91-4786-b208-e4dc830b1f14-output"
+      },
+      "target": {
+        "taskId": "a171496d-d36e-469f-a723-911a56c1b299",
+        "branchType": "input",
+        "branchId": "a171496d-d36e-469f-a723-911a56c1b299-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a171496d-d36e-469f-a723-911a56c1b299",
+        "branchType": "output",
+        "branchId": "a171496d-d36e-469f-a723-911a56c1b299-output"
+      },
+      "target": {
+        "taskId": "c341a6be-2ae1-4a58-a910-ade10027df63",
+        "branchType": "input",
+        "branchId": "c341a6be-2ae1-4a58-a910-ade10027df63-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c341a6be-2ae1-4a58-a910-ade10027df63",
+        "branchType": "output",
+        "branchId": "c341a6be-2ae1-4a58-a910-ade10027df63-output"
+      },
+      "target": {
+        "taskId": "9c68a4e3-2184-4812-8961-d67d969a725f",
+        "branchType": "input",
+        "branchId": "9c68a4e3-2184-4812-8961-d67d969a725f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9c68a4e3-2184-4812-8961-d67d969a725f",
+        "branchType": "output",
+        "branchId": "9c68a4e3-2184-4812-8961-d67d969a725f-output"
+      },
+      "target": {
+        "taskId": "c363aaa7-cdd2-4264-8816-9f588c4918c3",
+        "branchType": "input",
+        "branchId": "c363aaa7-cdd2-4264-8816-9f588c4918c3-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c363aaa7-cdd2-4264-8816-9f588c4918c3",
+        "branchType": "output",
+        "branchId": "c363aaa7-cdd2-4264-8816-9f588c4918c3-output"
+      },
+      "target": {
+        "taskId": "69bc4c89-8c49-4f56-a96d-5fac3572fb43",
+        "branchType": "input",
+        "branchId": "69bc4c89-8c49-4f56-a96d-5fac3572fb43-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "69bc4c89-8c49-4f56-a96d-5fac3572fb43",
+        "branchType": "output",
+        "branchId": "69bc4c89-8c49-4f56-a96d-5fac3572fb43-output"
+      },
+      "target": {
+        "taskId": "60fd9273-b569-4739-a59b-b0c3594e7584",
+        "branchType": "input",
+        "branchId": "60fd9273-b569-4739-a59b-b0c3594e7584-input"
+      }
+    }
+  ]
+}

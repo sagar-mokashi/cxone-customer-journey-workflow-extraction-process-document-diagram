@@ -1,0 +1,709 @@
+{
+  "id": "52dcd664-d95b-404e-a718-9b578bf93829",
+  "name": "Sales Opportunity Management Process",
+  "description": "This workflow manages the sales process from initial qualification through opportunity assessment, technical discovery, proposal presentation, and negotiation to final contract signature. It involves multiple organizational roles including Sales Development, Technical Sales, Account Management, and Partner/Services teams working together to qualify leads, demonstrate value, and close deals.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "ad7781a0-2c61-48f4-a0a7-6e852beca153": {
+      "id": "ad7781a0-2c61-48f4-a0a7-6e852beca153",
+      "data": {
+        "type": "Start",
+        "name": "Sales dev conducts initial qualification call",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "842c7564-f690-4c51-95d5-711f613fdab9": {
+      "id": "842c7564-f690-4c51-95d5-711f613fdab9",
+      "data": {
+        "type": "Decision",
+        "name": "Qualified",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Qualified\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"a7132427-305c-4c1c-be79-7d1b9a3aa10f\", \"BranchName\": \"Qualified\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"77b6bf1b-652b-4a8f-a57a-5e59fca41b50\", \"BranchName\": \"Not qualified\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5a33704f-32de-402d-9f8f-3c16faf33a55": {
+      "id": "5a33704f-32de-402d-9f8f-3c16faf33a55",
+      "data": {
+        "type": "General",
+        "name": "Sales dev sets lead status or archive & follow-up task if needed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fe217fc4-6aee-46b0-865a-c7cf464a1436": {
+      "id": "fe217fc4-6aee-46b0-865a-c7cf464a1436",
+      "data": {
+        "type": "General",
+        "name": "Sales dev: do AE qualification call",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a6922c39-e139-42aa-bb63-574fff8a4ded": {
+      "id": "a6922c39-e139-42aa-bb63-574fff8a4ded",
+      "data": {
+        "type": "General",
+        "name": "AE qualification/discovery call & evaluation plan",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f92074d1-5040-4527-b47e-d648d3862b95": {
+      "id": "f92074d1-5040-4527-b47e-d648d3862b95",
+      "data": {
+        "type": "Decision",
+        "name": "FIT?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"c1f4524a-e527-4855-bc7e-49c66ac64adf\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b7796a6b-b2c6-4820-8c70-b257f6b8cf65\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a": {
+      "id": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a",
+      "data": {
+        "type": "General",
+        "name": "AE&prospects determine next steps",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c93b208b-3b1f-4ea3-bdc0-8ca4e080f97b": {
+      "id": "c93b208b-3b1f-4ea3-bdc0-8ca4e080f97b",
+      "data": {
+        "type": "Decision",
+        "name": "Send followup material",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"6e85e181-c7c6-4f49-8e76-62585919439c\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b5982ee1-9efb-4a67-bf14-658136ea9a3a\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bdad47d8-9c92-440f-9f58-f9eeca063d6e": {
+      "id": "bdad47d8-9c92-440f-9f58-f9eeca063d6e",
+      "data": {
+        "type": "General",
+        "name": "AE Schedules & conducts followup",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "20d5e66f-9f49-409a-8ad3-35ab50523793": {
+      "id": "20d5e66f-9f49-409a-8ad3-35ab50523793",
+      "data": {
+        "type": "General",
+        "name": "AE assess opportunity",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6e47b98b-bec0-494f-a05d-df040069ab27": {
+      "id": "6e47b98b-bec0-494f-a05d-df040069ab27",
+      "data": {
+        "type": "General",
+        "name": "Discovery call with technical sales to determine functional fit",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "dd16f959-9b22-4bd6-ab09-377752df57d1": {
+      "id": "dd16f959-9b22-4bd6-ab09-377752df57d1",
+      "data": {
+        "type": "General",
+        "name": "Functional fit",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "061a2ffe-41ea-40f4-8e86-088b61e5ecfc": {
+      "id": "061a2ffe-41ea-40f4-8e86-088b61e5ecfc",
+      "data": {
+        "type": "General",
+        "name": "Customized project demonstration",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "517a8101-9156-4d3e-9ab0-36a929143cbb": {
+      "id": "517a8101-9156-4d3e-9ab0-36a929143cbb",
+      "data": {
+        "type": "General",
+        "name": "Send to group demonstration",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "57a64996-d399-4944-9019-f802c093535d": {
+      "id": "57a64996-d399-4944-9019-f802c093535d",
+      "data": {
+        "type": "Decision",
+        "name": "Needs more information",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"5f94a4f1-6158-4714-a8e7-292ddf1636b1\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"cc83376f-549a-47eb-bc3c-9be3d1fbbcdf\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "acdb5bec-3369-43fd-afe0-88a88647cb1b": {
+      "id": "acdb5bec-3369-43fd-afe0-88a88647cb1b",
+      "data": {
+        "type": "General",
+        "name": "AE marks opportunity closed lost",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "985455a6-e54b-44dd-b508-cddd92243f44": {
+      "id": "985455a6-e54b-44dd-b508-cddd92243f44",
+      "data": {
+        "type": "General",
+        "name": "Discuss implementation approach & pricing",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b8244323-79fb-424f-bec9-20bfa1fc59fe": {
+      "id": "b8244323-79fb-424f-bec9-20bfa1fc59fe",
+      "data": {
+        "type": "Decision",
+        "name": "Customer doesn't see business value",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Customer sees business value\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"92f700b9-8b41-44f5-9bea-4ecd5968d30c\", \"BranchName\": \"Customer sees business value\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"79506dcc-ea67-4ad1-824e-b4ed6c513faa\", \"BranchName\": \"Customer doesn't see business value\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "caa7acb0-de7b-4ece-b54e-f0227a8347b7": {
+      "id": "caa7acb0-de7b-4ece-b54e-f0227a8347b7",
+      "data": {
+        "type": "General",
+        "name": "AE marks opportunity closed lost",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "95abe2b0-e834-4834-8be4-d3fefb2b6149": {
+      "id": "95abe2b0-e834-4834-8be4-d3fefb2b6149",
+      "data": {
+        "type": "General",
+        "name": "Scoping call",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e54d9f41-eba7-47b8-912c-a546f89a9c91": {
+      "id": "e54d9f41-eba7-47b8-912c-a546f89a9c91",
+      "data": {
+        "type": "Decision",
+        "name": "Needs scoping?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"1242ee57-5047-46cf-b30e-68249373fcdf\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b6b460f9-2854-40fb-a003-2e3f5026e403": {
+      "id": "b6b460f9-2854-40fb-a003-2e3f5026e403",
+      "data": {
+        "type": "General",
+        "name": "Determine what is missing: value, ROI, terms etc",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "72db14ec-aa2e-4ab8-8a1e-669b4a6b507e": {
+      "id": "72db14ec-aa2e-4ab8-8a1e-669b4a6b507e",
+      "data": {
+        "type": "Decision",
+        "name": "Ready to sign?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"3357ed96-1346-486b-953b-9dc653aa4383\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"6598a99a-655d-4449-9b92-092240fea969\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "120e5310-50e8-40d1-b0a5-df05017c74af": {
+      "id": "120e5310-50e8-40d1-b0a5-df05017c74af",
+      "data": {
+        "type": "General",
+        "name": "Present proposal & finalize negotiation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3a34f0f0-1b74-40f6-938e-39ddd1a99aa5": {
+      "id": "3a34f0f0-1b74-40f6-938e-39ddd1a99aa5",
+      "data": {
+        "type": "General",
+        "name": "Prepare quote for signature",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9b1a2752-090a-4ea9-8b57-6306af7dbb9e": {
+      "id": "9b1a2752-090a-4ea9-8b57-6306af7dbb9e",
+      "data": {
+        "type": "General",
+        "name": "Engage legal",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "ad7781a0-2c61-48f4-a0a7-6e852beca153",
+        "branchType": "output",
+        "branchId": "ad7781a0-2c61-48f4-a0a7-6e852beca153-output"
+      },
+      "target": {
+        "taskId": "842c7564-f690-4c51-95d5-711f613fdab9",
+        "branchType": "input",
+        "branchId": "842c7564-f690-4c51-95d5-711f613fdab9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a7132427-305c-4c1c-be79-7d1b9a3aa10f",
+        "branchType": "output",
+        "branchId": "a7132427-305c-4c1c-be79-7d1b9a3aa10f-output"
+      },
+      "target": {
+        "taskId": "5a33704f-32de-402d-9f8f-3c16faf33a55",
+        "branchType": "input",
+        "branchId": "5a33704f-32de-402d-9f8f-3c16faf33a55-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a7132427-305c-4c1c-be79-7d1b9a3aa10f",
+        "branchType": "output",
+        "branchId": "a7132427-305c-4c1c-be79-7d1b9a3aa10f-output"
+      },
+      "target": {
+        "taskId": "fe217fc4-6aee-46b0-865a-c7cf464a1436",
+        "branchType": "input",
+        "branchId": "fe217fc4-6aee-46b0-865a-c7cf464a1436-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fe217fc4-6aee-46b0-865a-c7cf464a1436",
+        "branchType": "output",
+        "branchId": "fe217fc4-6aee-46b0-865a-c7cf464a1436-output"
+      },
+      "target": {
+        "taskId": "a6922c39-e139-42aa-bb63-574fff8a4ded",
+        "branchType": "input",
+        "branchId": "a6922c39-e139-42aa-bb63-574fff8a4ded-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a6922c39-e139-42aa-bb63-574fff8a4ded",
+        "branchType": "output",
+        "branchId": "a6922c39-e139-42aa-bb63-574fff8a4ded-output"
+      },
+      "target": {
+        "taskId": "f92074d1-5040-4527-b47e-d648d3862b95",
+        "branchType": "input",
+        "branchId": "f92074d1-5040-4527-b47e-d648d3862b95-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b7796a6b-b2c6-4820-8c70-b257f6b8cf65",
+        "branchType": "output",
+        "branchId": "b7796a6b-b2c6-4820-8c70-b257f6b8cf65-output"
+      },
+      "target": {
+        "taskId": "20d5e66f-9f49-409a-8ad3-35ab50523793",
+        "branchType": "input",
+        "branchId": "20d5e66f-9f49-409a-8ad3-35ab50523793-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c1f4524a-e527-4855-bc7e-49c66ac64adf",
+        "branchType": "output",
+        "branchId": "c1f4524a-e527-4855-bc7e-49c66ac64adf-output"
+      },
+      "target": {
+        "taskId": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a",
+        "branchType": "input",
+        "branchId": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a",
+        "branchType": "output",
+        "branchId": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a-output"
+      },
+      "target": {
+        "taskId": "517a8101-9156-4d3e-9ab0-36a929143cbb",
+        "branchType": "input",
+        "branchId": "517a8101-9156-4d3e-9ab0-36a929143cbb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a",
+        "branchType": "output",
+        "branchId": "fc3e9a1e-b1e0-4261-b982-f9c138dfc75a-output"
+      },
+      "target": {
+        "taskId": "c93b208b-3b1f-4ea3-bdc0-8ca4e080f97b",
+        "branchType": "input",
+        "branchId": "c93b208b-3b1f-4ea3-bdc0-8ca4e080f97b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6e85e181-c7c6-4f49-8e76-62585919439c",
+        "branchType": "output",
+        "branchId": "6e85e181-c7c6-4f49-8e76-62585919439c-output"
+      },
+      "target": {
+        "taskId": "bdad47d8-9c92-440f-9f58-f9eeca063d6e",
+        "branchType": "input",
+        "branchId": "bdad47d8-9c92-440f-9f58-f9eeca063d6e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b5982ee1-9efb-4a67-bf14-658136ea9a3a",
+        "branchType": "output",
+        "branchId": "b5982ee1-9efb-4a67-bf14-658136ea9a3a-output"
+      },
+      "target": {
+        "taskId": "20d5e66f-9f49-409a-8ad3-35ab50523793",
+        "branchType": "input",
+        "branchId": "20d5e66f-9f49-409a-8ad3-35ab50523793-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bdad47d8-9c92-440f-9f58-f9eeca063d6e",
+        "branchType": "output",
+        "branchId": "bdad47d8-9c92-440f-9f58-f9eeca063d6e-output"
+      },
+      "target": {
+        "taskId": "20d5e66f-9f49-409a-8ad3-35ab50523793",
+        "branchType": "input",
+        "branchId": "20d5e66f-9f49-409a-8ad3-35ab50523793-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "20d5e66f-9f49-409a-8ad3-35ab50523793",
+        "branchType": "output",
+        "branchId": "20d5e66f-9f49-409a-8ad3-35ab50523793-output"
+      },
+      "target": {
+        "taskId": "6e47b98b-bec0-494f-a05d-df040069ab27",
+        "branchType": "input",
+        "branchId": "6e47b98b-bec0-494f-a05d-df040069ab27-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6e47b98b-bec0-494f-a05d-df040069ab27",
+        "branchType": "output",
+        "branchId": "6e47b98b-bec0-494f-a05d-df040069ab27-output"
+      },
+      "target": {
+        "taskId": "dd16f959-9b22-4bd6-ab09-377752df57d1",
+        "branchType": "input",
+        "branchId": "dd16f959-9b22-4bd6-ab09-377752df57d1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "dd16f959-9b22-4bd6-ab09-377752df57d1",
+        "branchType": "output",
+        "branchId": "dd16f959-9b22-4bd6-ab09-377752df57d1-output"
+      },
+      "target": {
+        "taskId": "061a2ffe-41ea-40f4-8e86-088b61e5ecfc",
+        "branchType": "input",
+        "branchId": "061a2ffe-41ea-40f4-8e86-088b61e5ecfc-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "061a2ffe-41ea-40f4-8e86-088b61e5ecfc",
+        "branchType": "output",
+        "branchId": "061a2ffe-41ea-40f4-8e86-088b61e5ecfc-output"
+      },
+      "target": {
+        "taskId": "57a64996-d399-4944-9019-f802c093535d",
+        "branchType": "input",
+        "branchId": "57a64996-d399-4944-9019-f802c093535d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "517a8101-9156-4d3e-9ab0-36a929143cbb",
+        "branchType": "output",
+        "branchId": "517a8101-9156-4d3e-9ab0-36a929143cbb-output"
+      },
+      "target": {
+        "taskId": "caa7acb0-de7b-4ece-b54e-f0227a8347b7",
+        "branchType": "input",
+        "branchId": "caa7acb0-de7b-4ece-b54e-f0227a8347b7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "517a8101-9156-4d3e-9ab0-36a929143cbb",
+        "branchType": "output",
+        "branchId": "517a8101-9156-4d3e-9ab0-36a929143cbb-output"
+      },
+      "target": {
+        "taskId": "985455a6-e54b-44dd-b508-cddd92243f44",
+        "branchType": "input",
+        "branchId": "985455a6-e54b-44dd-b508-cddd92243f44-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cc83376f-549a-47eb-bc3c-9be3d1fbbcdf",
+        "branchType": "output",
+        "branchId": "cc83376f-549a-47eb-bc3c-9be3d1fbbcdf-output"
+      },
+      "target": {
+        "taskId": "b8244323-79fb-424f-bec9-20bfa1fc59fe",
+        "branchType": "input",
+        "branchId": "b8244323-79fb-424f-bec9-20bfa1fc59fe-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5f94a4f1-6158-4714-a8e7-292ddf1636b1",
+        "branchType": "output",
+        "branchId": "5f94a4f1-6158-4714-a8e7-292ddf1636b1-output"
+      },
+      "target": {
+        "taskId": "95abe2b0-e834-4834-8be4-d3fefb2b6149",
+        "branchType": "input",
+        "branchId": "95abe2b0-e834-4834-8be4-d3fefb2b6149-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "79506dcc-ea67-4ad1-824e-b4ed6c513faa",
+        "branchType": "output",
+        "branchId": "79506dcc-ea67-4ad1-824e-b4ed6c513faa-output"
+      },
+      "target": {
+        "taskId": "acdb5bec-3369-43fd-afe0-88a88647cb1b",
+        "branchType": "input",
+        "branchId": "acdb5bec-3369-43fd-afe0-88a88647cb1b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "92f700b9-8b41-44f5-9bea-4ecd5968d30c",
+        "branchType": "output",
+        "branchId": "92f700b9-8b41-44f5-9bea-4ecd5968d30c-output"
+      },
+      "target": {
+        "taskId": "985455a6-e54b-44dd-b508-cddd92243f44",
+        "branchType": "input",
+        "branchId": "985455a6-e54b-44dd-b508-cddd92243f44-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "985455a6-e54b-44dd-b508-cddd92243f44",
+        "branchType": "output",
+        "branchId": "985455a6-e54b-44dd-b508-cddd92243f44-output"
+      },
+      "target": {
+        "taskId": "e54d9f41-eba7-47b8-912c-a546f89a9c91",
+        "branchType": "input",
+        "branchId": "e54d9f41-eba7-47b8-912c-a546f89a9c91-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "95abe2b0-e834-4834-8be4-d3fefb2b6149",
+        "branchType": "output",
+        "branchId": "95abe2b0-e834-4834-8be4-d3fefb2b6149-output"
+      },
+      "target": {
+        "taskId": "e54d9f41-eba7-47b8-912c-a546f89a9c91",
+        "branchType": "input",
+        "branchId": "e54d9f41-eba7-47b8-912c-a546f89a9c91-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1242ee57-5047-46cf-b30e-68249373fcdf",
+        "branchType": "output",
+        "branchId": "1242ee57-5047-46cf-b30e-68249373fcdf-output"
+      },
+      "target": {
+        "taskId": "b6b460f9-2854-40fb-a003-2e3f5026e403",
+        "branchType": "input",
+        "branchId": "b6b460f9-2854-40fb-a003-2e3f5026e403-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b6b460f9-2854-40fb-a003-2e3f5026e403",
+        "branchType": "output",
+        "branchId": "b6b460f9-2854-40fb-a003-2e3f5026e403-output"
+      },
+      "target": {
+        "taskId": "72db14ec-aa2e-4ab8-8a1e-669b4a6b507e",
+        "branchType": "input",
+        "branchId": "72db14ec-aa2e-4ab8-8a1e-669b4a6b507e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6598a99a-655d-4449-9b92-092240fea969",
+        "branchType": "output",
+        "branchId": "6598a99a-655d-4449-9b92-092240fea969-output"
+      },
+      "target": {
+        "taskId": "b6b460f9-2854-40fb-a003-2e3f5026e403",
+        "branchType": "input",
+        "branchId": "b6b460f9-2854-40fb-a003-2e3f5026e403-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3357ed96-1346-486b-953b-9dc653aa4383",
+        "branchType": "output",
+        "branchId": "3357ed96-1346-486b-953b-9dc653aa4383-output"
+      },
+      "target": {
+        "taskId": "120e5310-50e8-40d1-b0a5-df05017c74af",
+        "branchType": "input",
+        "branchId": "120e5310-50e8-40d1-b0a5-df05017c74af-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "120e5310-50e8-40d1-b0a5-df05017c74af",
+        "branchType": "output",
+        "branchId": "120e5310-50e8-40d1-b0a5-df05017c74af-output"
+      },
+      "target": {
+        "taskId": "3a34f0f0-1b74-40f6-938e-39ddd1a99aa5",
+        "branchType": "input",
+        "branchId": "3a34f0f0-1b74-40f6-938e-39ddd1a99aa5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3a34f0f0-1b74-40f6-938e-39ddd1a99aa5",
+        "branchType": "output",
+        "branchId": "3a34f0f0-1b74-40f6-938e-39ddd1a99aa5-output"
+      },
+      "target": {
+        "taskId": "9b1a2752-090a-4ea9-8b57-6306af7dbb9e",
+        "branchType": "input",
+        "branchId": "9b1a2752-090a-4ea9-8b57-6306af7dbb9e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9b1a2752-090a-4ea9-8b57-6306af7dbb9e",
+        "branchType": "output",
+        "branchId": "9b1a2752-090a-4ea9-8b57-6306af7dbb9e-output"
+      },
+      "target": {
+        "taskId": "120e5310-50e8-40d1-b0a5-df05017c74af",
+        "branchType": "input",
+        "branchId": "120e5310-50e8-40d1-b0a5-df05017c74af-input"
+      }
+    }
+  ]
+}

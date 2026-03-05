@@ -1,0 +1,339 @@
+{
+  "id": "332c376b-3ff8-49a5-bce5-d6ee18e20457",
+  "name": "Past Due Reservation Management",
+  "description": "This workflow manages overdue travel reservations by reviewing payment issues, contacting customers for payment, and canceling reservations when necessary. The AR team systematically processes past due reservations from a Power BI report, resolves internal issues, follows up with customers, and documents all actions taken.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "de4b63a2-dddd-46b9-9076-2955ad4eb6ca": {
+      "id": "de4b63a2-dddd-46b9-9076-2955ad4eb6ca",
+      "data": {
+        "type": "Start",
+        "name": "AR Team receives weekly Power BI report with details of reservations that are past due",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287": {
+      "id": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287",
+      "data": {
+        "type": "General",
+        "name": "Team member selects a reservation to work from the Power BI report",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "dede9ac3-3c76-4e3d-9c9e-1edb9dec8953": {
+      "id": "dede9ac3-3c76-4e3d-9c9e-1edb9dec8953",
+      "data": {
+        "type": "General",
+        "name": "Retrieve the reservation from our booking engine",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "abf69629-d883-4555-bb01-9c2c797abd42": {
+      "id": "abf69629-d883-4555-bb01-9c2c797abd42",
+      "data": {
+        "type": "General",
+        "name": "Review the reservation for any internal issues holding up the payment",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "54cc8e12-b92b-48af-80b5-921d3553df0d": {
+      "id": "54cc8e12-b92b-48af-80b5-921d3553df0d",
+      "data": {
+        "type": "Decision",
+        "name": "Is there an internal issue holding up payment?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"a601d997-ba83-4d00-b18c-e6fb9f1eb85b\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"8f2bc688-7257-4c42-a937-d0d2f5f90325\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "adc12bb8-1572-4637-99a4-660eb9ee290b": {
+      "id": "adc12bb8-1572-4637-99a4-660eb9ee290b",
+      "data": {
+        "type": "Decision",
+        "name": "Has the customer been contacted yet?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"01c32746-4732-4eb6-a57f-00caa31b438f\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"ff311035-3d65-4e11-97b4-582c3166a24d\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b705e554-0935-4851-8bfb-6f5619525cae": {
+      "id": "b705e554-0935-4851-8bfb-6f5619525cae",
+      "data": {
+        "type": "Decision",
+        "name": "Is the reservation entering into hotel/air penalty soon?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"f0b5676f-2227-47d9-884d-72fe8ab8ab06\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"e4415755-131e-4719-98f9-d3321a2ffb20\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bfcb9cf5-4aaf-46e9-b3be-47524e207de2": {
+      "id": "bfcb9cf5-4aaf-46e9-b3be-47524e207de2",
+      "data": {
+        "type": "Decision",
+        "name": "Contact the customer again?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"db32cabc-2d64-4296-bc2c-188a14e5d4b6\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"f994e21a-a4dd-4dce-aad5-422bc72d6b95\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "25125aff-c4f0-4e84-9e6e-cbbdb4ea71a3": {
+      "id": "25125aff-c4f0-4e84-9e6e-cbbdb4ea71a3",
+      "data": {
+        "type": "General",
+        "name": "Cancel Reservation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "046e2df7-17d7-450e-ba2a-661f692da16c": {
+      "id": "046e2df7-17d7-450e-ba2a-661f692da16c",
+      "data": {
+        "type": "General",
+        "name": "Make one final attempt to receive payment from the customer",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89": {
+      "id": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89",
+      "data": {
+        "type": "General",
+        "name": "Contact customer to ask for payment and if no payment is received, let them know how long they have to make payment before their reservation is canceled",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7a76a4bc-0e30-424d-a546-88b134e2114e": {
+      "id": "7a76a4bc-0e30-424d-a546-88b134e2114e",
+      "data": {
+        "type": "General",
+        "name": "Log reservation status and comments in Power BI report",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "de4b63a2-dddd-46b9-9076-2955ad4eb6ca",
+        "branchType": "output",
+        "branchId": "de4b63a2-dddd-46b9-9076-2955ad4eb6ca-output"
+      },
+      "target": {
+        "taskId": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287",
+        "branchType": "input",
+        "branchId": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287",
+        "branchType": "output",
+        "branchId": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287-output"
+      },
+      "target": {
+        "taskId": "dede9ac3-3c76-4e3d-9c9e-1edb9dec8953",
+        "branchType": "input",
+        "branchId": "dede9ac3-3c76-4e3d-9c9e-1edb9dec8953-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "dede9ac3-3c76-4e3d-9c9e-1edb9dec8953",
+        "branchType": "output",
+        "branchId": "dede9ac3-3c76-4e3d-9c9e-1edb9dec8953-output"
+      },
+      "target": {
+        "taskId": "abf69629-d883-4555-bb01-9c2c797abd42",
+        "branchType": "input",
+        "branchId": "abf69629-d883-4555-bb01-9c2c797abd42-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "abf69629-d883-4555-bb01-9c2c797abd42",
+        "branchType": "output",
+        "branchId": "abf69629-d883-4555-bb01-9c2c797abd42-output"
+      },
+      "target": {
+        "taskId": "54cc8e12-b92b-48af-80b5-921d3553df0d",
+        "branchType": "input",
+        "branchId": "54cc8e12-b92b-48af-80b5-921d3553df0d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a601d997-ba83-4d00-b18c-e6fb9f1eb85b",
+        "branchType": "output",
+        "branchId": "a601d997-ba83-4d00-b18c-e6fb9f1eb85b-output"
+      },
+      "target": {
+        "taskId": "adc12bb8-1572-4637-99a4-660eb9ee290b",
+        "branchType": "input",
+        "branchId": "adc12bb8-1572-4637-99a4-660eb9ee290b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8f2bc688-7257-4c42-a937-d0d2f5f90325",
+        "branchType": "output",
+        "branchId": "8f2bc688-7257-4c42-a937-d0d2f5f90325-output"
+      },
+      "target": {
+        "taskId": "7a76a4bc-0e30-424d-a546-88b134e2114e",
+        "branchType": "input",
+        "branchId": "7a76a4bc-0e30-424d-a546-88b134e2114e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "01c32746-4732-4eb6-a57f-00caa31b438f",
+        "branchType": "output",
+        "branchId": "01c32746-4732-4eb6-a57f-00caa31b438f-output"
+      },
+      "target": {
+        "taskId": "b705e554-0935-4851-8bfb-6f5619525cae",
+        "branchType": "input",
+        "branchId": "b705e554-0935-4851-8bfb-6f5619525cae-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ff311035-3d65-4e11-97b4-582c3166a24d",
+        "branchType": "output",
+        "branchId": "ff311035-3d65-4e11-97b4-582c3166a24d-output"
+      },
+      "target": {
+        "taskId": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89",
+        "branchType": "input",
+        "branchId": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f0b5676f-2227-47d9-884d-72fe8ab8ab06",
+        "branchType": "output",
+        "branchId": "f0b5676f-2227-47d9-884d-72fe8ab8ab06-output"
+      },
+      "target": {
+        "taskId": "046e2df7-17d7-450e-ba2a-661f692da16c",
+        "branchType": "input",
+        "branchId": "046e2df7-17d7-450e-ba2a-661f692da16c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e4415755-131e-4719-98f9-d3321a2ffb20",
+        "branchType": "output",
+        "branchId": "e4415755-131e-4719-98f9-d3321a2ffb20-output"
+      },
+      "target": {
+        "taskId": "bfcb9cf5-4aaf-46e9-b3be-47524e207de2",
+        "branchType": "input",
+        "branchId": "bfcb9cf5-4aaf-46e9-b3be-47524e207de2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "db32cabc-2d64-4296-bc2c-188a14e5d4b6",
+        "branchType": "output",
+        "branchId": "db32cabc-2d64-4296-bc2c-188a14e5d4b6-output"
+      },
+      "target": {
+        "taskId": "25125aff-c4f0-4e84-9e6e-cbbdb4ea71a3",
+        "branchType": "input",
+        "branchId": "25125aff-c4f0-4e84-9e6e-cbbdb4ea71a3-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f994e21a-a4dd-4dce-aad5-422bc72d6b95",
+        "branchType": "output",
+        "branchId": "f994e21a-a4dd-4dce-aad5-422bc72d6b95-output"
+      },
+      "target": {
+        "taskId": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89",
+        "branchType": "input",
+        "branchId": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89",
+        "branchType": "output",
+        "branchId": "3eae247e-4ce7-4c73-bbbd-17dfdf4b0d89-output"
+      },
+      "target": {
+        "taskId": "7a76a4bc-0e30-424d-a546-88b134e2114e",
+        "branchType": "input",
+        "branchId": "7a76a4bc-0e30-424d-a546-88b134e2114e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "7a76a4bc-0e30-424d-a546-88b134e2114e",
+        "branchType": "output",
+        "branchId": "7a76a4bc-0e30-424d-a546-88b134e2114e-output"
+      },
+      "target": {
+        "taskId": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287",
+        "branchType": "input",
+        "branchId": "6ff1e095-e4e8-4ab9-9c4e-1b9e654e6287-input"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-03-02 12:04:42
+PDF: BP_SO_08.7_Manage_Unit_Outage_Requests
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 2
+Final workflows: 1
+Duplicates removed: 1
+Duplicate groups: 1
+LLM Summary: Workflows #0 and #1 are duplicates of each other, describing the same process with the same number of steps. Workflow #0 is selected as the best version due to text priority.
+
+Tokens used: 1148 input, 201 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: Both workflows describe the Manage Unit Outage Requests process. Workflow #0 is text-based (10 steps), Workflow #1 is diagram-based (10 steps). There is no step count difference, so both are considered equally valid. Since both are equally detailed and complete, selecting the text-based workflow #0 due to text priority.
+
+✓ KEPT - Workflow #0
+  Name: Manage Unit Outage Requests
+  Source: text
+  Pages: 6-8
+  Steps: 10
+  Description: This workflow handles the submission, review, assessment, and approval or rejection of generator outage requests by Transmission System Operators, ens...
+
+✗ REMOVED - Workflow #1
+  Name: TSO Outage Request Management
+  Source: diagram
+  Pages: N/A
+  Steps: 10
+  Description: This workflow manages the submission, review, and approval process for outage requests submitted to a Transmission System Operator (TSO). It includes ...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Manage Unit Outage Requests
+Source: text
+Pages: 6-8
+Steps: 10
+Description: This workflow handles the submission, review, assessment, and approval or rejection of generator outage requests by Transmission System Operators, ensuring compliance with grid codes and system reliability.
+
+First 3 steps:
+  1. Submit outage request form
+  2. Review form for completeness
+  3. Form complete to enable processing?
+  ... and 7 more steps
+
+
+✗ REMOVED - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: TSO Outage Request Management
+Source: diagram
+Pages: N/A
+Steps: 10
+Description: This workflow manages the submission, review, and approval process for outage requests submitted to a Transmission System Operator (TSO). It includes validation of request completeness, feasibility assessment, and notification of approval or rejection with final REMIT system updates.
+
+First 3 steps:
+  1. Submit outage request form to TSO
+  2. Review outage request form for completeness
+  3. Form complete?
+  ... and 7 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Manage Unit Outage Requests
+Source: text
+Pages: 6-8
+Steps: 10
+Description: This workflow handles the submission, review, assessment, and approval or rejection of generator outage requests by Transmission System Operators, ensuring compliance with grid codes and system reliability.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

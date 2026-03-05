@@ -1,0 +1,111 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-03-02 11:51:41
+PDF: guide_to_procurement_for_projects_process_document
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 3
+Final workflows: 3
+Duplicates removed: 0
+Duplicate groups: 0
+LLM Summary: All workflows are unique based on their distinct names, steps, and purposes.
+
+Tokens used: 1143 input, 72 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+No duplicate groups found.
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: International procurement process for Bank-financed projects
+Source: text
+Pages: 21-25
+Steps: 6
+Description: A complete operational process for awarding public contracts following open or restricted procedures with publication of procurement notices, evaluation of tenders, and contract implementation under Bank oversight.
+
+First 3 steps:
+  1. Publish procurement notice
+  2. Dispatch tender documents
+  3. Evaluate tenders
+  ... and 3 more steps
+
+
+✓ KEPT - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Consultant selection process for Bank-funded projects
+Source: text
+Pages: 26-28
+Steps: 5
+Description: A structured procedure for selecting consultants through open, restricted, or negotiated procedures, including proposal evaluation and contract management.
+
+First 3 steps:
+  1. Determine procurement procedure
+  2. Issue request for proposals
+  3. Evaluate proposals
+  ... and 2 more steps
+
+
+✓ KEPT - Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Procurement Complaints Resolution Process
+Source: text
+Pages: 35-42
+Steps: 7
+Description: The end-to-end process for handling procurement complaints submitted to the Bank, including acknowledgment, review, decision-making, and communication of outcomes to stakeholders.
+
+First 3 steps:
+  1. Receive Complaint Submission
+  2. Acknowledge Receipt
+  3. Determine Complaint Timing
+  ... and 4 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: International procurement process for Bank-financed projects
+Source: text
+Pages: 21-25
+Steps: 6
+Description: A complete operational process for awarding public contracts following open or restricted procedures with publication of procurement notices, evaluation of tenders, and contract implementation under Bank oversight.
+
+
+Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Consultant selection process for Bank-funded projects
+Source: text
+Pages: 26-28
+Steps: 5
+Description: A structured procedure for selecting consultants through open, restricted, or negotiated procedures, including proposal evaluation and contract management.
+
+
+Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Procurement Complaints Resolution Process
+Source: text
+Pages: 35-42
+Steps: 7
+Description: The end-to-end process for handling procurement complaints submitted to the Bank, including acknowledgment, review, decision-making, and communication of outcomes to stakeholders.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

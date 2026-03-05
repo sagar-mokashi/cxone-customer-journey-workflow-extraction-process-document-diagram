@@ -1,0 +1,98 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-02-26 11:23:26
+PDF: Service-Desk
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 2
+Final workflows: 1
+Duplicates removed: 1
+Duplicate groups: 1
+LLM Summary: Workflows #0 and #1 are duplicates describing the same Service Desk Request Resolution Process. The text-based workflow #0 is selected as the best version due to a minor step count difference.
+
+Tokens used: 1173 input, 210 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: Both workflows describe the Service Desk Request Resolution Process. Workflow #0 is text-based (11 steps), Workflow #1 is diagram-based (12 steps). The step difference is ((12-11)/11) * 100 = 9%. Since the difference is <20%, selecting TEXT version #0 (more detailed text).
+
+✓ KEPT - Workflow #0
+  Name: Service Desk Request Resolution Process
+  Source: text
+  Pages: 1-18
+  Steps: 11
+  Description: This workflow outlines the end-to-end process for handling user support requests through multiple support levels, including triage, resolution, escala...
+
+✗ REMOVED - Workflow #1
+  Name: Request Resolution Process
+  Source: diagram
+  Pages: N/A
+  Steps: 12
+  Description: This workflow manages the complete lifecycle of user requests from initial submission through analysis, potential escalation, and final resolution. It...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Service Desk Request Resolution Process
+Source: text
+Pages: 1-18
+Steps: 11
+Description: This workflow outlines the end-to-end process for handling user support requests through multiple support levels, including triage, resolution, escalation, and closure, ensuring timely communication and resolution.
+
+First 3 steps:
+  1. Receive initial user support request
+  2. Submit request through available channels
+  3. Analyze and resolve request at Level One
+  ... and 8 more steps
+
+
+✗ REMOVED - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Request Resolution Process
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow manages the complete lifecycle of user requests from initial submission through analysis, potential escalation, and final resolution. It includes decision points to determine if escalation is needed and validates resolution before finalizing and notifying the user.
+
+First 3 steps:
+  1. Request Received
+  2. Submit Request
+  3. Analyze and Resolve Request
+  ... and 9 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Service Desk Request Resolution Process
+Source: text
+Pages: 1-18
+Steps: 11
+Description: This workflow outlines the end-to-end process for handling user support requests through multiple support levels, including triage, resolution, escalation, and closure, ensuring timely communication and resolution.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

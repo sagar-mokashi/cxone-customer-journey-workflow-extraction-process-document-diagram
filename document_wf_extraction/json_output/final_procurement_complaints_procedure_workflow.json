@@ -1,0 +1,267 @@
+{
+  "id": "90c94dd4-2dc3-40ff-973d-9879ea825eba",
+  "name": "Procurement Complaints Procedure",
+  "description": "Process for submitting, reviewing, and resolving procurement-related complaints through established mechanisms.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "287dfb3c-b57b-4fbf-bdb9-6516ee4c1d02": {
+      "id": "287dfb3c-b57b-4fbf-bdb9-6516ee4c1d02",
+      "data": {
+        "type": "Decision",
+        "name": "Identify complaint type",
+        "description": "Determine if complaint is against promoter's action or against the Bank's action.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Complaint against promoter's action\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"673df58d-40c2-4681-94c5-3d60e1c63356\", \"BranchName\": \"Complaint against promoter's action\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"73f15e20-5fe1-4c6d-aff7-a0ca403a18e3\", \"BranchName\": \"Complaint against Bank's action\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fc5be7fb-8871-4be5-b755-157a0240c79a": {
+      "id": "fc5be7fb-8871-4be5-b755-157a0240c79a",
+      "data": {
+        "type": "General",
+        "name": "Address complaint to promoter",
+        "description": "Complainant addresses concerns to promoter and relevant national remedy mechanisms as appropriate."
+      },
+      "startNode": false,
+      "endNode": true
+    },
+    "2623b274-7ab3-419b-aa76-0366fbdf9146": {
+      "id": "2623b274-7ab3-419b-aa76-0366fbdf9146",
+      "data": {
+        "type": "General",
+        "name": "Verify complainant eligibility",
+        "description": "Confirm party has interest in obtaining contract and risks harm from alleged infringement."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a02eb575-a9a8-4919-9f94-b8bc5150f080": {
+      "id": "a02eb575-a9a8-4919-9f94-b8bc5150f080",
+      "data": {
+        "type": "General",
+        "name": "Submit complaint to PCC",
+        "description": "Submit complaint by post or email to procurementcomplaints@eib.org before standstill period expires."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a242a3ed-bbd3-4d5d-a09a-0294033c5229": {
+      "id": "a242a3ed-bbd3-4d5d-a09a-0294033c5229",
+      "data": {
+        "type": "General",
+        "name": "Acknowledge receipt and inform promoter",
+        "description": "Bank acknowledges receipt of complaint and informs promoter without entering into discussion."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "94283f71-161b-4991-993d-77179e2fab21": {
+      "id": "94283f71-161b-4991-993d-77179e2fab21",
+      "data": {
+        "type": "Decision",
+        "name": "Determine complaint timing",
+        "description": "Assess whether complaint submitted before non-objection, during standstill, or after standstill period.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Before Bank's non-objection to contract award\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"d322e556-1ebb-47ed-99a8-38778d263439\", \"BranchName\": \"Before Bank's non-objection to contract award\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"After non-objection during standstill period\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"db150400-056e-40db-8683-c7cd5cbd3f90\", \"BranchName\": \"After non-objection during standstill period\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"86914b5b-e754-459d-be8e-8d82ff52a1d5\", \"BranchName\": \"After standstill period expired\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d45d81b0-fe52-4010-81d5-e3729430718c": {
+      "id": "d45d81b0-fe52-4010-81d5-e3729430718c",
+      "data": {
+        "type": "General",
+        "name": "Process through standard due diligence",
+        "description": "Bank's services treat complaint through standard due diligence when deciding on non-objection."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6bf32aeb-9742-469b-a4c3-744bc76ba865": {
+      "id": "6bf32aeb-9742-469b-a4c3-744bc76ba865",
+      "data": {
+        "type": "General",
+        "name": "PCC reviews and suspends non-objection",
+        "description": "Procurement Complaints Committee reviews Bank's position and suspends non-objection until review completed."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f5fc180d-a5ff-48a5-b666-6a8708e3bd30": {
+      "id": "f5fc180d-a5ff-48a5-b666-6a8708e3bd30",
+      "data": {
+        "type": "General",
+        "name": "PCC examines for financing decision",
+        "description": "PCC examines case to decide whether Bank confirms or withdraws contract financing."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "37ec0503-1abf-4979-8689-8556a0133a01": {
+      "id": "37ec0503-1abf-4979-8689-8556a0133a01",
+      "data": {
+        "type": "General",
+        "name": "Finalize and communicate decision",
+        "description": "Bank informs promoter of final decision and sends substantiated response to complainant."
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "287dfb3c-b57b-4fbf-bdb9-6516ee4c1d02",
+        "branchType": "output",
+        "branchId": "e1992b6d-b825-472e-a78f-4ace15bf56d2"
+      },
+      "target": {
+        "taskId": "fc5be7fb-8871-4be5-b755-157a0240c79a",
+        "branchType": "input",
+        "branchId": "fc5be7fb-8871-4be5-b755-157a0240c79a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "287dfb3c-b57b-4fbf-bdb9-6516ee4c1d02",
+        "branchType": "output",
+        "branchId": "86da0572-febc-4ead-ad6b-bb45b2d99fac"
+      },
+      "target": {
+        "taskId": "2623b274-7ab3-419b-aa76-0366fbdf9146",
+        "branchType": "input",
+        "branchId": "2623b274-7ab3-419b-aa76-0366fbdf9146-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2623b274-7ab3-419b-aa76-0366fbdf9146",
+        "branchType": "output",
+        "branchId": "2623b274-7ab3-419b-aa76-0366fbdf9146-output"
+      },
+      "target": {
+        "taskId": "a02eb575-a9a8-4919-9f94-b8bc5150f080",
+        "branchType": "input",
+        "branchId": "a02eb575-a9a8-4919-9f94-b8bc5150f080-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a02eb575-a9a8-4919-9f94-b8bc5150f080",
+        "branchType": "output",
+        "branchId": "a02eb575-a9a8-4919-9f94-b8bc5150f080-output"
+      },
+      "target": {
+        "taskId": "a242a3ed-bbd3-4d5d-a09a-0294033c5229",
+        "branchType": "input",
+        "branchId": "a242a3ed-bbd3-4d5d-a09a-0294033c5229-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a242a3ed-bbd3-4d5d-a09a-0294033c5229",
+        "branchType": "output",
+        "branchId": "a242a3ed-bbd3-4d5d-a09a-0294033c5229-output"
+      },
+      "target": {
+        "taskId": "94283f71-161b-4991-993d-77179e2fab21",
+        "branchType": "input",
+        "branchId": "94283f71-161b-4991-993d-77179e2fab21-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "94283f71-161b-4991-993d-77179e2fab21",
+        "branchType": "output",
+        "branchId": "e75c9ff7-60d8-4240-ae50-d8dcd581b7af"
+      },
+      "target": {
+        "taskId": "d45d81b0-fe52-4010-81d5-e3729430718c",
+        "branchType": "input",
+        "branchId": "d45d81b0-fe52-4010-81d5-e3729430718c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "94283f71-161b-4991-993d-77179e2fab21",
+        "branchType": "output",
+        "branchId": "9687db32-ed0b-4110-998a-5c51301d2ae8"
+      },
+      "target": {
+        "taskId": "6bf32aeb-9742-469b-a4c3-744bc76ba865",
+        "branchType": "input",
+        "branchId": "6bf32aeb-9742-469b-a4c3-744bc76ba865-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "94283f71-161b-4991-993d-77179e2fab21",
+        "branchType": "output",
+        "branchId": "83d3574d-2ab4-4bc5-bad3-733b7ce0af98"
+      },
+      "target": {
+        "taskId": "f5fc180d-a5ff-48a5-b666-6a8708e3bd30",
+        "branchType": "input",
+        "branchId": "f5fc180d-a5ff-48a5-b666-6a8708e3bd30-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d45d81b0-fe52-4010-81d5-e3729430718c",
+        "branchType": "output",
+        "branchId": "d45d81b0-fe52-4010-81d5-e3729430718c-output"
+      },
+      "target": {
+        "taskId": "37ec0503-1abf-4979-8689-8556a0133a01",
+        "branchType": "input",
+        "branchId": "37ec0503-1abf-4979-8689-8556a0133a01-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6bf32aeb-9742-469b-a4c3-744bc76ba865",
+        "branchType": "output",
+        "branchId": "6bf32aeb-9742-469b-a4c3-744bc76ba865-output"
+      },
+      "target": {
+        "taskId": "37ec0503-1abf-4979-8689-8556a0133a01",
+        "branchType": "input",
+        "branchId": "37ec0503-1abf-4979-8689-8556a0133a01-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f5fc180d-a5ff-48a5-b666-6a8708e3bd30",
+        "branchType": "output",
+        "branchId": "f5fc180d-a5ff-48a5-b666-6a8708e3bd30-output"
+      },
+      "target": {
+        "taskId": "37ec0503-1abf-4979-8689-8556a0133a01",
+        "branchType": "input",
+        "branchId": "37ec0503-1abf-4979-8689-8556a0133a01-input"
+      }
+    }
+  ]
+}

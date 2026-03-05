@@ -1,0 +1,3214 @@
+{
+  "pdf_name": "real_business_process",
+  "total_workflows": 22,
+  "workflows": [
+    {
+      "workflow_name": "Issue Resolution and Ticket Management",
+      "description": "This workflow manages the process of handling issues from initial receipt through resolution, including ticket creation, escalation, and closure.",
+      "source": "text",
+      "workflow_type": "hybrid",
+      "confidence_score": 0.95,
+      "section_indicator": "6.1",
+      "pdf_page_range": "13-17",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Receive Issue Notification",
+          "step_type": "start",
+          "description": "Issue received as the initial trigger for the process.",
+          "page_reference": "Page 13",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Create First-Level Ticket",
+          "step_type": "general",
+          "description": "Open ticket using Groovy script to initialize ticket details.",
+          "page_reference": "Page 22",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Edit First-Level Ticket",
+          "step_type": "general",
+          "description": "User task to edit the first-level ticket details.",
+          "page_reference": "Page 22",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Determine Issue Level",
+          "step_type": "decision",
+          "description": "Exclusive gateway evaluates ticket status to decide next action.",
+          "page_reference": "Page 23",
+          "next_steps": {
+            "2nd level issue": 5,
+            "Issue resolved": 6
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Edit Second-Level Ticket",
+          "step_type": "general",
+          "description": "User task to edit the second-level ticket details.",
+          "page_reference": "Page 23",
+          "next_steps": 7
+        },
+        {
+          "step_number": 6,
+          "step_name": "Resolve Issue Directly",
+          "step_type": "end",
+          "description": "End event triggered when issue is resolved at first level.",
+          "page_reference": "Page 23",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "Evaluate Resolution Path",
+          "step_type": "decision",
+          "description": "Exclusive gateway checks if issue requires deferral or resolution.",
+          "page_reference": "Page 23",
+          "next_steps": {
+            "Fix in Next release": 8,
+            "Issue resolved": 6
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Add Issue to Product Backlog",
+          "step_type": "general",
+          "description": "Service task to insert issue into product backlog.",
+          "page_reference": "Page 24",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Notify Account Manager",
+          "step_type": "general",
+          "description": "Send email to account manager about issue status.",
+          "page_reference": "Page 24",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Close Ticket",
+          "step_type": "end",
+          "description": "Script task to close the ticket after resolution.",
+          "page_reference": "Page 24",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Issue List Management and Voting Process",
+      "description": "This workflow manages the process of reviewing, discussing, and voting on issues through email communication, ensuring resolution through structured cycles and participant engagement.",
+      "source": "text",
+      "workflow_type": "hybrid",
+      "confidence_score": 0.95,
+      "section_indicator": "12",
+      "pdf_page_range": "42-46",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Review and Determine Issue Readiness",
+          "step_type": "general",
+          "description": "The Issue List Manager will review the list and determine if there are any issues that are ready for going through the discussion and voting cycle.",
+          "page_reference": "Page 44",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Send Email to Announce Open Issues",
+          "step_type": "general",
+          "description": "The Issue List Manager sends an email to the working group that a set of Issues are now open for discussion through the working group\u2019s message board.",
+          "page_reference": "Page 44",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Moderate Email Discussion",
+          "step_type": "general",
+          "description": "A long-running task to moderate email discussions, which may be interrupted by a timer event.",
+          "page_reference": "Page 44",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Send Email Discussion Deadline Warning",
+          "step_type": "general",
+          "description": "An email warning is sent to participants about the discussion deadline, following a 6-day delay.",
+          "page_reference": "Page 44",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Check for Conference Call Availability",
+          "step_type": "general",
+          "description": "The issue list manager checks the calendar to see if there is a conference call scheduled for the week.",
+          "page_reference": "Page 44",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Moderate Conference Call",
+          "step_type": "general",
+          "description": "If a conference call is scheduled, it is moderated following a delay until the call time.",
+          "page_reference": "Page 44",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Evaluate Discussion Progress",
+          "step_type": "general",
+          "description": "The Issue List Manager reviews the status of the issues and discussions to determine if they are complete.",
+          "page_reference": "Page 44",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Announce Issues for Voting",
+          "step_type": "general",
+          "description": "The issue list manager sends an email to announce that the issues are ready for voting.",
+          "page_reference": "Page 45",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Collect Votes",
+          "step_type": "general",
+          "description": "Votes are collected from voting members over a two-week period, with the ability to vote multiple times.",
+          "page_reference": "Page 45",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Prepare and Distribute Voting Results",
+          "step_type": "general",
+          "description": "Voting results are prepared, emailed to voting members, and posted on a web site.",
+          "page_reference": "Page 45",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Check Sufficient Voting Members",
+          "step_type": "decision",
+          "description": "A decision is made to determine if enough voting members have participated (two-thirds required).",
+          "page_reference": "Page 45",
+          "next_steps": {
+            "Yes": 12,
+            "No": 13
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Warn Voting Members",
+          "step_type": "general",
+          "description": "Voting members who missed a vote are warned; those who miss a second vote lose voting status.",
+          "page_reference": "Page 45",
+          "next_steps": 14
+        },
+        {
+          "step_number": 13,
+          "step_name": "Reduce Voting Members and Recalculate Votes",
+          "step_type": "general",
+          "description": "The number of voting members is reduced, and voting percentages are recalculated.",
+          "page_reference": "Page 45",
+          "next_steps": 15
+        },
+        {
+          "step_number": 14,
+          "step_name": "Repeat Voting Cycle",
+          "step_type": "general",
+          "description": "The voting cycle is repeated if issues are unresolved.",
+          "page_reference": "Page 45",
+          "next_steps": 9
+        },
+        {
+          "step_number": 15,
+          "step_name": "Return to Discussion Cycle",
+          "step_type": "general",
+          "description": "If two voting cycles have been completed without resolution, the process returns to the discussion cycle.",
+          "page_reference": "Page 45",
+          "next_steps": 1
+        }
+      ]
+    },
+    {
+      "workflow_name": "Goods Shipment Processing",
+      "description": "This workflow manages the complete process of preparing and shipping goods, including determining the delivery method (normal post or special carrier), handling insurance requirements, packaging, and preparing items for pickup. The process branches based on shipment type and insurance needs before converging at the final pickup stage.",
+      "source": "diagram",
+      "source_image": "page_11_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Goods to ship))\n    B[Decide if normal post or special shipment]\n    C{Mode of delivery}\n    D[Check if extra insurance is necessary]\n    E{Gateway}\n    F[Take out extra insurance]\n    G[Fill in a Post label]\n    H[Request quotes from carriers]\n    I[Assign a carrier & prepare paperwork]\n    J[Package goods]\n    K[Add paperwork and move package to pick area]\n    L((Goods available for pick))\n    \n    A --> B\n    B --> C\n    C -->|Normal Post| D\n    C -->|Special Carrier| H\n    D --> E\n    E -->|extra insurance required| F\n    E -->|Always| G\n    F --> G\n    H --> I\n    B --> J\n    G --> K\n    I --> K\n    J --> K\n    K --> L",
+      "mermaid_file": "page_11_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Goods to ship",
+          "step_type": "general",
+          "description": "Goods to ship",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Decide if normal post or special shipment",
+          "step_type": "decision",
+          "description": "Decide if normal post or special shipment",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 3,
+            "Branch 2": 10
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Mode of delivery",
+          "step_type": "decision",
+          "description": "Mode of delivery",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Normal Post": 4,
+            "Special Carrier": 8
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Check if extra insurance is necessary",
+          "step_type": "general",
+          "description": "Check if extra insurance is necessary",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Gateway",
+          "step_type": "decision",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "extra insurance required": 6,
+            "Always": 7
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Take out extra insurance",
+          "step_type": "general",
+          "description": "Take out extra insurance",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Fill in a Post label",
+          "step_type": "general",
+          "description": "Fill in a Post label",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 8,
+          "step_name": "Request quotes from carriers",
+          "step_type": "general",
+          "description": "Request quotes from carriers",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Assign a carrier & prepare paperwork",
+          "step_type": "general",
+          "description": "Assign a carrier & prepare paperwork",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 10,
+          "step_name": "Package goods",
+          "step_type": "general",
+          "description": "Package goods",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Add paperwork and move package to pick area",
+          "step_type": "general",
+          "description": "Add paperwork and move package to pick area",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 12,
+          "step_name": "Goods available for pick",
+          "step_type": "general",
+          "description": "Goods available for pick",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Pizza Order and Delivery",
+      "description": "This workflow manages the complete pizza ordering process from customer selection through preparation, delivery, and payment. It coordinates activities across customer, clerk, chef, and delivery roles, including handling customer inquiries about delayed orders.",
+      "source": "diagram",
+      "source_image": "page_12_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Hungry for pizza))\n    B[Select a pizza]\n    C[Order a pizza]\n    D{Event Gateway}\n    E([pizza received])\n    F[Ask for the pizza]\n    G([60 minutes])\n    H[Pay the pizza]\n    I[Eat the pizza]\n    J((Hunger satisfied))\n    K([pizza order])\n    L((Order received))\n    M{where is my pizza?}\n    N[Calm customer]\n    O([receipt])\n    P[Bake the pizza]\n    Q([pizza])\n    R([money])\n    S[Deliver the pizza]\n    T[Receive payment]\n    U((End))\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    D --> G\n    G --> F\n    E --> H\n    H --> I\n    I --> J\n    C --> K\n    K --> L\n    L --> M\n    F --> M\n    M --> N\n    N --> F\n    L --> P\n    P --> Q\n    Q --> S\n    S --> E\n    S --> T\n    H --> R\n    R --> T\n    T --> O\n    O --> J\n    T --> U",
+      "mermaid_file": "page_12_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Hungry for pizza",
+          "step_type": "general",
+          "description": "Hungry for pizza",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Select a pizza",
+          "step_type": "general",
+          "description": "Select a pizza",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Order a pizza",
+          "step_type": "decision",
+          "description": "Order a pizza",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 4,
+            "Branch 2": 11
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Event Gateway",
+          "step_type": "decision",
+          "description": "Event Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 5,
+            "Branch 2": 60
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "pizza received",
+          "step_type": "general",
+          "description": "pizza received",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 6,
+          "step_name": "Ask for the pizza",
+          "step_type": "general",
+          "description": "Ask for the pizza",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 8,
+          "step_name": "Pay the pizza",
+          "step_type": "decision",
+          "description": "Pay the pizza",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 9,
+            "Branch 2": 18
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Eat the pizza",
+          "step_type": "general",
+          "description": "Eat the pizza",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Hunger satisfied",
+          "step_type": "general",
+          "description": "Hunger satisfied",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "pizza order",
+          "step_type": "general",
+          "description": "pizza order",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 12,
+          "step_name": "Order received",
+          "step_type": "decision",
+          "description": "Order received",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 13,
+            "Branch 2": 16
+          }
+        },
+        {
+          "step_number": 13,
+          "step_name": "where is my pizza?",
+          "step_type": "general",
+          "description": "where is my pizza?",
+          "page_reference": "Diagram",
+          "next_steps": 14
+        },
+        {
+          "step_number": 14,
+          "step_name": "Calm customer",
+          "step_type": "general",
+          "description": "Calm customer",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 15,
+          "step_name": "receipt",
+          "step_type": "general",
+          "description": "receipt",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 16,
+          "step_name": "Bake the pizza",
+          "step_type": "general",
+          "description": "Bake the pizza",
+          "page_reference": "Diagram",
+          "next_steps": 17
+        },
+        {
+          "step_number": 17,
+          "step_name": "pizza",
+          "step_type": "general",
+          "description": "pizza",
+          "page_reference": "Diagram",
+          "next_steps": 19
+        },
+        {
+          "step_number": 18,
+          "step_name": "money",
+          "step_type": "general",
+          "description": "money",
+          "page_reference": "Diagram",
+          "next_steps": 20
+        },
+        {
+          "step_number": 19,
+          "step_name": "Deliver the pizza",
+          "step_type": "decision",
+          "description": "Deliver the pizza",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 5,
+            "Branch 2": 20
+          }
+        },
+        {
+          "step_number": 20,
+          "step_name": "Receive payment",
+          "step_type": "decision",
+          "description": "Receive payment",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 15
+          }
+        },
+        {
+          "step_number": 60,
+          "step_name": "minutes",
+          "step_type": "general",
+          "description": "60 minutes",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        }
+      ]
+    },
+    {
+      "workflow_name": "Order Fulfillment Process",
+      "description": "This workflow manages the complete order processing cycle from receipt through delivery, including availability checks, procurement when needed, shipping, payment settlement, and customer communication for delays or unavailable items.",
+      "source": "diagram",
+      "source_image": "page_13_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Order received))\n    B[Check availability]\n    C{Article available}\n    D[Ship article]\n    E[Financial settlement]\n    F((Payment received))\n    G[Procurement]\n    H((Late delivery))\n    I[Inform customer]\n    J((Customer informed))\n    K[Inform customer]\n    L[Remove article from calatogue]\n    M((Article removed))\n    \n    A --> B\n    B --> C\n    C -->|yes| D\n    D --> E\n    E --> F\n    C -->|no| G\n    G --> D\n    H --> I\n    I --> J\n    G -->|undeliverable| K\n    K --> L\n    L --> M",
+      "mermaid_file": "page_13_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Order received",
+          "step_type": "general",
+          "description": "Order received",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Check availability",
+          "step_type": "general",
+          "description": "Check availability",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Article available",
+          "step_type": "decision",
+          "description": "Article available",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "yes": 4,
+            "no": 7
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Ship article",
+          "step_type": "general",
+          "description": "Ship article",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Financial settlement",
+          "step_type": "general",
+          "description": "Financial settlement",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Payment received",
+          "step_type": "general",
+          "description": "Payment received",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "Procurement",
+          "step_type": "decision",
+          "description": "Procurement",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 4,
+            "undeliverable": 11
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Late delivery",
+          "step_type": "general",
+          "description": "Late delivery",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Inform customer",
+          "step_type": "general",
+          "description": "Inform customer",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Customer informed",
+          "step_type": "general",
+          "description": "Customer informed",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "Inform customer",
+          "step_type": "general",
+          "description": "Inform customer",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 12,
+          "step_name": "Remove article from calatogue",
+          "step_type": "general",
+          "description": "Remove article from calatogue",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 13,
+          "step_name": "Article removed",
+          "step_type": "general",
+          "description": "Article removed",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Stock Maintenance Process",
+      "description": "This workflow manages inventory replenishment by monitoring stock levels and triggering procurement when items fall below minimum thresholds. It includes supplier availability checks, order placement based on delivery timeframes, and removal of undeliverable articles from the catalogue.",
+      "source": "diagram",
+      "source_image": "page_14_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((\"Stock level below minimum\"))\n    B[\"Procurement\"]\n    C((\"Article procured\"))\n    D((\"undeliverable\"))\n    E[\"Remove article from catalogue\"]\n    F((\"Article removed\"))\n    G((\"Start\"))\n    H[\"Check availability with supplier\"]\n    I{\"Deliverable?\"}\n    J[\"Order from supplier\"]\n    K([\"article received\"])\n    L((\"Article procured\"))\n    M([\"Late delivery\"])\n    N((\"undeliverable\"))\n    \n    A --> B\n    B --> C\n    B -->|undeliverable| E\n    E --> F\n    G --> H\n    H --> I\n    I -->|<= 2 days| J\n    I -->|> 2 days| M\n    I -->|no| N\n    J --> K\n    K --> L\n    M --> J",
+      "mermaid_file": "page_14_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Stock level below minimum",
+          "step_type": "general",
+          "description": "Stock level below minimum",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Procurement",
+          "step_type": "decision",
+          "description": "Procurement",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 3,
+            "undeliverable": 5
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Article procured",
+          "step_type": "general",
+          "description": "Article procured",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 4,
+          "step_name": "undeliverable",
+          "step_type": "general",
+          "description": "undeliverable",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 5,
+          "step_name": "Remove article from catalogue",
+          "step_type": "general",
+          "description": "Remove article from catalogue",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Article removed",
+          "step_type": "general",
+          "description": "Article removed",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "Check availability with supplier",
+          "step_type": "general",
+          "description": "Check availability with supplier",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Deliverable?",
+          "step_type": "decision",
+          "description": "Deliverable?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "<= 2 days": 9,
+            "> 2 days": 12,
+            "no": 13
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Order from supplier",
+          "step_type": "general",
+          "description": "Order from supplier",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "article received",
+          "step_type": "general",
+          "description": "article received",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Article procured",
+          "step_type": "general",
+          "description": "Article procured",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 12,
+          "step_name": "Late delivery",
+          "step_type": "general",
+          "description": "Late delivery",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 13,
+          "step_name": "undeliverable",
+          "step_type": "general",
+          "description": "undeliverable",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Customer Question Handling",
+      "description": "This workflow manages the process of receiving and resolving customer questions through multiple support levels. Account managers assess questions, escalate through first and second level support as needed, consult development when necessary, and provide solutions back to customers.",
+      "source": "diagram",
+      "source_image": "page_16_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((question received))\n    B[handle question]\n    C{can handle myself?}\n    D[Handle 1st level issue]\n    E{Finished?}\n    F[Handle 2nd level issue]\n    G{Unsure?}\n    H[Sometimes opinion of development is needed]\n    I[Provide feedback]\n    J[Explain solution]\n    K((end))\n    \n    A --> B\n    B --> C\n    C -->|Yes| J\n    C -->|No| D\n    D --> E\n    E -->|Yes| J\n    E -->|no| F\n    F --> G\n    G -->|No| J\n    G -->|Yes| H\n    H --> I\n    I --> J\n    J --> K",
+      "mermaid_file": "page_16_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "question received",
+          "step_type": "general",
+          "description": "question received",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "handle question",
+          "step_type": "general",
+          "description": "handle question",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "can handle myself?",
+          "step_type": "decision",
+          "description": "can handle myself?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Yes": 10,
+            "No": 4
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Handle 1st level issue",
+          "step_type": "general",
+          "description": "Handle 1st level issue",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Finished?",
+          "step_type": "decision",
+          "description": "Finished?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Yes": 10,
+            "no": 6
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Handle 2nd level issue",
+          "step_type": "general",
+          "description": "Handle 2nd level issue",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Unsure?",
+          "step_type": "decision",
+          "description": "Unsure?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "No": 10,
+            "Yes": 8
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Sometimes opinion of development is needed",
+          "step_type": "general",
+          "description": "Sometimes opinion of development is needed",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Provide feedback",
+          "step_type": "general",
+          "description": "Provide feedback",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Explain solution",
+          "step_type": "general",
+          "description": "Explain solution",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "Customer Support Escalation Process",
+      "description": "This workflow manages customer problem resolution through a multi-tiered support system, starting with a key account manager and escalating through first-level support, second-level support, and software developers as needed until the issue is resolved. The process includes decision points at each level to determine if escalation is necessary and provides feedback loops to communicate solutions back through the support chain.",
+      "source": "diagram",
+      "source_image": "page_17_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[Customer has a problem]\n    C[Get problem description]\n    D{Can handle it myself?}\n    E[Ask 1st level support]\n    F[Answer received]\n    G[Explain solution]\n    H((End))\n    I[Issue]\n    J[Handle 1st level issue]\n    K{Result?}\n    L[Ask 2nd level support]\n    M[Answer received]\n    N[Provide feedback for account manager]\n    O((End))\n    P[Ticket received]\n    Q[Handle 2nd level issue]\n    R{Unsure?}\n    S[Sometimes opinion of development is needed]\n    T[Ask developer]\n    U[Answer received]\n    V[Fix in Next release]\n    W[Insert into product backlog]\n    X{Result?}\n    Y[Provide feedback for 1st level support]\n    Z((End))\n    AA[Request from support]\n    AB[Examine problem]\n    AC[Provide feedback for 2nd level support]\n    AD((End))\n    \n    B --> C\n    C --> D\n    D -->|no| E\n    D -->|yes| F\n    F --> G\n    G --> H\n    E --> I\n    I --> J\n    J --> K\n    K -->|Issue resolved| F\n    K -->|2nd level issue| L\n    L --> P\n    M --> N\n    N --> O\n    P --> Q\n    Q --> R\n    R -->|no| X\n    R -->|yes| S\n    S --> T\n    T --> AA\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -->|Issue resolved| Y\n    Y --> Z\n    Y --> M\n    AA --> AB\n    AB --> AC\n    AC --> AD",
+      "mermaid_file": "page_17_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Customer has a problem",
+          "step_type": "general",
+          "description": "Customer has a problem",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Get problem description",
+          "step_type": "general",
+          "description": "Get problem description",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Can handle it myself?",
+          "step_type": "decision",
+          "description": "Can handle it myself?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "no": 4,
+            "yes": 5
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Ask 1st level support",
+          "step_type": "general",
+          "description": "Ask 1st level support",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 5,
+          "step_name": "Answer received",
+          "step_type": "general",
+          "description": "Answer received",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Explain solution",
+          "step_type": "general",
+          "description": "Explain solution",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 7,
+          "step_name": "Issue",
+          "step_type": "general",
+          "description": "Issue",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Handle 1st level issue",
+          "step_type": "general",
+          "description": "Handle 1st level issue",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Result?",
+          "step_type": "decision",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Issue resolved": 5,
+            "2nd level issue": 10
+          }
+        },
+        {
+          "step_number": 10,
+          "step_name": "Ask 2nd level support",
+          "step_type": "general",
+          "description": "Ask 2nd level support",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 11,
+          "step_name": "Answer received",
+          "step_type": "general",
+          "description": "Answer received",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 12,
+          "step_name": "Provide feedback for account manager",
+          "step_type": "general",
+          "description": "Provide feedback for account manager",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 13,
+          "step_name": "Ticket received",
+          "step_type": "general",
+          "description": "Ticket received",
+          "page_reference": "Diagram",
+          "next_steps": 14
+        },
+        {
+          "step_number": 14,
+          "step_name": "Handle 2nd level issue",
+          "step_type": "general",
+          "description": "Handle 2nd level issue",
+          "page_reference": "Diagram",
+          "next_steps": 15
+        },
+        {
+          "step_number": 15,
+          "step_name": "Unsure?",
+          "step_type": "decision",
+          "description": "Unsure?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "no": 21,
+            "yes": 16
+          }
+        },
+        {
+          "step_number": 16,
+          "step_name": "Sometimes opinion of development is needed",
+          "step_type": "general",
+          "description": "Sometimes opinion of development is needed",
+          "page_reference": "Diagram",
+          "next_steps": 17
+        },
+        {
+          "step_number": 17,
+          "step_name": "Ask developer",
+          "step_type": "decision",
+          "description": "Ask developer",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 23,
+            "Branch 2": 18
+          }
+        },
+        {
+          "step_number": 18,
+          "step_name": "Answer received",
+          "step_type": "general",
+          "description": "Answer received",
+          "page_reference": "Diagram",
+          "next_steps": 19
+        },
+        {
+          "step_number": 19,
+          "step_name": "Fix in Next release",
+          "step_type": "general",
+          "description": "Fix in Next release",
+          "page_reference": "Diagram",
+          "next_steps": 20
+        },
+        {
+          "step_number": 20,
+          "step_name": "Insert into product backlog",
+          "step_type": "general",
+          "description": "Insert into product backlog",
+          "page_reference": "Diagram",
+          "next_steps": 21
+        },
+        {
+          "step_number": 21,
+          "step_name": "Result?",
+          "step_type": "general",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": 22,
+          "condition": "Issue resolved"
+        },
+        {
+          "step_number": 22,
+          "step_name": "Provide feedback for 1st level support",
+          "step_type": "decision",
+          "description": "Provide feedback for 1st level support",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 11
+          }
+        },
+        {
+          "step_number": 23,
+          "step_name": "Request from support",
+          "step_type": "general",
+          "description": "Request from support",
+          "page_reference": "Diagram",
+          "next_steps": 24
+        },
+        {
+          "step_number": 24,
+          "step_name": "Examine problem",
+          "step_type": "general",
+          "description": "Examine problem",
+          "page_reference": "Diagram",
+          "next_steps": 25
+        },
+        {
+          "step_number": 25,
+          "step_name": "Provide feedback for 2nd level support",
+          "step_type": "general",
+          "description": "Provide feedback for 2nd level support",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "VIP Customer Support Escalation",
+      "description": "This workflow manages problem resolution for VIP customers through a multi-tiered support system. Issues are escalated from Key Account Manager through 1st level support, 2nd level support, and potentially to software developers until resolved, with feedback provided at each level.",
+      "source": "diagram",
+      "source_image": "page_18_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[VIP customer]\n    C[Customer Has a Problem]\n    D[Key Account Manager]\n    E[Get problem description]\n    F{Can handle myself?}\n    G[Ask 1st level support]\n    H[1st level support agent]\n    I[2nd level issue]\n    J{Result?}\n    K{Unsure?}\n    L[Ask 2nd level support]\n    M[2nd level support agent]\n    N[Ask developer]\n    O[Software developer]\n    P[VIP customer]\n    Q[Explain solution]\n    R[Key account manager]\n    S[Provide feedback for account manager]\n    T[Provide feedback for 1st level support]\n    U[Provide feedback for 2nd level support]\n    V((End))\n    \n    A --> B\n    B --> C\n    C --> D\n    C --> E\n    E --> F\n    F -->|yes| Q\n    F -->|no| D\n    D --> G\n    G --> H\n    H --> I\n    H --> J\n    H --> K\n    J -->|issue resolved| R\n    K --> H\n    H --> T\n    I --> L\n    L --> M\n    M --> M\n    M --> N\n    N --> O\n    M --> U\n    T --> M\n    Q --> V\n    R --> S",
+      "mermaid_file": "page_18_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "VIP customer",
+          "step_type": "general",
+          "description": "VIP customer",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 1,
+          "step_name": "st level support agent",
+          "step_type": "decision",
+          "description": "1st level support agent",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 2,
+            "Branch 2": 9,
+            "Branch 3": 10,
+            "Branch 4": 19
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Customer Has a Problem",
+          "step_type": "decision",
+          "description": "Customer Has a Problem",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 3,
+            "Branch 2": 4
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "nd level issue",
+          "step_type": "general",
+          "description": "2nd level issue",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 2,
+          "step_name": "nd level support agent",
+          "step_type": "decision",
+          "description": "2nd level support agent",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 2,
+            "Branch 2": 13,
+            "Branch 3": 20
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Key Account Manager",
+          "step_type": "general",
+          "description": "Key Account Manager",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 4,
+          "step_name": "Get problem description",
+          "step_type": "general",
+          "description": "Get problem description",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Can handle myself?",
+          "step_type": "decision",
+          "description": "Can handle myself?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "yes": 16,
+            "no": 3
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Ask 1st level support",
+          "step_type": "general",
+          "description": "Ask 1st level support",
+          "page_reference": "Diagram",
+          "next_steps": 1
+        },
+        {
+          "step_number": 9,
+          "step_name": "Result?",
+          "step_type": "general",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": 17,
+          "condition": "issue resolved"
+        },
+        {
+          "step_number": 10,
+          "step_name": "Unsure?",
+          "step_type": "general",
+          "description": "Unsure?",
+          "page_reference": "Diagram",
+          "next_steps": 1
+        },
+        {
+          "step_number": 11,
+          "step_name": "Ask 2nd level support",
+          "step_type": "general",
+          "description": "Ask 2nd level support",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 13,
+          "step_name": "Ask developer",
+          "step_type": "general",
+          "description": "Ask developer",
+          "page_reference": "Diagram",
+          "next_steps": 14
+        },
+        {
+          "step_number": 14,
+          "step_name": "Software developer",
+          "step_type": "general",
+          "description": "Software developer",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 15,
+          "step_name": "VIP customer",
+          "step_type": "general",
+          "description": "VIP customer",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 16,
+          "step_name": "Explain solution",
+          "step_type": "general",
+          "description": "Explain solution",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 17,
+          "step_name": "Key account manager",
+          "step_type": "general",
+          "description": "Key account manager",
+          "page_reference": "Diagram",
+          "next_steps": 18
+        },
+        {
+          "step_number": 18,
+          "step_name": "Provide feedback for account manager",
+          "step_type": "general",
+          "description": "Provide feedback for account manager",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 19,
+          "step_name": "Provide feedback for 1st level support",
+          "step_type": "general",
+          "description": "Provide feedback for 1st level support",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 20,
+          "step_name": "Provide feedback for 2nd level support",
+          "step_type": "general",
+          "description": "Provide feedback for 2nd level support",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Customer Support Ticket Management",
+      "description": "This workflow manages customer problem resolution through a multi-tiered support system. When VIP customers report issues, key account managers either resolve them directly or escalate to 1st/2nd level support agents, with complex issues potentially involving software developers before resolution is communicated back to the customer.",
+      "source": "diagram",
+      "source_image": "page_19_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B{ }\n    C((End))\n    D((Customer has a problem))\n    E[Get problem description]\n    F{Can handle myself?}\n    G[Send mail to support system]\n    H[Answer received]\n    I[Explain solution]\n    J((End))\n    K((Issue received))\n    L[Open ticket]\n    M[edit 1st level ticket]\n    N{Result?}\n    O[Send mail to account manager]\n    P[Close ticket]\n    Q((End))\n    R[edit 2nd level ticket]\n    S{Result?}\n    T[Insert issue into product backlog]\n    U((Ticket received))\n    V[Classify ticket]\n    W[Handle 1st level issue]\n    X[Document 1st level result]\n    Y((End))\n    Z((Ticket received))\n    AA[Handle 2nd level issue]\n    AB{Unsure?}\n    AC[Document 2nd level result]\n    AD((End))\n    AE[Sometimes opinion of development is needed]\n    AF[Ask developer]\n    AG((Request from support))\n    AH[Examine problem]\n    AI[Provide feedback for 2nd level support]\n    AJ((End))\n    \n    A --> B\n    B --> D\n    D --> E\n    E --> F\n    F -->|no| G\n    F -->|yes| I\n    G --> H\n    H --> I\n    I --> J\n    B --> C\n    K --> L\n    L --> M\n    M --> N\n    N -->|Issue resolved| O\n    N -->|2nd level issue| R\n    O --> P\n    P --> Q\n    R --> S\n    S -->|Issue resolved| O\n    S -->|Fix in Next release| T\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Z --> AA\n    AA --> AB\n    AB -->|no| AC\n    AB -->|yes| AE\n    AC --> AD\n    AE --> AF\n    AF --> AA\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    G -.-> K\n    O -.-> H\n    L -.-> U\n    X -.-> M\n    R -.-> Z\n    AC -.-> R\n    AF -.-> AG\n    AI -.-> AA",
+      "mermaid_file": "page_19_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "",
+          "step_type": "decision",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 2
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Customer has a problem",
+          "step_type": "general",
+          "description": "Customer has a problem",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Get problem description",
+          "step_type": "general",
+          "description": "Get problem description",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Can handle myself?",
+          "step_type": "decision",
+          "description": "Can handle myself?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "no": 5,
+            "yes": 7
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Send mail to support system",
+          "step_type": "general",
+          "description": "Send mail to support system",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Answer received",
+          "step_type": "general",
+          "description": "Answer received",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Explain solution",
+          "step_type": "general",
+          "description": "Explain solution",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 8,
+          "step_name": "Issue received",
+          "step_type": "general",
+          "description": "Issue received",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Open ticket",
+          "step_type": "general",
+          "description": "Open ticket",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "edit 1st level ticket",
+          "step_type": "general",
+          "description": "edit 1st level ticket",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Result?",
+          "step_type": "decision",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Issue resolved": 12,
+            "2nd level issue": 14
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Send mail to account manager",
+          "step_type": "general",
+          "description": "Send mail to account manager",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 13,
+          "step_name": "Close ticket",
+          "step_type": "general",
+          "description": "Close ticket",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 14,
+          "step_name": "edit 2nd level ticket",
+          "step_type": "general",
+          "description": "edit 2nd level ticket",
+          "page_reference": "Diagram",
+          "next_steps": 15
+        },
+        {
+          "step_number": 15,
+          "step_name": "Result?",
+          "step_type": "decision",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Issue resolved": 12,
+            "Fix in Next release": 16
+          }
+        },
+        {
+          "step_number": 16,
+          "step_name": "Insert issue into product backlog",
+          "step_type": "general",
+          "description": "Insert issue into product backlog",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 17,
+          "step_name": "Ticket received",
+          "step_type": "general",
+          "description": "Ticket received",
+          "page_reference": "Diagram",
+          "next_steps": 18
+        },
+        {
+          "step_number": 18,
+          "step_name": "Classify ticket",
+          "step_type": "general",
+          "description": "Classify ticket",
+          "page_reference": "Diagram",
+          "next_steps": 19
+        },
+        {
+          "step_number": 19,
+          "step_name": "Handle 1st level issue",
+          "step_type": "general",
+          "description": "Handle 1st level issue",
+          "page_reference": "Diagram",
+          "next_steps": 20
+        },
+        {
+          "step_number": 20,
+          "step_name": "Document 1st level result",
+          "step_type": "general",
+          "description": "Document 1st level result",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 21,
+          "step_name": "Ticket received",
+          "step_type": "general",
+          "description": "Ticket received",
+          "page_reference": "Diagram",
+          "next_steps": 22
+        },
+        {
+          "step_number": 22,
+          "step_name": "Handle 2nd level issue",
+          "step_type": "general",
+          "description": "Handle 2nd level issue",
+          "page_reference": "Diagram",
+          "next_steps": 23
+        },
+        {
+          "step_number": 23,
+          "step_name": "Unsure?",
+          "step_type": "decision",
+          "description": "Unsure?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "no": 24,
+            "yes": 25
+          }
+        },
+        {
+          "step_number": 24,
+          "step_name": "Document 2nd level result",
+          "step_type": "general",
+          "description": "Document 2nd level result",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 25,
+          "step_name": "Sometimes opinion of development is needed",
+          "step_type": "general",
+          "description": "Sometimes opinion of development is needed",
+          "page_reference": "Diagram",
+          "next_steps": 26
+        },
+        {
+          "step_number": 26,
+          "step_name": "Ask developer",
+          "step_type": "general",
+          "description": "Ask developer",
+          "page_reference": "Diagram",
+          "next_steps": 22
+        },
+        {
+          "step_number": 27,
+          "step_name": "Request from support",
+          "step_type": "general",
+          "description": "Request from support",
+          "page_reference": "Diagram",
+          "next_steps": 28
+        },
+        {
+          "step_number": 28,
+          "step_name": "Examine problem",
+          "step_type": "general",
+          "description": "Examine problem",
+          "page_reference": "Diagram",
+          "next_steps": 29
+        },
+        {
+          "step_number": 29,
+          "step_name": "Provide feedback for 2nd level support",
+          "step_type": "general",
+          "description": "Provide feedback for 2nd level support",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "VIP Customer Support",
+      "description": "This workflow manages problem resolution for VIP customers through a key account manager who either handles issues directly or escalates them to a trouble ticket system. The process ensures VIP customers receive personalized support with solutions communicated back through their dedicated account manager.",
+      "source": "diagram",
+      "source_image": "page_20_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((\"Start\"))\n    B((\"Customer has a problem\"))\n    C[\"Get problem description\"]\n    D{\"Can handle myself?\"}\n    E[\"Send mail to support system\"]\n    F([\"Answer received\"])\n    G[\"Explain solution\"]\n    H((\"End\"))\n    I((\"Message receive\"))\n    J((\"Message receive\"))\n    K((\"Message receive\"))\n    L((\"Message receive\"))\n    M((\"Message receive\"))\n    \n    A --> B\n    I --> C\n    J --> C\n    B --> C\n    C --> D\n    D -->|no| E\n    E --> K\n    D -->|yes| F\n    L --> F\n    F --> G\n    G --> M\n    G --> H",
+      "mermaid_file": "page_20_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Customer has a problem",
+          "step_type": "general",
+          "description": "Customer has a problem",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Get problem description",
+          "step_type": "general",
+          "description": "Get problem description",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Can handle myself?",
+          "step_type": "decision",
+          "description": "Can handle myself?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "no": 4,
+            "yes": 5
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Send mail to support system",
+          "step_type": "general",
+          "description": "Send mail to support system",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 5,
+          "step_name": "Answer received",
+          "step_type": "general",
+          "description": "Answer received",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Explain solution",
+          "step_type": "decision",
+          "description": "Explain solution",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 11
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Message receive",
+          "step_type": "general",
+          "description": "Message receive",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 8,
+          "step_name": "Message receive",
+          "step_type": "general",
+          "description": "Message receive",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 9,
+          "step_name": "Message receive",
+          "step_type": "general",
+          "description": "Message receive",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 10,
+          "step_name": "Message receive",
+          "step_type": "general",
+          "description": "Message receive",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 11,
+          "step_name": "Message receive",
+          "step_type": "general",
+          "description": "Message receive",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "IT Support Ticket Management",
+      "description": "This workflow manages the resolution of IT support issues through a two-tier support system. Issues are initially handled by first-level support, and if unresolved, escalated to second-level support for further investigation, potential product backlog insertion, or scheduling for the next release before notifying the account manager and closing the ticket.",
+      "source": "diagram",
+      "source_image": "page_21_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Issue received))\n    B[Open ticket]\n    C[edit 1st level ticket]\n    D{Result?}\n    E[Send mail to account manager]\n    F[Close ticket]\n    G(( ))\n    H[edit 2nd level ticket]\n    I{Result?}\n    J[Fix in Next release]\n    K[Insert issue into product backlog]\n    \n    A --> B\n    B --> C\n    C --> D\n    D -->|Issue resolved| E\n    E --> F\n    F --> G\n    D -->|2nd level issue| H\n    H --> I\n    I -->|Issue resolved| K\n    I --> J\n    J --> K\n    K --> E",
+      "mermaid_file": "page_21_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Issue received",
+          "step_type": "general",
+          "description": "Issue received",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Open ticket",
+          "step_type": "general",
+          "description": "Open ticket",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "edit 1st level ticket",
+          "step_type": "general",
+          "description": "edit 1st level ticket",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Result?",
+          "step_type": "decision",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Issue resolved": 5,
+            "2nd level issue": 8
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Send mail to account manager",
+          "step_type": "general",
+          "description": "Send mail to account manager",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Close ticket",
+          "step_type": "general",
+          "description": "Close ticket",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 8,
+          "step_name": "edit 2nd level ticket",
+          "step_type": "general",
+          "description": "edit 2nd level ticket",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Result?",
+          "step_type": "decision",
+          "description": "Result?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Issue resolved": 11,
+            "Branch 2": 10
+          }
+        },
+        {
+          "step_number": 10,
+          "step_name": "Fix in Next release",
+          "step_type": "general",
+          "description": "Fix in Next release",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Insert issue into product backlog",
+          "step_type": "general",
+          "description": "Insert issue into product backlog",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        }
+      ]
+    },
+    {
+      "workflow_name": "Order Approval Process",
+      "description": "This workflow manages the complete order lifecycle from quotation through approval, handling, shipping, and final review. It includes a conditional approval gateway that routes orders to either standard order handling or direct shipping before converging for final review.",
+      "source": "diagram",
+      "source_image": "page_27_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[Quotation Handling]\n    C[Approve Order]\n    D{ }\n    E[Order Handling]\n    F[Shipping Handling]\n    G{ }\n    H[Review Order]\n    I((End))\n    \n    A --> B\n    B --> C\n    C --> D\n    D -->|Approved| E\n    D --> F\n    E --> G\n    F --> G\n    G --> H\n    H --> I",
+      "mermaid_file": "page_27_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Quotation Handling",
+          "step_type": "general",
+          "description": "Quotation Handling",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Approve Order",
+          "step_type": "general",
+          "description": "Approve Order",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "",
+          "step_type": "decision",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Approved": 4,
+            "Branch 2": 5
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Order Handling",
+          "step_type": "general",
+          "description": "Order Handling",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 5,
+          "step_name": "Shipping Handling",
+          "step_type": "general",
+          "description": "Shipping Handling",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Review Order",
+          "step_type": "general",
+          "description": "Review Order",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "Order Processing Workflow",
+      "description": "This workflow manages the complete order lifecycle from quotation through approval, order handling, shipping, and final review. It includes conditional approval routing and parallel processing of shipping and order tasks before final review.",
+      "source": "diagram",
+      "source_image": "page_28_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((\" \"))\n    B[Quotation Handling]\n    C[Approve Order]\n    D{\" \"}\n    E[Order Handling]\n    F{\" \"}\n    G[Shipping Handling]\n    H{\" \"}\n    I[Review Order]\n    J((\" \"))\n    \n    A --> B\n    B --> C\n    C --> D\n    D -->|Approved| E\n    E --> F\n    F --> G\n    F --> H\n    G --> H\n    H --> I\n    I --> J",
+      "mermaid_file": "page_28_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Quotation Handling",
+          "step_type": "general",
+          "description": "Quotation Handling",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Approve Order",
+          "step_type": "general",
+          "description": "Approve Order",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": 5,
+          "condition": "Approved"
+        },
+        {
+          "step_number": 5,
+          "step_name": "Order Handling",
+          "step_type": "general",
+          "description": "Order Handling",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "",
+          "step_type": "decision",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 7,
+            "Branch 2": 8
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Shipping Handling",
+          "step_type": "general",
+          "description": "Shipping Handling",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Review Order",
+          "step_type": "general",
+          "description": "Review Order",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Order Approval Process",
+      "description": "This workflow manages the complete order lifecycle from initial quotation through approval, parallel processing of order and shipping tasks, and final review before completion. It includes decision gating after approval and synchronized handling of order fulfillment and shipping activities.",
+      "source": "diagram",
+      "source_image": "page_29_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[Quotation Handling]\n    C[Approve Order]\n    D{Gateway after Approve Order}\n    E[Order Handling]\n    F[Shipping Handling]\n    G{Parallel Gateway - Join}\n    H[Review Order]\n    I((End))\n    \n    A --> B\n    B --> C\n    C -->|Approved| D\n    D --> E\n    D --> F\n    E --> G\n    F --> G\n    G --> H\n    H --> I",
+      "mermaid_file": "page_29_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Quotation Handling",
+          "step_type": "general",
+          "description": "Quotation Handling",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Approve Order",
+          "step_type": "general",
+          "description": "Approve Order",
+          "page_reference": "Diagram",
+          "next_steps": 3,
+          "condition": "Approved"
+        },
+        {
+          "step_number": 3,
+          "step_name": "Gateway after Approve Order",
+          "step_type": "decision",
+          "description": "Gateway after Approve Order",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 4,
+            "Branch 2": 5
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Order Handling",
+          "step_type": "general",
+          "description": "Order Handling",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 5,
+          "step_name": "Shipping Handling",
+          "step_type": "general",
+          "description": "Shipping Handling",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Parallel Gateway - Join",
+          "step_type": "general",
+          "description": "Parallel Gateway - Join",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Review Order",
+          "step_type": "general",
+          "description": "Review Order",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "Order Approval Process",
+      "description": "This workflow manages the complete order lifecycle from quotation through customer and product approval, followed by order handling, review, and shipping. The process includes parallel approval steps and conditional routing based on approval status.",
+      "source": "diagram",
+      "source_image": "page_30_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[Quotation Handling]\n    C{Gateway}\n    D[Approve Customer]\n    E[Approve Product]\n    F([Intermediate])\n    G{Gateway}\n    H[Order Handling]\n    I{Gateway}\n    J[Review Order]\n    K((End))\n    L[Shipping Handling]\n    \n    A --> B\n    B --> C\n    C --> D\n    C --> E\n    D --> F\n    E --> F\n    F -->|Approved| G\n    G --> H\n    G --> I\n    I --> J\n    I --> L\n    J --> K\n\nflowchart TD\n    M((Start))\n    N[Quotation Handling]\n    O[Approve Order]\n    P{Gateway}\n    Q[Order Handling]\n    R[Review Order]\n    S[Shipping Handling]\n    T((End))\n    \n    M --> N\n    N --> O\n    O -->|Approved| P\n    P --> Q\n    P --> R\n    P --> S\n    R --> T",
+      "mermaid_file": "page_30_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Quotation Handling",
+          "step_type": "general",
+          "description": "Quotation Handling",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Gateway",
+          "step_type": "decision",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 3,
+            "Branch 2": 4
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Approve Customer",
+          "step_type": "general",
+          "description": "Approve Customer",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 4,
+          "step_name": "Approve Product",
+          "step_type": "general",
+          "description": "Approve Product",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Intermediate",
+          "step_type": "general",
+          "description": "Intermediate",
+          "page_reference": "Diagram",
+          "next_steps": 6,
+          "condition": "Approved"
+        },
+        {
+          "step_number": 6,
+          "step_name": "Gateway",
+          "step_type": "decision",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 7,
+            "Branch 2": 8
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Order Handling",
+          "step_type": "general",
+          "description": "Order Handling",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 8,
+          "step_name": "Gateway",
+          "step_type": "decision",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 9,
+            "Branch 2": 10
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Review Order",
+          "step_type": "general",
+          "description": "Review Order",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 10,
+          "step_name": "Shipping Handling",
+          "step_type": "general",
+          "description": "Shipping Handling",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "Quotation Handling",
+          "step_type": "general",
+          "description": "Quotation Handling",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 12,
+          "step_name": "Approve Order",
+          "step_type": "general",
+          "description": "Approve Order",
+          "page_reference": "Diagram",
+          "next_steps": 13,
+          "condition": "Approved"
+        },
+        {
+          "step_number": 13,
+          "step_name": "Gateway",
+          "step_type": "decision",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 14,
+            "Branch 2": 15,
+            "Branch 3": 16
+          }
+        },
+        {
+          "step_number": 14,
+          "step_name": "Order Handling",
+          "step_type": "general",
+          "description": "Order Handling",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 15,
+          "step_name": "Review Order",
+          "step_type": "general",
+          "description": "Review Order",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 16,
+          "step_name": "Shipping Handling",
+          "step_type": "general",
+          "description": "Shipping Handling",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Customer Product Approval",
+      "description": "A sequential approval workflow that first validates the customer and then approves the associated product. Both approval steps must be completed in order before the process concludes.",
+      "source": "diagram",
+      "source_image": "page_31_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[Approve Customer]\n    C[Approve Product]\n    D((End))\n    \n    A --> B\n    B --> C\n    C --> D",
+      "mermaid_file": "page_31_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Approve Customer",
+          "step_type": "general",
+          "description": "Approve Customer",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Approve Product",
+          "step_type": "general",
+          "description": "Approve Product",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "Order Approval Process",
+      "description": "This workflow manages the complete order lifecycle from quotation through approval, order handling, and shipping, culminating in a final order review. It includes parallel approval of both customer and product before proceeding to fulfillment activities.",
+      "source": "diagram",
+      "source_image": "page_32_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Start))\n    B[Quotation Handling]\n    C[Approve Order]\n    D([Intermediate Event])\n    E{Gateway}\n    F[Order Handling]\n    G[Shipping Handling]\n    H{Gateway}\n    I[Review Order]\n    J((End))\n    \n    A --> B\n    B --> C\n    C -->|Approved| E\n    D --> C\n    E --> F\n    E --> G\n    F --> H\n    G --> H\n    H --> I\n    I --> J\n\nflowchart TD\n    K((Start))\n    L[Approve Customer]\n    M[Approve Product]\n    N((End))\n    \n    K --> L\n    K --> M\n    L --> N\n    M --> N",
+      "mermaid_file": "page_32_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Quotation Handling",
+          "step_type": "general",
+          "description": "Quotation Handling",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Approve Order",
+          "step_type": "general",
+          "description": "Approve Order",
+          "page_reference": "Diagram",
+          "next_steps": 4,
+          "condition": "Approved"
+        },
+        {
+          "step_number": 3,
+          "step_name": "Intermediate Event",
+          "step_type": "general",
+          "description": "Intermediate Event",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 4,
+          "step_name": "Gateway",
+          "step_type": "decision",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 5,
+            "Branch 2": 6
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Order Handling",
+          "step_type": "general",
+          "description": "Order Handling",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 6,
+          "step_name": "Shipping Handling",
+          "step_type": "general",
+          "description": "Shipping Handling",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Gateway",
+          "step_type": "general",
+          "description": "Gateway",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Review Order",
+          "step_type": "general",
+          "description": "Review Order",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 9,
+          "step_name": "Approve Customer",
+          "step_type": "general",
+          "description": "Approve Customer",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 10,
+          "step_name": "Approve Product",
+          "step_type": "general",
+          "description": "Approve Product",
+          "page_reference": "Diagram"
+        }
+      ]
+    },
+    {
+      "workflow_name": "Nobel Prize Selection Process",
+      "description": "This workflow manages the annual Nobel Prize in Medicine selection process, from sending nomination invitations and collecting candidate assessments to final laureate selection and award ceremony. It coordinates activities across multiple stakeholders including the Nobel Committee, nominators, expert reviewers, and the Nobel Assembly over a multi-month evaluation period.",
+      "source": "diagram",
+      "source_image": "page_34_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((\"September Year n-1\"))\n    B[\"Send Nomination Form\"]\n    C[\"Collect Completed Forms\"]\n    D[\"Screen & Select Preliminary Candidates\"]\n    E[\"Determine Need for Expert Assistance\"]\n    F{\"Expert Assistance Required?\"}\n    G[\"Send List of Preliminary Candidates\"]\n    H[\"Collect Candidates Assessment Reports\"]\n    I[\"Select Final Candidates and their works\"]\n    J[\"Write Recommendations\"]\n    K[\"Send Report with Recommendations\"]\n    L[\"Hold Nobel Prize Award Ceremony\"]\n    M((End))\n    N((Start))\n    O[\"Identify Potential Nominee(s)\"]\n    P[\"Send Nominee Completed Form(s)\"]\n    Q((End))\n    R((Start))\n    S[\"Assess Candidate Work\"]\n    T[\"Send Candidates Assessment Report\"]\n    U((End))\n    V((Start))\n    W[\"Discuss Candidates (Meeting 1)\"]\n    X[\"Select Laureate (Meeting 2)\"]\n    Y[\"Announce Nobel Prize Laureates\"]\n    Z((\"Announcement Made\"))\n    AA((Start))\n    AB[\"Announcement\"]\n    AC((End))\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -->|Yes| G\n    F -->|No| H\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    B -->|Nomination Invitation| O\n    O --> P\n    P -->|Completed Nomination Forms| C\n    G -->|List of Candidates to be Assessed| S\n    S --> T\n    T -->|Assessment| H\n    I -->|Candidates Assessments| W\n    W --> X\n    X --> Y\n    K -->|Report with Recommendations| Y\n    Y --> Z\n    Y --> AB",
+      "mermaid_file": "page_34_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "September Year n-1",
+          "step_type": "general",
+          "description": "September Year n-1",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Send Nomination Form",
+          "step_type": "decision",
+          "description": "Send Nomination Form",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 3,
+            "Nomination Invitation": 13
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Collect Completed Forms",
+          "step_type": "general",
+          "description": "Collect Completed Forms",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Screen & Select Preliminary Candidates",
+          "step_type": "general",
+          "description": "Screen & Select Preliminary Candidates",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Determine Need for Expert Assistance",
+          "step_type": "general",
+          "description": "Determine Need for Expert Assistance",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Expert Assistance Required?",
+          "step_type": "decision",
+          "description": "Expert Assistance Required?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Yes": 7,
+            "No": 8
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Send List of Preliminary Candidates",
+          "step_type": "decision",
+          "description": "Send List of Preliminary Candidates",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 8,
+            "List of Candidates to be Assessed": 15
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Collect Candidates Assessment Reports",
+          "step_type": "general",
+          "description": "Collect Candidates Assessment Reports",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Select Final Candidates and their works",
+          "step_type": "decision",
+          "description": "Select Final Candidates and their works",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 10,
+            "Candidates Assessments": 17
+          }
+        },
+        {
+          "step_number": 10,
+          "step_name": "Write Recommendations",
+          "step_type": "general",
+          "description": "Write Recommendations",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Send Report with Recommendations",
+          "step_type": "decision",
+          "description": "Send Report with Recommendations",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 12,
+            "Report with Recommendations": 19
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Hold Nobel Prize Award Ceremony",
+          "step_type": "general",
+          "description": "Hold Nobel Prize Award Ceremony",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 13,
+          "step_name": "Identify Potential Nominee(s",
+          "step_type": "general",
+          "description": "Identify Potential Nominee(s",
+          "page_reference": "Diagram",
+          "next_steps": 14
+        },
+        {
+          "step_number": 14,
+          "step_name": "Send Nominee Completed Form(s",
+          "step_type": "general",
+          "description": "Send Nominee Completed Form(s",
+          "page_reference": "Diagram",
+          "next_steps": 3,
+          "condition": "Completed Nomination Forms"
+        },
+        {
+          "step_number": 15,
+          "step_name": "Assess Candidate Work",
+          "step_type": "general",
+          "description": "Assess Candidate Work",
+          "page_reference": "Diagram",
+          "next_steps": 16
+        },
+        {
+          "step_number": 16,
+          "step_name": "Send Candidates Assessment Report",
+          "step_type": "general",
+          "description": "Send Candidates Assessment Report",
+          "page_reference": "Diagram",
+          "next_steps": 8,
+          "condition": "Assessment"
+        },
+        {
+          "step_number": 17,
+          "step_name": "Discuss Candidates (Meeting 1",
+          "step_type": "general",
+          "description": "Discuss Candidates (Meeting 1",
+          "page_reference": "Diagram",
+          "next_steps": 18
+        },
+        {
+          "step_number": 18,
+          "step_name": "Select Laureate (Meeting 2",
+          "step_type": "general",
+          "description": "Select Laureate (Meeting 2",
+          "page_reference": "Diagram",
+          "next_steps": 19
+        },
+        {
+          "step_number": 19,
+          "step_name": "Announce Nobel Prize Laureates",
+          "step_type": "decision",
+          "description": "Announce Nobel Prize Laureates",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 20,
+            "Branch 2": 21
+          }
+        },
+        {
+          "step_number": 20,
+          "step_name": "Announcement Made",
+          "step_type": "general",
+          "description": "Announcement Made",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 21,
+          "step_name": "Announcement",
+          "step_type": "general",
+          "description": "Announcement",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "BPMN Sub-Process Examples",
+      "description": "This workflow demonstrates various BPMN sub-process modeling techniques including expanded sub-processes, collapsed sub-processes, and multi-lane organizational structures. It serves as a reference guide for different ways to represent hierarchical process decomposition and swimlane configurations.",
+      "source": "diagram",
+      "source_image": "page_37_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((StartEvent))\n    B((SubProcessStart))\n    C[Activity]\n    D((SubProcessEnd))\n    E((EndEvent))\n    F((StartEvent))\n    G[SubProcess]\n    H((EndEvent))\n    I((SubProcessStart))\n    J[Activity]\n    K((SubProcessEnd))\n    L[Manual Task]\n    M[Sub Process]\n    N[Document]\n    O[User Task]\n    \n    A -->|a| B\n    B -->|b| C\n    C -->|c| D\n    D -->|d| E\n    F -->|a| G\n    G -->|d| H\n    I -->|b| J\n    J -->|c| K\n    L -->|a| M\n    M -->|b| O\n    N -->|c| O",
+      "mermaid_file": "page_37_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "StartEvent",
+          "step_type": "general",
+          "description": "StartEvent",
+          "page_reference": "Diagram",
+          "next_steps": 2,
+          "condition": "a"
+        },
+        {
+          "step_number": 2,
+          "step_name": "SubProcessStart",
+          "step_type": "general",
+          "description": "SubProcessStart",
+          "page_reference": "Diagram",
+          "next_steps": 3,
+          "condition": "b"
+        },
+        {
+          "step_number": 3,
+          "step_name": "Activity",
+          "step_type": "general",
+          "description": "Activity",
+          "page_reference": "Diagram",
+          "next_steps": 4,
+          "condition": "c"
+        },
+        {
+          "step_number": 4,
+          "step_name": "SubProcessEnd",
+          "step_type": "general",
+          "description": "SubProcessEnd",
+          "page_reference": "Diagram",
+          "next_steps": 5,
+          "condition": "d"
+        },
+        {
+          "step_number": 5,
+          "step_name": "EndEvent",
+          "step_type": "general",
+          "description": "EndEvent",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 6,
+          "step_name": "StartEvent",
+          "step_type": "general",
+          "description": "StartEvent",
+          "page_reference": "Diagram",
+          "next_steps": 7,
+          "condition": "a"
+        },
+        {
+          "step_number": 7,
+          "step_name": "SubProcess",
+          "step_type": "general",
+          "description": "SubProcess",
+          "page_reference": "Diagram",
+          "next_steps": 8,
+          "condition": "d"
+        },
+        {
+          "step_number": 8,
+          "step_name": "EndEvent",
+          "step_type": "general",
+          "description": "EndEvent",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "SubProcessStart",
+          "step_type": "general",
+          "description": "SubProcessStart",
+          "page_reference": "Diagram",
+          "next_steps": 10,
+          "condition": "b"
+        },
+        {
+          "step_number": 10,
+          "step_name": "Activity",
+          "step_type": "general",
+          "description": "Activity",
+          "page_reference": "Diagram",
+          "next_steps": 11,
+          "condition": "c"
+        },
+        {
+          "step_number": 11,
+          "step_name": "SubProcessEnd",
+          "step_type": "general",
+          "description": "SubProcessEnd",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 12,
+          "step_name": "Manual Task",
+          "step_type": "general",
+          "description": "Manual Task",
+          "page_reference": "Diagram",
+          "next_steps": 13,
+          "condition": "a"
+        },
+        {
+          "step_number": 13,
+          "step_name": "Sub Process",
+          "step_type": "general",
+          "description": "Sub Process",
+          "page_reference": "Diagram",
+          "next_steps": 15,
+          "condition": "b"
+        },
+        {
+          "step_number": 14,
+          "step_name": "Document",
+          "step_type": "general",
+          "description": "Document",
+          "page_reference": "Diagram",
+          "next_steps": 15,
+          "condition": "c"
+        },
+        {
+          "step_number": 15,
+          "step_name": "User Task",
+          "step_type": "general",
+          "description": "User Task",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "BPMN Collaboration Patterns",
+      "description": "This workflow demonstrates three different BPMN collaboration modeling approaches: vertical collaboration showing message flow between sending and receiving pools, conversation diagrams illustrating multi-participant interactions, and choreography patterns depicting sequential participant task exchanges from start to end.",
+      "source": "diagram",
+      "source_image": "page_38_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[Sending]\n    B[Receiving]\n    C[Participant 1]\n    D[Participant 2]\n    E[Participant 3]\n    F{{Conversation 1}}\n    G{{Conversation 2}}\n    H((StartEvent))\n    I[CT 1]\n    J[CT 2]\n    K[SC]\n    L((EndEvent))\n    \n    A --> B\n    C --> F\n    D --> F\n    C --> E\n    D --> G\n    G --> E\n    H -->|a| I\n    I -->|b| J\n    J -->|c| K\n    K -->|d| L",
+      "mermaid_file": "page_38_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Sending",
+          "step_type": "general",
+          "description": "Sending",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Receiving",
+          "step_type": "general",
+          "description": "Receiving",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 3,
+          "step_name": "Participant 1",
+          "step_type": "decision",
+          "description": "Participant 1",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 6,
+            "Branch 2": 5
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Participant 2",
+          "step_type": "decision",
+          "description": "Participant 2",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 6,
+            "Branch 2": 7
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Participant 3",
+          "step_type": "general",
+          "description": "Participant 3",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 6,
+          "step_name": "Conversation 1",
+          "step_type": "general",
+          "description": "Conversation 1",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "Conversation 2",
+          "step_type": "general",
+          "description": "Conversation 2",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 8,
+          "step_name": "StartEvent",
+          "step_type": "general",
+          "description": "StartEvent",
+          "page_reference": "Diagram",
+          "next_steps": 9,
+          "condition": "a"
+        },
+        {
+          "step_number": 9,
+          "step_name": "CT 1",
+          "step_type": "general",
+          "description": "CT 1",
+          "page_reference": "Diagram",
+          "next_steps": 10,
+          "condition": "b"
+        },
+        {
+          "step_number": 10,
+          "step_name": "CT 2",
+          "step_type": "general",
+          "description": "CT 2",
+          "page_reference": "Diagram",
+          "next_steps": 11,
+          "condition": "c"
+        },
+        {
+          "step_number": 11,
+          "step_name": "SC",
+          "step_type": "general",
+          "description": "SC",
+          "page_reference": "Diagram",
+          "next_steps": 12,
+          "condition": "d"
+        },
+        {
+          "step_number": 12,
+          "step_name": "EndEvent",
+          "step_type": "general",
+          "description": "EndEvent",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Voting Discussion Management Process",
+      "description": "This workflow manages a formal discussion and voting process, including moderator-led discussions, conference calls, vote tallying, and dispute resolution. It handles the complete lifecycle from initial discussion receipt through vote counting, recounts if needed, and final disposition assignment.",
+      "source": "diagram",
+      "source_image": "page_44_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((Discussion Cycle))\n    B[Receive Discussions]\n    C((Warning))\n    D[Mark as Discussed Processed]\n    E[Announce Moderator Discussion]\n    F{ }\n    G[Delay 8 days from Discussion]\n    H[Check Conference Call Compliance]\n    I[Confirm Discussion]\n    J[Conference Calls on Tues Wed Thurs 9 am]\n    K{Any Issues?}\n    L[Decrease Noise Level]\n    M((Relay))\n    N[Mark as Processed Phase 2]\n    O[The Process will now Remain at this Point until the Moderator Confirms]\n    P{ }\n    Q[Escalation Remains in Progress]\n    R[Announce Moderator Vote]\n    S{Moderate Response Warning}\n    T[Moderate Discussion Calls]\n    U[Make Voting Announcement Phase 2]\n    V((Announcements))\n    W[Make Announcements]\n    X((Voting Members))\n    Y[Conference Call in Voting Week]\n    Z[Check Conference Call Compliance]\n    AA{Valid Voting Members?}\n    AB[Underscore Current Disposition]\n    AC{What was the Disposition?}\n    AD[Assign Disposition 1-5 Days]\n    AE[Waiting Task]\n    AF[Delay 13 Days]\n    AG((Delay 1 day))\n    AH[Resolve Disposition Display]\n    AI((Waiting Task))\n    AJ[Set Status on Web Site]\n    AK((Temporary Tray))\n    AL[Announce Vote]\n    AM[Prepare Results]\n    AN{Got Enough Negative Votes?}\n    AO[Distribute to Web Site]\n    AP[Distribute E-mail Votes]\n    AQ{Retrieve Vote Results}\n    AR[Tally Votes 1st Pass]\n    AS((Vote))\n    AT{Reduce Vote Majority?}\n    AU[Reduce Number of Affirmative Votes to Reduce Procedural Vote]\n    AV[Reduce Votes with Variance to Reduce Procedural Vote]\n    AW[Dispute Warning]\n    AX[Dispute Warning]\n    AY[Waiting List]\n    AZ[Dispute Warning]\n    BA[Update Votes]\n    BB[Obtain To Two Solutions]\n    BC[Modify Votes Change Week]\n    BD[Modify Votes Recount]\n    BE((End))\n    BF[Notify Votes Recount Manager]\n    BG[Notify Votes Recount Manager]\n    BH[Make Vote Recount Announcement]\n    BI{ }\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    K -->|Yes| L\n    K -->|No| N\n    L --> M\n    Y --> Z\n    Z --> AA\n    AA -->|No| AB\n    AA -->|Yes| AC\n    AC --> AD\n    AD --> AE\n    AE --> AG\n    AG --> AJ\n    AF --> AK\n    AK --> AL\n    AL --> AM\n    AN -->|No| AO\n    AO --> AP\n    AP --> AQ\n    AR --> AS\n    AT -->|Yes| AU\n    AT -->|No| AV\n    AV --> BA\n    BB --> BC\n    BC --> BE\n    BH --> BI\n    BI --> BF\n    AY --> AZ\n    AZ --> AX\n    R --> U\n    U --> V\n    Q --> W",
+      "mermaid_file": "page_44_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Discussion Cycle",
+          "step_type": "general",
+          "description": "Discussion Cycle",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Receive Discussions",
+          "step_type": "general",
+          "description": "Receive Discussions",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Warning",
+          "step_type": "general",
+          "description": "Warning",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Mark as Discussed Processed",
+          "step_type": "general",
+          "description": "Mark as Discussed Processed",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Announce Moderator Discussion",
+          "step_type": "general",
+          "description": "Announce Moderator Discussion",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Delay 8 days from Discussion",
+          "step_type": "general",
+          "description": "Delay 8 days from Discussion",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Check Conference Call Compliance",
+          "step_type": "general",
+          "description": "Check Conference Call Compliance",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Confirm Discussion",
+          "step_type": "general",
+          "description": "Confirm Discussion",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Conference Calls on Tues Wed Thurs 9 am",
+          "step_type": "general",
+          "description": "Conference Calls on Tues Wed Thurs 9 am",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "Any Issues?",
+          "step_type": "decision",
+          "description": "Any Issues?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Yes": 12,
+            "No": 14
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Decrease Noise Level",
+          "step_type": "general",
+          "description": "Decrease Noise Level",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 13,
+          "step_name": "Relay",
+          "step_type": "general",
+          "description": "Relay",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 14,
+          "step_name": "Mark as Processed Phase 2",
+          "step_type": "general",
+          "description": "Mark as Processed Phase 2",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 15,
+          "step_name": "The Process will now Remain at this Point until the Moderator Confirms",
+          "step_type": "general",
+          "description": "The Process will now Remain at this Point until the Moderator Confirms",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 16,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 17,
+          "step_name": "Escalation Remains in Progress",
+          "step_type": "general",
+          "description": "Escalation Remains in Progress",
+          "page_reference": "Diagram",
+          "next_steps": 23
+        },
+        {
+          "step_number": 18,
+          "step_name": "Announce Moderator Vote",
+          "step_type": "general",
+          "description": "Announce Moderator Vote",
+          "page_reference": "Diagram",
+          "next_steps": 21
+        },
+        {
+          "step_number": 19,
+          "step_name": "Moderate Response Warning",
+          "step_type": "general",
+          "description": "Moderate Response Warning",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 20,
+          "step_name": "Moderate Discussion Calls",
+          "step_type": "general",
+          "description": "Moderate Discussion Calls",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 21,
+          "step_name": "Make Voting Announcement Phase 2",
+          "step_type": "general",
+          "description": "Make Voting Announcement Phase 2",
+          "page_reference": "Diagram",
+          "next_steps": 22
+        },
+        {
+          "step_number": 22,
+          "step_name": "Announcements",
+          "step_type": "general",
+          "description": "Announcements",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 23,
+          "step_name": "Make Announcements",
+          "step_type": "general",
+          "description": "Make Announcements",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 24,
+          "step_name": "Voting Members",
+          "step_type": "general",
+          "description": "Voting Members",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 25,
+          "step_name": "Conference Call in Voting Week",
+          "step_type": "general",
+          "description": "Conference Call in Voting Week",
+          "page_reference": "Diagram",
+          "next_steps": 26
+        },
+        {
+          "step_number": 26,
+          "step_name": "Check Conference Call Compliance",
+          "step_type": "general",
+          "description": "Check Conference Call Compliance",
+          "page_reference": "Diagram",
+          "next_steps": 27
+        },
+        {
+          "step_number": 27,
+          "step_name": "Valid Voting Members?",
+          "step_type": "decision",
+          "description": "Valid Voting Members?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "No": 28,
+            "Yes": 29
+          }
+        },
+        {
+          "step_number": 28,
+          "step_name": "Underscore Current Disposition",
+          "step_type": "general",
+          "description": "Underscore Current Disposition",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 29,
+          "step_name": "What was the Disposition?",
+          "step_type": "general",
+          "description": "What was the Disposition?",
+          "page_reference": "Diagram",
+          "next_steps": 30
+        },
+        {
+          "step_number": 30,
+          "step_name": "Assign Disposition 1-5 Days",
+          "step_type": "general",
+          "description": "Assign Disposition 1-5 Days",
+          "page_reference": "Diagram",
+          "next_steps": 31
+        },
+        {
+          "step_number": 31,
+          "step_name": "Waiting Task",
+          "step_type": "general",
+          "description": "Waiting Task",
+          "page_reference": "Diagram",
+          "next_steps": 33
+        },
+        {
+          "step_number": 32,
+          "step_name": "Delay 13 Days",
+          "step_type": "general",
+          "description": "Delay 13 Days",
+          "page_reference": "Diagram",
+          "next_steps": 37
+        },
+        {
+          "step_number": 33,
+          "step_name": "Delay 1 day",
+          "step_type": "general",
+          "description": "Delay 1 day",
+          "page_reference": "Diagram",
+          "next_steps": 36
+        },
+        {
+          "step_number": 34,
+          "step_name": "Resolve Disposition Display",
+          "step_type": "general",
+          "description": "Resolve Disposition Display",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 35,
+          "step_name": "Waiting Task",
+          "step_type": "general",
+          "description": "Waiting Task",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 36,
+          "step_name": "Set Status on Web Site",
+          "step_type": "general",
+          "description": "Set Status on Web Site",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 37,
+          "step_name": "Temporary Tray",
+          "step_type": "general",
+          "description": "Temporary Tray",
+          "page_reference": "Diagram",
+          "next_steps": 38
+        },
+        {
+          "step_number": 38,
+          "step_name": "Announce Vote",
+          "step_type": "general",
+          "description": "Announce Vote",
+          "page_reference": "Diagram",
+          "next_steps": 39
+        },
+        {
+          "step_number": 39,
+          "step_name": "Prepare Results",
+          "step_type": "general",
+          "description": "Prepare Results",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 40,
+          "step_name": "Got Enough Negative Votes?",
+          "step_type": "general",
+          "description": "Got Enough Negative Votes?",
+          "page_reference": "Diagram",
+          "next_steps": 41,
+          "condition": "No"
+        },
+        {
+          "step_number": 41,
+          "step_name": "Distribute to Web Site",
+          "step_type": "general",
+          "description": "Distribute to Web Site",
+          "page_reference": "Diagram",
+          "next_steps": 42
+        },
+        {
+          "step_number": 42,
+          "step_name": "Distribute E-mail Votes",
+          "step_type": "general",
+          "description": "Distribute E-mail Votes",
+          "page_reference": "Diagram",
+          "next_steps": 43
+        },
+        {
+          "step_number": 43,
+          "step_name": "Retrieve Vote Results",
+          "step_type": "general",
+          "description": "Retrieve Vote Results",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 44,
+          "step_name": "Tally Votes 1st Pass",
+          "step_type": "general",
+          "description": "Tally Votes 1st Pass",
+          "page_reference": "Diagram",
+          "next_steps": 45
+        },
+        {
+          "step_number": 45,
+          "step_name": "Vote",
+          "step_type": "general",
+          "description": "Vote",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 46,
+          "step_name": "Reduce Vote Majority?",
+          "step_type": "decision",
+          "description": "Reduce Vote Majority?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Yes": 47,
+            "No": 48
+          }
+        },
+        {
+          "step_number": 47,
+          "step_name": "Reduce Number of Affirmative Votes to Reduce Procedural Vote",
+          "step_type": "general",
+          "description": "Reduce Number of Affirmative Votes to Reduce Procedural Vote",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 48,
+          "step_name": "Reduce Votes with Variance to Reduce Procedural Vote",
+          "step_type": "general",
+          "description": "Reduce Votes with Variance to Reduce Procedural Vote",
+          "page_reference": "Diagram",
+          "next_steps": 53
+        },
+        {
+          "step_number": 49,
+          "step_name": "Dispute Warning",
+          "step_type": "general",
+          "description": "Dispute Warning",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 50,
+          "step_name": "Dispute Warning",
+          "step_type": "general",
+          "description": "Dispute Warning",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 51,
+          "step_name": "Waiting List",
+          "step_type": "general",
+          "description": "Waiting List",
+          "page_reference": "Diagram",
+          "next_steps": 52
+        },
+        {
+          "step_number": 52,
+          "step_name": "Dispute Warning",
+          "step_type": "general",
+          "description": "Dispute Warning",
+          "page_reference": "Diagram",
+          "next_steps": 50
+        },
+        {
+          "step_number": 53,
+          "step_name": "Update Votes",
+          "step_type": "general",
+          "description": "Update Votes",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 54,
+          "step_name": "Obtain To Two Solutions",
+          "step_type": "general",
+          "description": "Obtain To Two Solutions",
+          "page_reference": "Diagram",
+          "next_steps": 55
+        },
+        {
+          "step_number": 55,
+          "step_name": "Modify Votes Change Week",
+          "step_type": "general",
+          "description": "Modify Votes Change Week",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 56,
+          "step_name": "Modify Votes Recount",
+          "step_type": "general",
+          "description": "Modify Votes Recount",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 57,
+          "step_name": "Notify Votes Recount Manager",
+          "step_type": "general",
+          "description": "Notify Votes Recount Manager",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 58,
+          "step_name": "Notify Votes Recount Manager",
+          "step_type": "general",
+          "description": "Notify Votes Recount Manager",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 59,
+          "step_name": "Make Vote Recount Announcement",
+          "step_type": "general",
+          "description": "Make Vote Recount Announcement",
+          "page_reference": "Diagram",
+          "next_steps": 60
+        },
+        {
+          "step_number": 60,
+          "step_name": "",
+          "step_type": "general",
+          "description": "",
+          "page_reference": "Diagram",
+          "next_steps": 57
+        }
+      ]
+    }
+  ]
+}

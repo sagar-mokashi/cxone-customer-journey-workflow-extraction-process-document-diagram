@@ -1,0 +1,292 @@
+{
+  "pdf_name": "Business-Process-Document-1",
+  "total_workflows": 2,
+  "workflows": [
+    {
+      "workflow_name": "Acme Personnel Staffing Process",
+      "description": "This workflow outlines the end-to-end process for identifying, recruiting, and hiring qualified internal staff to fulfill Acme Corporation's operational division staffing needs through a standardized approach.",
+      "source": "text",
+      "workflow_type": "hybrid",
+      "confidence_score": 0.95,
+      "section_indicator": "Sample Business Process Document",
+      "pdf_page_range": "4-6",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Identify Staffing Need",
+          "step_type": "start",
+          "description": "Acme Corp. operational division identifies an internal staffing need and notifies Human Resources.",
+          "page_reference": "Page 4",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Request Job Details",
+          "step_type": "general",
+          "description": "Human Resources provides the operational division with a data sheet soliciting a detailed job description and a list of key skill sets needed by potential applicants.",
+          "page_reference": "Page 4",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Obtain Executive Approval",
+          "step_type": "general",
+          "description": "Human Resources receives completed data sheet and acquires approval through executive staff to solicit for candidates to fill the staffing need.",
+          "page_reference": "Page 4",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Post Solicitation",
+          "step_type": "general",
+          "description": "Human Resources posts the solicitation on existing job boards and Acme Corp. web site with detailed job description, skill sets, and application deadline date.",
+          "page_reference": "Page 4",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Compile Applications",
+          "step_type": "general",
+          "description": "Upon application deadline date, Human Resources compiles list of applications and forwards to operational division for screening.",
+          "page_reference": "Page 4",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Screen Applicants",
+          "step_type": "general",
+          "description": "Operational division screens qualified applicants and provides Human Resources with names of applicants for initial interviews.",
+          "page_reference": "Page 4",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Schedule Initial Interviews",
+          "step_type": "general",
+          "description": "Human Resources schedules interviews with candidates and operational division.",
+          "page_reference": "Page 5",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Notify Candidates for Second Interviews",
+          "step_type": "decision",
+          "description": "Upon completion of initial interviews, operational division notifies Human Resources of names of candidates for second interviews.",
+          "page_reference": "Page 5",
+          "next_steps": {
+            "No Qualified Candidates": 14,
+            "Qualified Candidates": 9
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Schedule Second Interviews",
+          "step_type": "general",
+          "description": "Human Resources Division schedules second interview with candidates and operational division.",
+          "page_reference": "Page 5",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Notify Selection",
+          "step_type": "general",
+          "description": "Following second interviews the operational division notifies Human Resources of its selection.",
+          "page_reference": "Page 5",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Send Offer Letter",
+          "step_type": "decision",
+          "description": "Human Resources notifies the selected candidate and sends the candidate an offer letter.",
+          "page_reference": "Page 5",
+          "next_steps": {
+            "Candidate Accepts Offer": 12,
+            "Candidate Rejects Offer": 15
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Receive Signed Offer",
+          "step_type": "general",
+          "description": "Human Resources receives the candidate's signed offer letter.",
+          "page_reference": "Page 5",
+          "next_steps": 13
+        },
+        {
+          "step_number": 13,
+          "step_name": "Create Personnel Folder",
+          "step_type": "general",
+          "description": "Human Resources initiates the creation of a new personnel folder for the candidate and schedules a start date.",
+          "page_reference": "Page 5",
+          "next_steps": 16
+        },
+        {
+          "step_number": 14,
+          "step_name": "Revise Job Description",
+          "step_type": "general",
+          "description": "In steps 8-10, if no interviewed candidates are deemed qualified, then the job description and key skill sets will be re-written by the operational division, re-submitted to Human Resources, and the Personnel Staffing Process will begin again.",
+          "page_reference": "Page 5",
+          "next_steps": 1
+        },
+        {
+          "step_number": 15,
+          "step_name": "Notify Alternate Candidate",
+          "step_type": "general",
+          "description": "In step 11, if candidate does not sign and return the offer letter, a successful alternate candidate will be notified and made an offer.",
+          "page_reference": "Page 5",
+          "next_steps": 11
+        },
+        {
+          "step_number": 16,
+          "step_name": "Process Completion",
+          "step_type": "end",
+          "description": "Personnel Staffing Process ends and new employee is handed off to New Employee Onboarding Process.",
+          "page_reference": "Page 5",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Employee Recruitment Process",
+      "description": "This workflow manages the end-to-end hiring process from identifying staffing needs through posting positions, screening and interviewing candidates, making offers, and onboarding new employees. It involves coordination between HR and operational divisions with feedback loops for rejected offers and unqualified candidate pools.",
+      "source": "diagram",
+      "source_image": "page_7_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[/\"Input\"/]\n    B[\"Operational Division (Op Div) identifies staffing need and notifies HR\"]\n    C[/\"Process\"/]\n    D[\"HR provides Op Div with Data Sheet to fill out\"]\n    E[\"HR receives data sheet and gets executive approval\"]\n    F[\"HR posts solicitation for applicants\"]\n    G[\"HR compiles applicants and sends to Op Div\"]\n    H[\"Op Div screens applicants and gives names to HR\"]\n    I[\"HR schedules initial interviews\"]\n    J[\"Op Div completes initial interviews and notifies HR of names for second interviews\"]\n    K[\"HR schedules second interviews with candidates and Op Div\"]\n    L[\"Following interviews Op Div notifies HR of its selection\"]\n    M[\"HR notifies candidate and sends candidate an offer letter\"]\n    N[\"HR receives candidate's signed offer letter\"]\n    O[\"HR creates new personnel folder for candidate and schedules start date\"]\n    P[/\"Output\"/]\n    Q[\"Candidate officially hired and New Employee Onboarding Process begins\"]\n    R[\"If candidate does not accept offer, the next qualified applicant is made an offer\"]\n    S[\"If no candidates are qualified, data sheet is revised with more detailed requirements/qualifications and process starts from beginning\"]\n    \n    A --> B\n    B --> D\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    M --> R\n    R --> M\n    S --> D",
+      "mermaid_file": "page_7_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Operational Division (Op Div",
+          "step_type": "general",
+          "description": "Operational Division (Op Div",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "HR provides Op Div with Data Sheet to fill out",
+          "step_type": "general",
+          "description": "HR provides Op Div with Data Sheet to fill out",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "HR receives data sheet and gets executive approval",
+          "step_type": "general",
+          "description": "HR receives data sheet and gets executive approval",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "HR posts solicitation for applicants",
+          "step_type": "general",
+          "description": "HR posts solicitation for applicants",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "HR compiles applicants and sends to Op Div",
+          "step_type": "general",
+          "description": "HR compiles applicants and sends to Op Div",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Op Div screens applicants and gives names to HR",
+          "step_type": "general",
+          "description": "Op Div screens applicants and gives names to HR",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "HR schedules initial interviews",
+          "step_type": "general",
+          "description": "HR schedules initial interviews",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Op Div completes initial interviews and notifies HR of names for second interviews",
+          "step_type": "general",
+          "description": "Op Div completes initial interviews and notifies HR of names for second interviews",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "HR schedules second interviews with candidates and Op Div",
+          "step_type": "general",
+          "description": "HR schedules second interviews with candidates and Op Div",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Following interviews Op Div notifies HR of its selection",
+          "step_type": "general",
+          "description": "Following interviews Op Div notifies HR of its selection",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "HR notifies candidate and sends candidate an offer letter",
+          "step_type": "decision",
+          "description": "HR notifies candidate and sends candidate an offer letter",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 12,
+            "Branch 2": 15
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "HR receives candidate's signed offer letter",
+          "step_type": "general",
+          "description": "HR receives candidate's signed offer letter",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 13,
+          "step_name": "HR creates new personnel folder for candidate and schedules start date",
+          "step_type": "general",
+          "description": "HR creates new personnel folder for candidate and schedules start date",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 14,
+          "step_name": "Candidate officially hired and New Employee Onboarding Process begins",
+          "step_type": "general",
+          "description": "Candidate officially hired and New Employee Onboarding Process begins",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 15,
+          "step_name": "If candidate does not accept offer, the next qualified applicant is made an offer",
+          "step_type": "general",
+          "description": "If candidate does not accept offer, the next qualified applicant is made an offer",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 16,
+          "step_name": "If no candidates are qualified, data sheet is revised with more detailed requirements/qualifications",
+          "step_type": "general",
+          "description": "If no candidates are qualified, data sheet is revised with more detailed requirements/qualifications and process starts from beginning",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        }
+      ]
+    }
+  ]
+}

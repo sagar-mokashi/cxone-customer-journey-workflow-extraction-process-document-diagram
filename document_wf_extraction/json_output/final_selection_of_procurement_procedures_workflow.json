@@ -1,0 +1,493 @@
+{
+  "id": "aa259238-9652-46c1-8b66-0c30be4e35c9",
+  "name": "Selection of procurement procedures",
+  "description": "Process for selecting appropriate procurement procedures for operations outside the European Union.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "cd22f6e1-146b-4435-8bea-638a9143d98f": {
+      "id": "cd22f6e1-146b-4435-8bea-638a9143d98f",
+      "data": {
+        "type": "Start",
+        "name": "Determine operation sector classification",
+        "description": "Identify if operation is in public sector or private sector based on entity type and market conditions."
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "421a2c9f-2439-4552-b22f-f3e9b4f31422": {
+      "id": "421a2c9f-2439-4552-b22f-f3e9b4f31422",
+      "data": {
+        "type": "Decision",
+        "name": "Check sector type",
+        "description": "Evaluate whether the operation falls under public sector, private sector, or concession operations.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Public sector operation\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"3a1c3fcc-b156-4f19-a610-455cd96e8793\", \"BranchName\": \"Public sector operation\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Private sector operation\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"9a15a418-2b43-4fbc-a910-a4035084dbbb\", \"BranchName\": \"Private sector operation\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Concession operation\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"9ed90045-d5eb-4c3c-8a26-71d9a1107672\", \"BranchName\": \"Concession operation\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"45f90ce2-c3ca-47ab-bb5d-5664160bda4a\", \"BranchName\": \"Specific operation type\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "97032b3a-3e00-42e6-b8e2-efa7a61610d9": {
+      "id": "97032b3a-3e00-42e6-b8e2-efa7a61610d9",
+      "data": {
+        "type": "General",
+        "name": "Ensure no contract splitting",
+        "description": "Verify that proposed contract is not split to evade application of procurement guide."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9bbc9302-d3b8-46ca-9c00-448c2603b0bf": {
+      "id": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+      "data": {
+        "type": "Decision",
+        "name": "Select appropriate public sector procedure",
+        "description": "Choose from open, restricted, competitive dialogue, competitive with negotiation, negotiated, national competitive bidding, shopping, direct contracting, or force account procedures.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Standard public contracts\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"5fc81c55-1b78-4b32-a996-ed44dcf11403\", \"BranchName\": \"Standard public contracts\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Large or complex contracts\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"155ef2fe-f63a-4433-b55d-feee8d7735f1\", \"BranchName\": \"Large or complex contracts\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Particularly complex contracts\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"829eb268-0637-4ec3-9381-f29ac0a20a98\", \"BranchName\": \"Particularly complex contracts\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Negotiations necessary\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"3dc8599f-ea90-4f98-a3c6-1e928656fc91\", \"BranchName\": \"Negotiations necessary\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Exceptional cases\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"753e88be-0230-4e1d-ada2-09700ec83717\", \"BranchName\": \"Exceptional cases\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"01207abe-deb8-4ff5-8c3a-0cd077d55fc2\", \"BranchName\": \"Small contracts unlikely to attract foreign competition\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ccfde597-8bad-461f-9d35-e23bbf062dc9": {
+      "id": "ccfde597-8bad-461f-9d35-e23bbf062dc9",
+      "data": {
+        "type": "General",
+        "name": "Apply open procedure",
+        "description": "Use open procedure with publication in OJEU and/or EIB website for most common public contracts."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d6176692-c8f2-4b3b-a565-745133cfea13": {
+      "id": "d6176692-c8f2-4b3b-a565-745133cfea13",
+      "data": {
+        "type": "General",
+        "name": "Apply restricted procedure",
+        "description": "Use restricted procedure with publication in OJEU and/or EIB website for large or complex contracts requiring pre-qualification."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "982f0aaf-ff97-4a5f-adbf-0ae2f8d0f552": {
+      "id": "982f0aaf-ff97-4a5f-adbf-0ae2f8d0f552",
+      "data": {
+        "type": "General",
+        "name": "Apply competitive dialogue",
+        "description": "Use competitive dialogue with publication when promoter cannot objectively define technical means or project specifications."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d0a3b874-c50d-4377-899f-80834fb6622f": {
+      "id": "d0a3b874-c50d-4377-899f-80834fb6622f",
+      "data": {
+        "type": "General",
+        "name": "Apply competitive procedure with negotiation",
+        "description": "Use competitive procedure with negotiation when works or services require adaptation to specific needs."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "da48c538-5db6-4cd5-a2ce-ccd62a58f1a0": {
+      "id": "da48c538-5db6-4cd5-a2ce-ccd62a58f1a0",
+      "data": {
+        "type": "General",
+        "name": "Apply negotiated procedure",
+        "description": "Use negotiated procedure with directly established candidate list only in exceptional cases like no suitable tenders or extreme urgency."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7ec090bc-b030-4ef2-a6ac-7e0c75bcd8b2": {
+      "id": "7ec090bc-b030-4ef2-a6ac-7e0c75bcd8b2",
+      "data": {
+        "type": "General",
+        "name": "Apply private sector procedures",
+        "description": "Follow established commercial practices ensuring fair and transparent procedures with competitive prices and appropriate quality."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "56de78c2-6579-4ae7-8c64-9a26499f9923": {
+      "id": "56de78c2-6579-4ae7-8c64-9a26499f9923",
+      "data": {
+        "type": "General",
+        "name": "Apply national competitive bidding or shopping",
+        "description": "Use national procedures for contracts unlikely to attract foreign competition, ensuring economy, efficiency and transparency."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5d0a5057-feab-4734-abf8-17e61cd6df80": {
+      "id": "5d0a5057-feab-4734-abf8-17e61cd6df80",
+      "data": {
+        "type": "Decision",
+        "name": "Verify concessionaire selection process",
+        "description": "Check if concessionaire was selected through formal international tender procedure acceptable to the Bank.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Selected through formal international tender\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"54ca6965-48c7-4292-bc7b-8f9429f979af\", \"BranchName\": \"Selected through formal international tender\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"6f1cf2e2-30d6-4552-b7e3-e73c4bc7a30b\", \"BranchName\": \"Not selected through formal tender but economically reasonable\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7f4ca9b6-bad2-4755-a845-4c67f88abd3a": {
+      "id": "7f4ca9b6-bad2-4755-a845-4c67f88abd3a",
+      "data": {
+        "type": "General",
+        "name": "Apply private sector procurement for concession",
+        "description": "Treat as private sector operation when concessionaire selected through acceptable international tender procedure."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ae913566-f209-4b02-b8d1-70db706092db": {
+      "id": "ae913566-f209-4b02-b8d1-70db706092db",
+      "data": {
+        "type": "Decision",
+        "name": "Review selection process criteria",
+        "description": "Check if adequate international publicity, fair non-discriminatory process, and traceable process criteria are met.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"All criteria met\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"cd007ab8-d955-4b4a-bbfe-3216d7ec464b\", \"BranchName\": \"All criteria met\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b881725e-9318-4ae0-bb28-9f408f6805b5\", \"BranchName\": \"Criteria not met but sufficient added value\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7ae240e6-b04f-4daa-8e9b-d07824e143a1": {
+      "id": "7ae240e6-b04f-4daa-8e9b-d07824e143a1",
+      "data": {
+        "type": "General",
+        "name": "Apply specific operation procedures",
+        "description": "Follow tailored procedures for framework loans, mid-cap loans, share capital operations, funds, or guaranteed loans."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5808471d-dbd0-4a1c-aa4f-f47fb7c367d9": {
+      "id": "5808471d-dbd0-4a1c-aa4f-f47fb7c367d9",
+      "data": {
+        "type": "Decision",
+        "name": "Check for joint co-financing",
+        "description": "Determine if procurement involves joint co-financing with other multi-bilateral financial institutions or international organizations.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Joint co-financing exists\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"7a56b156-0ad7-4983-aabb-74ab5f12dba2\", \"BranchName\": \"Joint co-financing exists\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"1cdb4000-5f0b-4915-9d7e-2612696f9eac\", \"BranchName\": \"No joint co-financing\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "10cbfb3f-c8d8-4672-86b5-2b549dd0ad6d": {
+      "id": "10cbfb3f-c8d8-4672-86b5-2b549dd0ad6d",
+      "data": {
+        "type": "General",
+        "name": "Apply co-financing institution rules",
+        "description": "Use co-financing institution rules if they meet Bank's minimum requirements including widened eligibility and adequate publicity."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3e145fb4-47d0-418f-9866-eff1480b721c": {
+      "id": "3e145fb4-47d0-418f-9866-eff1480b721c",
+      "data": {
+        "type": "General",
+        "name": "Ensure Covenant of Integrity signed",
+        "description": "Require each tenderer or contract beneficiary to sign Covenant of Integrity as per section 3.6."
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "cd22f6e1-146b-4435-8bea-638a9143d98f",
+        "branchType": "output",
+        "branchId": "cd22f6e1-146b-4435-8bea-638a9143d98f-output"
+      },
+      "target": {
+        "taskId": "421a2c9f-2439-4552-b22f-f3e9b4f31422",
+        "branchType": "input",
+        "branchId": "421a2c9f-2439-4552-b22f-f3e9b4f31422-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "421a2c9f-2439-4552-b22f-f3e9b4f31422",
+        "branchType": "output",
+        "branchId": "0e49b63f-e718-4e52-b295-0f27f84c3d2c"
+      },
+      "target": {
+        "taskId": "97032b3a-3e00-42e6-b8e2-efa7a61610d9",
+        "branchType": "input",
+        "branchId": "97032b3a-3e00-42e6-b8e2-efa7a61610d9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "421a2c9f-2439-4552-b22f-f3e9b4f31422",
+        "branchType": "output",
+        "branchId": "ca9cf26d-437b-47e9-b7a7-a3544ff505a3"
+      },
+      "target": {
+        "taskId": "7ec090bc-b030-4ef2-a6ac-7e0c75bcd8b2",
+        "branchType": "input",
+        "branchId": "7ec090bc-b030-4ef2-a6ac-7e0c75bcd8b2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "421a2c9f-2439-4552-b22f-f3e9b4f31422",
+        "branchType": "output",
+        "branchId": "fd3e6517-b674-4b62-8ef7-42ee867f908d"
+      },
+      "target": {
+        "taskId": "5d0a5057-feab-4734-abf8-17e61cd6df80",
+        "branchType": "input",
+        "branchId": "5d0a5057-feab-4734-abf8-17e61cd6df80-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "421a2c9f-2439-4552-b22f-f3e9b4f31422",
+        "branchType": "output",
+        "branchId": "23cb98d2-2292-474c-8c0d-93d9c3556fae"
+      },
+      "target": {
+        "taskId": "7ae240e6-b04f-4daa-8e9b-d07824e143a1",
+        "branchType": "input",
+        "branchId": "7ae240e6-b04f-4daa-8e9b-d07824e143a1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "97032b3a-3e00-42e6-b8e2-efa7a61610d9",
+        "branchType": "output",
+        "branchId": "97032b3a-3e00-42e6-b8e2-efa7a61610d9-output"
+      },
+      "target": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "input",
+        "branchId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "output",
+        "branchId": "73ba7e56-ffa7-4ce9-9ed3-fc42fee87ed0"
+      },
+      "target": {
+        "taskId": "ccfde597-8bad-461f-9d35-e23bbf062dc9",
+        "branchType": "input",
+        "branchId": "ccfde597-8bad-461f-9d35-e23bbf062dc9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "output",
+        "branchId": "8d3137c2-bfe3-4794-b1fd-da40bd6a6811"
+      },
+      "target": {
+        "taskId": "d6176692-c8f2-4b3b-a565-745133cfea13",
+        "branchType": "input",
+        "branchId": "d6176692-c8f2-4b3b-a565-745133cfea13-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "output",
+        "branchId": "0ad36ffe-5d39-45fb-926b-251bbfed8bc3"
+      },
+      "target": {
+        "taskId": "982f0aaf-ff97-4a5f-adbf-0ae2f8d0f552",
+        "branchType": "input",
+        "branchId": "982f0aaf-ff97-4a5f-adbf-0ae2f8d0f552-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "output",
+        "branchId": "3b2cd7a3-c273-416e-8e09-18acb4ad9967"
+      },
+      "target": {
+        "taskId": "d0a3b874-c50d-4377-899f-80834fb6622f",
+        "branchType": "input",
+        "branchId": "d0a3b874-c50d-4377-899f-80834fb6622f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "output",
+        "branchId": "4e466dce-6f3d-43d5-b38e-e1a30dfffa4b"
+      },
+      "target": {
+        "taskId": "da48c538-5db6-4cd5-a2ce-ccd62a58f1a0",
+        "branchType": "input",
+        "branchId": "da48c538-5db6-4cd5-a2ce-ccd62a58f1a0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "output",
+        "branchId": "0cb9adc2-82e9-4c71-9329-d079fffa8daa"
+      },
+      "target": {
+        "taskId": "56de78c2-6579-4ae7-8c64-9a26499f9923",
+        "branchType": "input",
+        "branchId": "56de78c2-6579-4ae7-8c64-9a26499f9923-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5d0a5057-feab-4734-abf8-17e61cd6df80",
+        "branchType": "output",
+        "branchId": "ff996629-bb88-4d46-95ca-bda696abbde8"
+      },
+      "target": {
+        "taskId": "7f4ca9b6-bad2-4755-a845-4c67f88abd3a",
+        "branchType": "input",
+        "branchId": "7f4ca9b6-bad2-4755-a845-4c67f88abd3a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5d0a5057-feab-4734-abf8-17e61cd6df80",
+        "branchType": "output",
+        "branchId": "33afe800-df7c-4517-8a86-2dfac97dfbb1"
+      },
+      "target": {
+        "taskId": "ae913566-f209-4b02-b8d1-70db706092db",
+        "branchType": "input",
+        "branchId": "ae913566-f209-4b02-b8d1-70db706092db-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ae913566-f209-4b02-b8d1-70db706092db",
+        "branchType": "output",
+        "branchId": "c22ef5cc-fc54-4a74-93f4-afc2b305e4f2"
+      },
+      "target": {
+        "taskId": "7f4ca9b6-bad2-4755-a845-4c67f88abd3a",
+        "branchType": "input",
+        "branchId": "7f4ca9b6-bad2-4755-a845-4c67f88abd3a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ae913566-f209-4b02-b8d1-70db706092db",
+        "branchType": "output",
+        "branchId": "57031b96-fcbe-4b98-95aa-d916da9341d8"
+      },
+      "target": {
+        "taskId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf",
+        "branchType": "input",
+        "branchId": "9bbc9302-d3b8-46ca-9c00-448c2603b0bf-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5808471d-dbd0-4a1c-aa4f-f47fb7c367d9",
+        "branchType": "output",
+        "branchId": "89090cc0-e249-473b-8c9d-ecbf3b7413ea"
+      },
+      "target": {
+        "taskId": "10cbfb3f-c8d8-4672-86b5-2b549dd0ad6d",
+        "branchType": "input",
+        "branchId": "10cbfb3f-c8d8-4672-86b5-2b549dd0ad6d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5808471d-dbd0-4a1c-aa4f-f47fb7c367d9",
+        "branchType": "output",
+        "branchId": "8c2618e7-2bcd-441a-8116-8af80338fa72"
+      },
+      "target": {
+        "taskId": "3e145fb4-47d0-418f-9866-eff1480b721c",
+        "branchType": "input",
+        "branchId": "3e145fb4-47d0-418f-9866-eff1480b721c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "10cbfb3f-c8d8-4672-86b5-2b549dd0ad6d",
+        "branchType": "output",
+        "branchId": "10cbfb3f-c8d8-4672-86b5-2b549dd0ad6d-output"
+      },
+      "target": {
+        "taskId": "3e145fb4-47d0-418f-9866-eff1480b721c",
+        "branchType": "input",
+        "branchId": "3e145fb4-47d0-418f-9866-eff1480b721c-input"
+      }
+    }
+  ]
+}

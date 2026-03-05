@@ -1,0 +1,90 @@
+# Extracted Workflow Sections
+**Source Document**: fti_po_business_process_white_paper_2015-10-07.pdf
+**Extraction Date**: 2026-02-19 19:21:22
+**Total Workflows**: 1
+**Total Sections**: 2
+
+================================================================================
+
+# Workflow: Description of Current Nominal Processes
+
+## Metadata
+- **Source**: fti_po_business_process_white_paper_2015-10-07.pdf
+- **Start Page**: 3
+- **Confidence Score**: 95%
+- **Extraction Type**: text
+- **Extracted**: 2026-02-19 19:20:48
+
+## Summary
+Complete end-to-end service procurement process covering requirements formulation through invoicing and validation, including all sequential steps from initial requirements to final payment.
+
+## Content
+
+--- Page 3 ---
+Description of Current Nominal Processes 
+The FAA has established a process with the FTI Vendor to convey requirements for 
+service and the subsequent interactions between the FAA and the FTI Vendor advance these 
+requirements to implemented services.  A high level depiction of the process flow is illustrated in 
+Figure 1.   
+
+--- Page 4 ---
+FTI Program Office Business Processes 
+pg. 4 
+Figure 1: Nominal Business Process 
+The emphasis of this document is placed on the right hand side of the diagram involving 
+the interactions with the FTI vendor.  The left hand side of the diagram provides some context 
+for the internal processes that the FTI program must support.  More detail on the gray boxes 
+corresponding to the Requirements Definition and Generation of Cost Estimates is provided 
+within the Engineering Environment White Paper. 
+3.1 
+
+
+--------------------------------------------------------------------------------
+
+# Workflow: FTI Vendor Service Procurement
+
+## Metadata
+- **Source**: fti_po_business_process_white_paper_2015-10-07.pdf
+- **Image Source**: page_4_diagram.png
+- **Extraction Type**: image
+- **Extracted**: 2026-02-19 19:21:22
+
+## Summary
+This workflow manages the end-to-end process of procuring services from an FTI vendor through an IDB arrangement. It covers requirements definition, cost estimation, vendor quoting, funding allocation, service implementation, and financial tracking until final invoicing and fund expenditure.
+
+## Workflow Diagram
+
+```mermaid
+flowchart TD
+    A[Start]
+    B(Requirements Definition)
+    C(Generate Cost Estimate)
+    D[Alternatives Analysis]
+    E[Convey Requirement To FTI Vendor IDB]
+    F[FTI Vendor Generates Quotes]
+    G[Internal FAA Customer Provides Funding]
+    H[Quotes Are Validated Then Ordered]
+    I[Track Status of Customer Funds]
+    J(Expense Customer Funds)
+    K[Services Are Invoiced]
+    L[Service & Site Acceptance]
+    M[Service Implementation]
+    
+    A --> B
+    B --> C
+    C --> E
+    E --> F
+    F --> H
+    H --> M
+    M --> L
+    L --> K
+    K --> J
+    J --> I
+    G --> J
+    D --> B
+    C --> D
+```
+
+
+--------------------------------------------------------------------------------
+

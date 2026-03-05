@@ -1,0 +1,295 @@
+{
+  "id": "05afc80c-5f32-4ad8-b02d-89ef2a5fcc6c",
+  "name": "Competitive Sealed Proposals",
+  "description": "Procurement workflow using RFP or RFQ process including evaluation and award procedures.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "efe547d5-e169-4b15-9e6d-7d4d7682a97c": {
+      "id": "efe547d5-e169-4b15-9e6d-7d4d7682a97c",
+      "data": {
+        "type": "Start",
+        "name": "Determine Use of RFP/RFQ",
+        "description": "Head purchasing agent determines if competitive sealed bidding is not practicable or advantageous."
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "859b0778-88bd-4227-b542-4575478b2986": {
+      "id": "859b0778-88bd-4227-b542-4575478b2986",
+      "data": {
+        "type": "General",
+        "name": "Submit to Review Board",
+        "description": "Submit detailed written explanation to Public Procurement Review Board for approval determination."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cc5e011e-cfba-418c-b865-254f8f82849a": {
+      "id": "cc5e011e-cfba-418c-b865-254f8f82849a",
+      "data": {
+        "type": "Decision",
+        "name": "Board Approval Decision",
+        "description": "Public Procurement Review Board determines if competitive sealed bidding is not practicable or advantageous.",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Board approves RFP/RFQ use\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"baf18947-f913-4758-a144-667d1461dae4\", \"BranchName\": \"Board approves RFP/RFQ use\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"c608d9b4-1b66-4616-a6d6-5d531aa4d4d3\", \"BranchName\": \"Board denies RFP/RFQ use\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "370d4781-a090-444b-a58f-69911a1ae945": {
+      "id": "370d4781-a090-444b-a58f-69911a1ae945",
+      "data": {
+        "type": "General",
+        "name": "Draft RFP/RFQ Content",
+        "description": "Prepare RFP or RFQ including instructions, purchase description, contract terms, and evaluation factors."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "55ab44d2-fc34-47ee-98f2-7a255705a712": {
+      "id": "55ab44d2-fc34-47ee-98f2-7a255705a712",
+      "data": {
+        "type": "General",
+        "name": "Post Public Notice",
+        "description": "Post notice on Mississippi procurement portal and agency website at least thirty days before."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "eb2c8920-ad2b-4e2b-b16a-b42c76339049": {
+      "id": "eb2c8920-ad2b-4e2b-b16a-b42c76339049",
+      "data": {
+        "type": "General",
+        "name": "Conduct Pre-Proposal Conference",
+        "description": "Hold optional pre-proposal conference at least fourteen days after RFP or RFQ issuance."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0c92704c-5b2d-4718-b924-8603684f3183": {
+      "id": "0c92704c-5b2d-4718-b924-8603684f3183",
+      "data": {
+        "type": "General",
+        "name": "Appoint Evaluation Committee",
+        "description": "Appoint evaluation committee members with relevant experience and no conflicts of interest disclosed."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d7372142-9272-45de-8a6a-0a73040772fc": {
+      "id": "d7372142-9272-45de-8a6a-0a73040772fc",
+      "data": {
+        "type": "General",
+        "name": "Receive and Register Proposals",
+        "description": "Date-stamp proposals upon receipt, assign identifying numbers without revealing offerer names to committee."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "63d424ca-7d0c-4411-9db9-db12d03c1b58": {
+      "id": "63d424ca-7d0c-4411-9db9-db12d03c1b58",
+      "data": {
+        "type": "General",
+        "name": "Evaluate Proposals",
+        "description": "Evaluation committee classifies proposals as acceptable, potentially acceptable, or unacceptable using approved criteria."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b151bf47-f8d4-4b00-81b4-c5bebd35d5ac": {
+      "id": "b151bf47-f8d4-4b00-81b4-c5bebd35d5ac",
+      "data": {
+        "type": "General",
+        "name": "Conduct Discussions",
+        "description": "Hold recorded discussions with offerers to promote understanding and facilitate arriving at contract."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d9bd9d2d-a4ff-4f2f-9112-ff9d9de2ffc7": {
+      "id": "d9bd9d2d-a4ff-4f2f-9112-ff9d9de2ffc7",
+      "data": {
+        "type": "General",
+        "name": "Request Best and Final Offers",
+        "description": "Establish common date and time for submission of best and final offers from offerers."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3e7a788c-b0f8-4a2b-aca6-2fb09ca7c03c": {
+      "id": "3e7a788c-b0f8-4a2b-aca6-2fb09ca7c03c",
+      "data": {
+        "type": "General",
+        "name": "Prepare Evaluation Report",
+        "description": "Evaluation committee prepares report ranking offerers, recommending selection, and detailing contract terms and conditions."
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e7c40baa-37a5-4099-8504-ef503d8a67d5": {
+      "id": "e7c40baa-37a5-4099-8504-ef503d8a67d5",
+      "data": {
+        "type": "General",
+        "name": "Publish Award Notice",
+        "description": "Head purchasing agent publishes contract award notice on agency website and Mississippi procurement portal."
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "efe547d5-e169-4b15-9e6d-7d4d7682a97c",
+        "branchType": "output",
+        "branchId": "efe547d5-e169-4b15-9e6d-7d4d7682a97c-output"
+      },
+      "target": {
+        "taskId": "859b0778-88bd-4227-b542-4575478b2986",
+        "branchType": "input",
+        "branchId": "859b0778-88bd-4227-b542-4575478b2986-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "859b0778-88bd-4227-b542-4575478b2986",
+        "branchType": "output",
+        "branchId": "859b0778-88bd-4227-b542-4575478b2986-output"
+      },
+      "target": {
+        "taskId": "cc5e011e-cfba-418c-b865-254f8f82849a",
+        "branchType": "input",
+        "branchId": "cc5e011e-cfba-418c-b865-254f8f82849a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cc5e011e-cfba-418c-b865-254f8f82849a",
+        "branchType": "output",
+        "branchId": "d57d9ef5-5c1c-4aff-9ccc-63a2da0518d7"
+      },
+      "target": {
+        "taskId": "370d4781-a090-444b-a58f-69911a1ae945",
+        "branchType": "input",
+        "branchId": "370d4781-a090-444b-a58f-69911a1ae945-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "370d4781-a090-444b-a58f-69911a1ae945",
+        "branchType": "output",
+        "branchId": "370d4781-a090-444b-a58f-69911a1ae945-output"
+      },
+      "target": {
+        "taskId": "55ab44d2-fc34-47ee-98f2-7a255705a712",
+        "branchType": "input",
+        "branchId": "55ab44d2-fc34-47ee-98f2-7a255705a712-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "55ab44d2-fc34-47ee-98f2-7a255705a712",
+        "branchType": "output",
+        "branchId": "55ab44d2-fc34-47ee-98f2-7a255705a712-output"
+      },
+      "target": {
+        "taskId": "eb2c8920-ad2b-4e2b-b16a-b42c76339049",
+        "branchType": "input",
+        "branchId": "eb2c8920-ad2b-4e2b-b16a-b42c76339049-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "eb2c8920-ad2b-4e2b-b16a-b42c76339049",
+        "branchType": "output",
+        "branchId": "eb2c8920-ad2b-4e2b-b16a-b42c76339049-output"
+      },
+      "target": {
+        "taskId": "0c92704c-5b2d-4718-b924-8603684f3183",
+        "branchType": "input",
+        "branchId": "0c92704c-5b2d-4718-b924-8603684f3183-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0c92704c-5b2d-4718-b924-8603684f3183",
+        "branchType": "output",
+        "branchId": "0c92704c-5b2d-4718-b924-8603684f3183-output"
+      },
+      "target": {
+        "taskId": "d7372142-9272-45de-8a6a-0a73040772fc",
+        "branchType": "input",
+        "branchId": "d7372142-9272-45de-8a6a-0a73040772fc-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d7372142-9272-45de-8a6a-0a73040772fc",
+        "branchType": "output",
+        "branchId": "d7372142-9272-45de-8a6a-0a73040772fc-output"
+      },
+      "target": {
+        "taskId": "63d424ca-7d0c-4411-9db9-db12d03c1b58",
+        "branchType": "input",
+        "branchId": "63d424ca-7d0c-4411-9db9-db12d03c1b58-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "63d424ca-7d0c-4411-9db9-db12d03c1b58",
+        "branchType": "output",
+        "branchId": "63d424ca-7d0c-4411-9db9-db12d03c1b58-output"
+      },
+      "target": {
+        "taskId": "b151bf47-f8d4-4b00-81b4-c5bebd35d5ac",
+        "branchType": "input",
+        "branchId": "b151bf47-f8d4-4b00-81b4-c5bebd35d5ac-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b151bf47-f8d4-4b00-81b4-c5bebd35d5ac",
+        "branchType": "output",
+        "branchId": "b151bf47-f8d4-4b00-81b4-c5bebd35d5ac-output"
+      },
+      "target": {
+        "taskId": "d9bd9d2d-a4ff-4f2f-9112-ff9d9de2ffc7",
+        "branchType": "input",
+        "branchId": "d9bd9d2d-a4ff-4f2f-9112-ff9d9de2ffc7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d9bd9d2d-a4ff-4f2f-9112-ff9d9de2ffc7",
+        "branchType": "output",
+        "branchId": "d9bd9d2d-a4ff-4f2f-9112-ff9d9de2ffc7-output"
+      },
+      "target": {
+        "taskId": "3e7a788c-b0f8-4a2b-aca6-2fb09ca7c03c",
+        "branchType": "input",
+        "branchId": "3e7a788c-b0f8-4a2b-aca6-2fb09ca7c03c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3e7a788c-b0f8-4a2b-aca6-2fb09ca7c03c",
+        "branchType": "output",
+        "branchId": "3e7a788c-b0f8-4a2b-aca6-2fb09ca7c03c-output"
+      },
+      "target": {
+        "taskId": "e7c40baa-37a5-4099-8504-ef503d8a67d5",
+        "branchType": "input",
+        "branchId": "e7c40baa-37a5-4099-8504-ef503d8a67d5-input"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1072 @@
+{
+  "id": "7003035e-98a0-4e9b-8896-cd15d1555e37",
+  "name": "Employee Onboarding Process",
+  "description": "This workflow manages the complete onboarding of new employees, coordinating multiple departments (HR, IT, Facilities, Telecommunications) to handle documentation, system access, workspace setup, equipment provisioning, and employee integration from hiring through their first day.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "39159222-369e-471b-a65b-04eec2145c25": {
+      "id": "39159222-369e-471b-a65b-04eec2145c25",
+      "data": {
+        "type": "Start",
+        "name": "Start",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "fb660fb3-a79d-4b14-a07a-65ef81ad83ce": {
+      "id": "fb660fb3-a79d-4b14-a07a-65ef81ad83ce",
+      "data": {
+        "type": "General",
+        "name": "Telephone services available",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a7af2ab6-444b-4fdd-a476-1a2319703335": {
+      "id": "a7af2ab6-444b-4fdd-a476-1a2319703335",
+      "data": {
+        "type": "General",
+        "name": "Hiring",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e2805269-4fd4-4f0c-a081-20726e02b938": {
+      "id": "e2805269-4fd4-4f0c-a081-20726e02b938",
+      "data": {
+        "type": "General",
+        "name": "Creating a Network account",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "64df0caa-1bdb-4b56-98d3-61edc6775a6e": {
+      "id": "64df0caa-1bdb-4b56-98d3-61edc6775a6e",
+      "data": {
+        "type": "General",
+        "name": "Informing the Manager about account creation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a767baa5-ceb8-40e5-99cb-2c67fcccb147": {
+      "id": "a767baa5-ceb8-40e5-99cb-2c67fcccb147",
+      "data": {
+        "type": "General",
+        "name": "System Access Configuration",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9bfc0294-9692-461a-b231-c65f9ab3c0a1": {
+      "id": "9bfc0294-9692-461a-b231-c65f9ab3c0a1",
+      "data": {
+        "type": "General",
+        "name": "Configuring email account",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2dc8eeea-6a3c-47cd-855f-9b9adf726d44": {
+      "id": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44",
+      "data": {
+        "type": "General",
+        "name": "/Email address/",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0a159e94-8774-410b-8e63-e275ca0c91ac": {
+      "id": "0a159e94-8774-410b-8e63-e275ca0c91ac",
+      "data": {
+        "type": "Decision",
+        "name": "Join",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "48fb49d8-5b34-4aeb-977c-ecf687e17fa7": {
+      "id": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7",
+      "data": {
+        "type": "General",
+        "name": "IT credentials OK",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9ceb3c58-0733-4fe7-9dfc-40dcaf8389c2": {
+      "id": "9ceb3c58-0733-4fe7-9dfc-40dcaf8389c2",
+      "data": {
+        "type": "General",
+        "name": "/Network login and password/",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6ca51339-5691-456c-9044-385cd6cabf71": {
+      "id": "6ca51339-5691-456c-9044-385cd6cabf71",
+      "data": {
+        "type": "General",
+        "name": "Communicate Facilities department about the desktop",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "088565d5-cc87-4220-8735-c87040b04ac2": {
+      "id": "088565d5-cc87-4220-8735-c87040b04ac2",
+      "data": {
+        "type": "General",
+        "name": "Configuring the desktop/laptop",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "069a2e7f-f337-4134-bf4e-27545b817d16": {
+      "id": "069a2e7f-f337-4134-bf4e-27545b817d16",
+      "data": {
+        "type": "General",
+        "name": "Follow up",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f77cd3fa-609d-4109-913b-47e3df55d03b": {
+      "id": "f77cd3fa-609d-4109-913b-47e3df55d03b",
+      "data": {
+        "type": "General",
+        "name": "One day before",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ff7caba4-1bba-4516-aec6-c5d88c660f79": {
+      "id": "ff7caba4-1bba-4516-aec6-c5d88c660f79",
+      "data": {
+        "type": "General",
+        "name": "Monitoring of delivery",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f61e5a86-020c-4ef2-b2ee-5204459ea0c5": {
+      "id": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5",
+      "data": {
+        "type": "General",
+        "name": "Follow up finished",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a3750b47-8302-4c50-a20d-e649af354d17": {
+      "id": "a3750b47-8302-4c50-a20d-e649af354d17",
+      "data": {
+        "type": "General",
+        "name": "Hiring",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2eff19f6-e87d-449f-8e90-ba8b19863161": {
+      "id": "2eff19f6-e87d-449f-8e90-ba8b19863161",
+      "data": {
+        "type": "General",
+        "name": "Introduction and Induction of new employee",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "90a56f74-9d0e-49eb-a466-8bbfb3ffa296": {
+      "id": "90a56f74-9d0e-49eb-a466-8bbfb3ffa296",
+      "data": {
+        "type": "General",
+        "name": "New employee integrated",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40": {
+      "id": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40",
+      "data": {
+        "type": "General",
+        "name": "Scheduling employee start date",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "def3069d-e993-454d-b55f-5e2e04bab42d": {
+      "id": "def3069d-e993-454d-b55f-5e2e04bab42d",
+      "data": {
+        "type": "General",
+        "name": "Hiring and Document Request communication",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cbe31160-c01d-4e29-a2ba-2d1dbf531c0a": {
+      "id": "cbe31160-c01d-4e29-a2ba-2d1dbf531c0a",
+      "data": {
+        "type": "General",
+        "name": "Awaiting delivery of documents for admission",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ccdfa34a-ce77-45a7-9c21-779f5023263f": {
+      "id": "ccdfa34a-ce77-45a7-9c21-779f5023263f",
+      "data": {
+        "type": "General",
+        "name": "Filing of the documents",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bfe8dd8a-2541-4d8a-bf79-31891e480159": {
+      "id": "bfe8dd8a-2541-4d8a-bf79-31891e480159",
+      "data": {
+        "type": "General",
+        "name": "Registering the new employee",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3daf69b1-7e03-43b1-9d48-64dffd1448f9": {
+      "id": "3daf69b1-7e03-43b1-9d48-64dffd1448f9",
+      "data": {
+        "type": "General",
+        "name": "Registering for Benefits",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "387dc588-4233-408c-b6a2-85412d74f59c": {
+      "id": "387dc588-4233-408c-b6a2-85412d74f59c",
+      "data": {
+        "type": "Decision",
+        "name": "Does it demand furnitures?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"bab269ac-9bd0-41db-9a31-6ebc072050c0\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b3756689-39d8-4e7e-ac15-023c6a2242a5\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "95eb944c-4ee7-4425-9a87-6b598b49ad5e": {
+      "id": "95eb944c-4ee7-4425-9a87-6b598b49ad5e",
+      "data": {
+        "type": "General",
+        "name": "Furnitures",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3fc0654a-5e6f-43c8-a0c8-d7f11cf7d7f0": {
+      "id": "3fc0654a-5e6f-43c8-a0c8-d7f11cf7d7f0",
+      "data": {
+        "type": "Decision",
+        "name": "Does it demand IT assets?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"f58e99e2-f7f6-4c31-aada-7729035982cf\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"7c6f66d7-6c8a-4552-b6f9-db25388fe5a9\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "15e29046-a00f-4329-8ead-b84a7f990b6a": {
+      "id": "15e29046-a00f-4329-8ead-b84a7f990b6a",
+      "data": {
+        "type": "General",
+        "name": "IT credentials and assets",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bc184d0e-805a-4924-92d9-846fbdd6203d": {
+      "id": "bc184d0e-805a-4924-92d9-846fbdd6203d",
+      "data": {
+        "type": "General",
+        "name": "Complete employee records",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8ab1258b-59fd-42b2-a1a2-38fa2fc955a6": {
+      "id": "8ab1258b-59fd-42b2-a1a2-38fa2fc955a6",
+      "data": {
+        "type": "General",
+        "name": "Integration",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1c70bc44-a151-495f-8bda-8874942ad851": {
+      "id": "1c70bc44-a151-495f-8bda-8874942ad851",
+      "data": {
+        "type": "General",
+        "name": "New employee registered and integrated",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "02e851ff-0f3c-4eb9-ab5e-708587dc10f1": {
+      "id": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1",
+      "data": {
+        "type": "General",
+        "name": "Hiring",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f4a6fa4b-6b8a-46b2-8a8d-f3ef17ff7b6a": {
+      "id": "f4a6fa4b-6b8a-46b2-8a8d-f3ef17ff7b6a",
+      "data": {
+        "type": "General",
+        "name": "Define a layout",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "10f4cbd1-2357-4e8b-a1d2-c09336cb6578": {
+      "id": "10f4cbd1-2357-4e8b-a1d2-c09336cb6578",
+      "data": {
+        "type": "General",
+        "name": "Furniture assembly",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c5a30ce7-8bfa-4224-ae04-43e4bac53530": {
+      "id": "c5a30ce7-8bfa-4224-ae04-43e4bac53530",
+      "data": {
+        "type": "Decision",
+        "name": "Is there telephone installation?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"38eeb60e-59cf-4614-b550-690fc52cb15b\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"685fdfdc-d445-4051-b797-01cc9e397f3b\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2d880d8d-1914-4e30-869f-8c05ea6e57a0": {
+      "id": "2d880d8d-1914-4e30-869f-8c05ea6e57a0",
+      "data": {
+        "type": "General",
+        "name": "Notification about Work Station",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e3081d86-2c64-4ab0-971c-9cf4b4311f5d": {
+      "id": "e3081d86-2c64-4ab0-971c-9cf4b4311f5d",
+      "data": {
+        "type": "General",
+        "name": "Furniture available",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "57a9bb8b-e603-49a3-8e4b-121d3371fbe1": {
+      "id": "57a9bb8b-e603-49a3-8e4b-121d3371fbe1",
+      "data": {
+        "type": "General",
+        "name": "Furniture ready",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "79b17ed5-91fa-43be-a730-20ada78302f1": {
+      "id": "79b17ed5-91fa-43be-a730-20ada78302f1",
+      "data": {
+        "type": "General",
+        "name": "Layout Validation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3abfaa6f-20b3-4efc-be85-84865a4379de": {
+      "id": "3abfaa6f-20b3-4efc-be85-84865a4379de",
+      "data": {
+        "type": "Decision",
+        "name": "Is it ok?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"26d005a1-25d0-4f14-9775-4b3d922fc448\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9472e712-ed92-481a-8119-ca3fddca6877": {
+      "id": "9472e712-ed92-481a-8119-ca3fddca6877",
+      "data": {
+        "type": "General",
+        "name": "2 days",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e38af121-00d6-4a60-8586-3465ba4bae58": {
+      "id": "e38af121-00d6-4a60-8586-3465ba4bae58",
+      "data": {
+        "type": "General",
+        "name": "Hiring",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2f398a74-a011-4441-a9fe-a6cc1aa59afd": {
+      "id": "2f398a74-a011-4441-a9fe-a6cc1aa59afd",
+      "data": {
+        "type": "General",
+        "name": "Configuration of Extension Line or Mobile device",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7593e430-9a42-40d1-8cda-f71b07444a3e": {
+      "id": "7593e430-9a42-40d1-8cda-f71b07444a3e",
+      "data": {
+        "type": "General",
+        "name": "Notification of configured extension",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "39159222-369e-471b-a65b-04eec2145c25",
+        "branchType": "output",
+        "branchId": "39159222-369e-471b-a65b-04eec2145c25-output"
+      },
+      "target": {
+        "taskId": "fb660fb3-a79d-4b14-a07a-65ef81ad83ce",
+        "branchType": "input",
+        "branchId": "fb660fb3-a79d-4b14-a07a-65ef81ad83ce-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fb660fb3-a79d-4b14-a07a-65ef81ad83ce",
+        "branchType": "output",
+        "branchId": "fb660fb3-a79d-4b14-a07a-65ef81ad83ce-output"
+      },
+      "target": {
+        "taskId": "a7af2ab6-444b-4fdd-a476-1a2319703335",
+        "branchType": "input",
+        "branchId": "a7af2ab6-444b-4fdd-a476-1a2319703335-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a7af2ab6-444b-4fdd-a476-1a2319703335",
+        "branchType": "output",
+        "branchId": "a7af2ab6-444b-4fdd-a476-1a2319703335-output"
+      },
+      "target": {
+        "taskId": "e2805269-4fd4-4f0c-a081-20726e02b938",
+        "branchType": "input",
+        "branchId": "e2805269-4fd4-4f0c-a081-20726e02b938-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e2805269-4fd4-4f0c-a081-20726e02b938",
+        "branchType": "output",
+        "branchId": "e2805269-4fd4-4f0c-a081-20726e02b938-output"
+      },
+      "target": {
+        "taskId": "64df0caa-1bdb-4b56-98d3-61edc6775a6e",
+        "branchType": "input",
+        "branchId": "64df0caa-1bdb-4b56-98d3-61edc6775a6e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "64df0caa-1bdb-4b56-98d3-61edc6775a6e",
+        "branchType": "output",
+        "branchId": "64df0caa-1bdb-4b56-98d3-61edc6775a6e-output"
+      },
+      "target": {
+        "taskId": "a767baa5-ceb8-40e5-99cb-2c67fcccb147",
+        "branchType": "input",
+        "branchId": "a767baa5-ceb8-40e5-99cb-2c67fcccb147-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a767baa5-ceb8-40e5-99cb-2c67fcccb147",
+        "branchType": "output",
+        "branchId": "a767baa5-ceb8-40e5-99cb-2c67fcccb147-output"
+      },
+      "target": {
+        "taskId": "9bfc0294-9692-461a-b231-c65f9ab3c0a1",
+        "branchType": "input",
+        "branchId": "9bfc0294-9692-461a-b231-c65f9ab3c0a1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bfc0294-9692-461a-b231-c65f9ab3c0a1",
+        "branchType": "output",
+        "branchId": "9bfc0294-9692-461a-b231-c65f9ab3c0a1-output"
+      },
+      "target": {
+        "taskId": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44",
+        "branchType": "input",
+        "branchId": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bfc0294-9692-461a-b231-c65f9ab3c0a1",
+        "branchType": "output",
+        "branchId": "9bfc0294-9692-461a-b231-c65f9ab3c0a1-output"
+      },
+      "target": {
+        "taskId": "0a159e94-8774-410b-8e63-e275ca0c91ac",
+        "branchType": "input",
+        "branchId": "0a159e94-8774-410b-8e63-e275ca0c91ac-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44",
+        "branchType": "output",
+        "branchId": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44-output"
+      },
+      "target": {
+        "taskId": "0a159e94-8774-410b-8e63-e275ca0c91ac",
+        "branchType": "input",
+        "branchId": "0a159e94-8774-410b-8e63-e275ca0c91ac-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7",
+        "branchType": "output",
+        "branchId": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7-output"
+      },
+      "target": {
+        "taskId": "9ceb3c58-0733-4fe7-9dfc-40dcaf8389c2",
+        "branchType": "input",
+        "branchId": "9ceb3c58-0733-4fe7-9dfc-40dcaf8389c2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9ceb3c58-0733-4fe7-9dfc-40dcaf8389c2",
+        "branchType": "output",
+        "branchId": "9ceb3c58-0733-4fe7-9dfc-40dcaf8389c2-output"
+      },
+      "target": {
+        "taskId": "6ca51339-5691-456c-9044-385cd6cabf71",
+        "branchType": "input",
+        "branchId": "6ca51339-5691-456c-9044-385cd6cabf71-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6ca51339-5691-456c-9044-385cd6cabf71",
+        "branchType": "output",
+        "branchId": "6ca51339-5691-456c-9044-385cd6cabf71-output"
+      },
+      "target": {
+        "taskId": "088565d5-cc87-4220-8735-c87040b04ac2",
+        "branchType": "input",
+        "branchId": "088565d5-cc87-4220-8735-c87040b04ac2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "069a2e7f-f337-4134-bf4e-27545b817d16",
+        "branchType": "output",
+        "branchId": "069a2e7f-f337-4134-bf4e-27545b817d16-output"
+      },
+      "target": {
+        "taskId": "f77cd3fa-609d-4109-913b-47e3df55d03b",
+        "branchType": "input",
+        "branchId": "f77cd3fa-609d-4109-913b-47e3df55d03b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f77cd3fa-609d-4109-913b-47e3df55d03b",
+        "branchType": "output",
+        "branchId": "f77cd3fa-609d-4109-913b-47e3df55d03b-output"
+      },
+      "target": {
+        "taskId": "ff7caba4-1bba-4516-aec6-c5d88c660f79",
+        "branchType": "input",
+        "branchId": "ff7caba4-1bba-4516-aec6-c5d88c660f79-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ff7caba4-1bba-4516-aec6-c5d88c660f79",
+        "branchType": "output",
+        "branchId": "ff7caba4-1bba-4516-aec6-c5d88c660f79-output"
+      },
+      "target": {
+        "taskId": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5",
+        "branchType": "input",
+        "branchId": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5",
+        "branchType": "output",
+        "branchId": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5-output"
+      },
+      "target": {
+        "taskId": "a3750b47-8302-4c50-a20d-e649af354d17",
+        "branchType": "input",
+        "branchId": "a3750b47-8302-4c50-a20d-e649af354d17-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5",
+        "branchType": "output",
+        "branchId": "f61e5a86-020c-4ef2-b2ee-5204459ea0c5-output"
+      },
+      "target": {
+        "taskId": "90a56f74-9d0e-49eb-a466-8bbfb3ffa296",
+        "branchType": "input",
+        "branchId": "90a56f74-9d0e-49eb-a466-8bbfb3ffa296-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a3750b47-8302-4c50-a20d-e649af354d17",
+        "branchType": "output",
+        "branchId": "a3750b47-8302-4c50-a20d-e649af354d17-output"
+      },
+      "target": {
+        "taskId": "2eff19f6-e87d-449f-8e90-ba8b19863161",
+        "branchType": "input",
+        "branchId": "2eff19f6-e87d-449f-8e90-ba8b19863161-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "90a56f74-9d0e-49eb-a466-8bbfb3ffa296",
+        "branchType": "output",
+        "branchId": "90a56f74-9d0e-49eb-a466-8bbfb3ffa296-output"
+      },
+      "target": {
+        "taskId": "2eff19f6-e87d-449f-8e90-ba8b19863161",
+        "branchType": "input",
+        "branchId": "2eff19f6-e87d-449f-8e90-ba8b19863161-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f77cd3fa-609d-4109-913b-47e3df55d03b",
+        "branchType": "output",
+        "branchId": "f77cd3fa-609d-4109-913b-47e3df55d03b-output"
+      },
+      "target": {
+        "taskId": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40",
+        "branchType": "input",
+        "branchId": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40",
+        "branchType": "output",
+        "branchId": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40-output"
+      },
+      "target": {
+        "taskId": "def3069d-e993-454d-b55f-5e2e04bab42d",
+        "branchType": "input",
+        "branchId": "def3069d-e993-454d-b55f-5e2e04bab42d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "def3069d-e993-454d-b55f-5e2e04bab42d",
+        "branchType": "output",
+        "branchId": "def3069d-e993-454d-b55f-5e2e04bab42d-output"
+      },
+      "target": {
+        "taskId": "ff7caba4-1bba-4516-aec6-c5d88c660f79",
+        "branchType": "input",
+        "branchId": "ff7caba4-1bba-4516-aec6-c5d88c660f79-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "def3069d-e993-454d-b55f-5e2e04bab42d",
+        "branchType": "output",
+        "branchId": "def3069d-e993-454d-b55f-5e2e04bab42d-output"
+      },
+      "target": {
+        "taskId": "cbe31160-c01d-4e29-a2ba-2d1dbf531c0a",
+        "branchType": "input",
+        "branchId": "cbe31160-c01d-4e29-a2ba-2d1dbf531c0a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cbe31160-c01d-4e29-a2ba-2d1dbf531c0a",
+        "branchType": "output",
+        "branchId": "cbe31160-c01d-4e29-a2ba-2d1dbf531c0a-output"
+      },
+      "target": {
+        "taskId": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40",
+        "branchType": "input",
+        "branchId": "8ebae8f6-53b6-4f75-a75b-4e600e5b9f40-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2eff19f6-e87d-449f-8e90-ba8b19863161",
+        "branchType": "output",
+        "branchId": "2eff19f6-e87d-449f-8e90-ba8b19863161-output"
+      },
+      "target": {
+        "taskId": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44",
+        "branchType": "input",
+        "branchId": "2dc8eeea-6a3c-47cd-855f-9b9adf726d44-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ccdfa34a-ce77-45a7-9c21-779f5023263f",
+        "branchType": "output",
+        "branchId": "ccdfa34a-ce77-45a7-9c21-779f5023263f-output"
+      },
+      "target": {
+        "taskId": "bfe8dd8a-2541-4d8a-bf79-31891e480159",
+        "branchType": "input",
+        "branchId": "bfe8dd8a-2541-4d8a-bf79-31891e480159-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bfe8dd8a-2541-4d8a-bf79-31891e480159",
+        "branchType": "output",
+        "branchId": "bfe8dd8a-2541-4d8a-bf79-31891e480159-output"
+      },
+      "target": {
+        "taskId": "3daf69b1-7e03-43b1-9d48-64dffd1448f9",
+        "branchType": "input",
+        "branchId": "3daf69b1-7e03-43b1-9d48-64dffd1448f9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3daf69b1-7e03-43b1-9d48-64dffd1448f9",
+        "branchType": "output",
+        "branchId": "3daf69b1-7e03-43b1-9d48-64dffd1448f9-output"
+      },
+      "target": {
+        "taskId": "387dc588-4233-408c-b6a2-85412d74f59c",
+        "branchType": "input",
+        "branchId": "387dc588-4233-408c-b6a2-85412d74f59c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bab269ac-9bd0-41db-9a31-6ebc072050c0",
+        "branchType": "output",
+        "branchId": "bab269ac-9bd0-41db-9a31-6ebc072050c0-output"
+      },
+      "target": {
+        "taskId": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7",
+        "branchType": "input",
+        "branchId": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "95eb944c-4ee7-4425-9a87-6b598b49ad5e",
+        "branchType": "output",
+        "branchId": "95eb944c-4ee7-4425-9a87-6b598b49ad5e-output"
+      },
+      "target": {
+        "taskId": "3fc0654a-5e6f-43c8-a0c8-d7f11cf7d7f0",
+        "branchType": "input",
+        "branchId": "3fc0654a-5e6f-43c8-a0c8-d7f11cf7d7f0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f58e99e2-f7f6-4c31-aada-7729035982cf",
+        "branchType": "output",
+        "branchId": "f58e99e2-f7f6-4c31-aada-7729035982cf-output"
+      },
+      "target": {
+        "taskId": "15e29046-a00f-4329-8ead-b84a7f990b6a",
+        "branchType": "input",
+        "branchId": "15e29046-a00f-4329-8ead-b84a7f990b6a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "15e29046-a00f-4329-8ead-b84a7f990b6a",
+        "branchType": "output",
+        "branchId": "15e29046-a00f-4329-8ead-b84a7f990b6a-output"
+      },
+      "target": {
+        "taskId": "bc184d0e-805a-4924-92d9-846fbdd6203d",
+        "branchType": "input",
+        "branchId": "bc184d0e-805a-4924-92d9-846fbdd6203d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bc184d0e-805a-4924-92d9-846fbdd6203d",
+        "branchType": "output",
+        "branchId": "bc184d0e-805a-4924-92d9-846fbdd6203d-output"
+      },
+      "target": {
+        "taskId": "8ab1258b-59fd-42b2-a1a2-38fa2fc955a6",
+        "branchType": "input",
+        "branchId": "8ab1258b-59fd-42b2-a1a2-38fa2fc955a6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8ab1258b-59fd-42b2-a1a2-38fa2fc955a6",
+        "branchType": "output",
+        "branchId": "8ab1258b-59fd-42b2-a1a2-38fa2fc955a6-output"
+      },
+      "target": {
+        "taskId": "1c70bc44-a151-495f-8bda-8874942ad851",
+        "branchType": "input",
+        "branchId": "1c70bc44-a151-495f-8bda-8874942ad851-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1c70bc44-a151-495f-8bda-8874942ad851",
+        "branchType": "output",
+        "branchId": "1c70bc44-a151-495f-8bda-8874942ad851-output"
+      },
+      "target": {
+        "taskId": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1",
+        "branchType": "input",
+        "branchId": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f58e99e2-f7f6-4c31-aada-7729035982cf",
+        "branchType": "output",
+        "branchId": "f58e99e2-f7f6-4c31-aada-7729035982cf-output"
+      },
+      "target": {
+        "taskId": "10f4cbd1-2357-4e8b-a1d2-c09336cb6578",
+        "branchType": "input",
+        "branchId": "10f4cbd1-2357-4e8b-a1d2-c09336cb6578-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f58e99e2-f7f6-4c31-aada-7729035982cf",
+        "branchType": "output",
+        "branchId": "f58e99e2-f7f6-4c31-aada-7729035982cf-output"
+      },
+      "target": {
+        "taskId": "c5a30ce7-8bfa-4224-ae04-43e4bac53530",
+        "branchType": "input",
+        "branchId": "c5a30ce7-8bfa-4224-ae04-43e4bac53530-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "38eeb60e-59cf-4614-b550-690fc52cb15b",
+        "branchType": "output",
+        "branchId": "38eeb60e-59cf-4614-b550-690fc52cb15b-output"
+      },
+      "target": {
+        "taskId": "2d880d8d-1914-4e30-869f-8c05ea6e57a0",
+        "branchType": "input",
+        "branchId": "2d880d8d-1914-4e30-869f-8c05ea6e57a0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2d880d8d-1914-4e30-869f-8c05ea6e57a0",
+        "branchType": "output",
+        "branchId": "2d880d8d-1914-4e30-869f-8c05ea6e57a0-output"
+      },
+      "target": {
+        "taskId": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1",
+        "branchType": "input",
+        "branchId": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1",
+        "branchType": "output",
+        "branchId": "02e851ff-0f3c-4eb9-ab5e-708587dc10f1-output"
+      },
+      "target": {
+        "taskId": "f4a6fa4b-6b8a-46b2-8a8d-f3ef17ff7b6a",
+        "branchType": "input",
+        "branchId": "f4a6fa4b-6b8a-46b2-8a8d-f3ef17ff7b6a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f4a6fa4b-6b8a-46b2-8a8d-f3ef17ff7b6a",
+        "branchType": "output",
+        "branchId": "f4a6fa4b-6b8a-46b2-8a8d-f3ef17ff7b6a-output"
+      },
+      "target": {
+        "taskId": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7",
+        "branchType": "input",
+        "branchId": "48fb49d8-5b34-4aeb-977c-ecf687e17fa7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "57a9bb8b-e603-49a3-8e4b-121d3371fbe1",
+        "branchType": "output",
+        "branchId": "57a9bb8b-e603-49a3-8e4b-121d3371fbe1-output"
+      },
+      "target": {
+        "taskId": "79b17ed5-91fa-43be-a730-20ada78302f1",
+        "branchType": "input",
+        "branchId": "79b17ed5-91fa-43be-a730-20ada78302f1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "79b17ed5-91fa-43be-a730-20ada78302f1",
+        "branchType": "output",
+        "branchId": "79b17ed5-91fa-43be-a730-20ada78302f1-output"
+      },
+      "target": {
+        "taskId": "3abfaa6f-20b3-4efc-be85-84865a4379de",
+        "branchType": "input",
+        "branchId": "3abfaa6f-20b3-4efc-be85-84865a4379de-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9472e712-ed92-481a-8119-ca3fddca6877",
+        "branchType": "output",
+        "branchId": "9472e712-ed92-481a-8119-ca3fddca6877-output"
+      },
+      "target": {
+        "taskId": "e38af121-00d6-4a60-8586-3465ba4bae58",
+        "branchType": "input",
+        "branchId": "e38af121-00d6-4a60-8586-3465ba4bae58-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e38af121-00d6-4a60-8586-3465ba4bae58",
+        "branchType": "output",
+        "branchId": "e38af121-00d6-4a60-8586-3465ba4bae58-output"
+      },
+      "target": {
+        "taskId": "2f398a74-a011-4441-a9fe-a6cc1aa59afd",
+        "branchType": "input",
+        "branchId": "2f398a74-a011-4441-a9fe-a6cc1aa59afd-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2f398a74-a011-4441-a9fe-a6cc1aa59afd",
+        "branchType": "output",
+        "branchId": "2f398a74-a011-4441-a9fe-a6cc1aa59afd-output"
+      },
+      "target": {
+        "taskId": "6ca51339-5691-456c-9044-385cd6cabf71",
+        "branchType": "input",
+        "branchId": "6ca51339-5691-456c-9044-385cd6cabf71-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "7593e430-9a42-40d1-8cda-f71b07444a3e",
+        "branchType": "output",
+        "branchId": "7593e430-9a42-40d1-8cda-f71b07444a3e-output"
+      },
+      "target": {
+        "taskId": "e38af121-00d6-4a60-8586-3465ba4bae58",
+        "branchType": "input",
+        "branchId": "e38af121-00d6-4a60-8586-3465ba4bae58-input"
+      }
+    }
+  ]
+}

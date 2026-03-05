@@ -1,0 +1,226 @@
+{
+  "pdf_name": "Service-Desk",
+  "total_workflows": 2,
+  "workflows": [
+    {
+      "workflow_name": "Service Desk Request Resolution Process",
+      "description": "This workflow outlines the end-to-end process for handling user support requests through multiple support levels, including triage, resolution, escalation, and closure, ensuring timely communication and resolution.",
+      "source": "text",
+      "confidence_score": 0.95,
+      "section_indicator": "Service Desk",
+      "pdf_page_range": "1-18",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Receive initial user support request",
+          "step_type": "start",
+          "description": "This is the start point of the Service Desk process. It is triggered when a user manually initiates a support request, typically by submitting a ticket through the service portal, sending an email, calling the helpdesk, or starting a chat session.",
+          "page_reference": "Page 5",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Submit request through available channels",
+          "step_type": "general",
+          "description": "In this task, a service request or incident is submitted by the user through one of the available channels (e.g., self-service portal, email, phone call, or live chat). The request includes critical information such as user identity or department, type of request, description of the issue or need, desired outcome or urgency, and optional attachments.",
+          "page_reference": "Page 6",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Analyze and resolve request at Level One",
+          "step_type": "general",
+          "description": "The technician analyzes all the information provided by the user and looks for possible solutions in the knowledge base. Activities include verification of request details, analysis of the reported issue, resolution application, documentation, and status update.",
+          "page_reference": "Page 7",
+          "next_steps": {
+            "Yes": 4,
+            "No": 5
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Confirm resolution and inform user",
+          "step_type": "general",
+          "description": "This task is executed by a higher-level support technician who reviews the ticket, performs diagnostics, implements a resolution, logs steps taken, and sends confirmation to the user.",
+          "page_reference": "Page 10",
+          "next_steps": 6
+        },
+        {
+          "step_number": 5,
+          "step_name": "Escalate to Support Level Two",
+          "step_type": "decision",
+          "description": "If the issue cannot be resolved at Level One, the request is escalated to Support Level Two for more advanced troubleshooting. The escalated ticket includes context and previous actions logged in the original task.",
+          "page_reference": "Page 8",
+          "next_steps": 7
+        },
+        {
+          "step_number": 6,
+          "step_name": "Send final resolution notice",
+          "step_type": "general",
+          "description": "This message event represents sending a final notification to the user, confirming resolution and ticket closure. The message may include a summary, ticket reference, and optional reopen option.",
+          "page_reference": "Page 11",
+          "next_steps": 8
+        },
+        {
+          "step_number": 7,
+          "step_name": "Analyze and resolve after escalation",
+          "step_type": "general",
+          "description": "Support Level Two reviews the escalated ticket, conducts deeper analysis, applies advanced troubleshooting, resolves the issue, and documents the resolution thoroughly.",
+          "page_reference": "Page 9",
+          "next_steps": 9
+        },
+        {
+          "step_number": 8,
+          "step_name": "Finalize and close ticket",
+          "step_type": "general",
+          "description": "This task marks the formal end of the support process. The ticket is updated with final resolution details, closed in the system, and archived for future reference.",
+          "page_reference": "Page 12",
+          "next_steps": 10
+        },
+        {
+          "step_number": 9,
+          "step_name": "Check if issue is resolved",
+          "step_type": "decision",
+          "description": "This decision gateway evaluates whether the user has confirmed resolution. Feedback may be received via email, portal, or direct contact.",
+          "page_reference": "Page 10",
+          "next_steps": {
+            "Yes": 8,
+            "No": 11
+          }
+        },
+        {
+          "step_number": 10,
+          "step_name": "Resolution finalized",
+          "step_type": "end",
+          "description": "This is the final event in the support process, triggered when the issue is successfully resolved and the user has been notified. It marks the completion of the ticket resolution cycle.",
+          "page_reference": "Page 13",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "Auto-escalation trigger",
+          "step_type": "decision",
+          "description": "This boundary timer monitors the duration of the \"Analyze and Resolve Request\" task. If unresolved beyond the allowed resolution time, it triggers an escalation flow.",
+          "page_reference": "Page 14",
+          "next_steps": 7
+        }
+      ]
+    },
+    {
+      "workflow_name": "Request Resolution Process",
+      "description": "This workflow manages the complete lifecycle of user requests from initial submission through analysis, potential escalation, and final resolution. It includes decision points to determine if escalation is needed and validates resolution before finalizing and notifying the user.",
+      "source": "diagram",
+      "source_image": "linked_page5_img0.png",
+      "mermaid_code": "flowchart TD\n    A((Request Received))\n    B[Submit Request]\n    C[Analyze and Resolve Request]\n    D((Auto-Escalation Trigger))\n    E{Is escalation required?}\n    F[Confirm Resolution and Inform User]\n    G{Is the issue resolved?}\n    H((Send Final Resolution Notice))\n    I[Analyze and Resolve After Escalation]\n    J[Finalizing request]\n    K{Is the issue resolved?}\n    L((Resolution Finalized))\n    \n    A --> B\n    B --> C\n    C --> E\n    E -->|No| F\n    E -->|YES - Escalate| I\n    F --> G\n    G -->|YES| H\n    H --> J\n    J --> K\n    K -->|YES \u2013 Complete Resolution Path| L\n    I --> F\n    G -->|NO| I\n    K -->|No - Issue Not Resolved| C",
+      "mermaid_file": "page_linked_page5_img0.png_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Request Received",
+          "step_type": "general",
+          "description": "Request Received",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Submit Request",
+          "step_type": "general",
+          "description": "Submit Request",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Analyze and Resolve Request",
+          "step_type": "general",
+          "description": "Analyze and Resolve Request",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 4,
+          "step_name": "Auto-Escalation Trigger",
+          "step_type": "general",
+          "description": "Auto-Escalation Trigger",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 5,
+          "step_name": "Is escalation required?",
+          "step_type": "decision",
+          "description": "Is escalation required?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "No": 6,
+            "YES - Escalate": 9
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Confirm Resolution and Inform User",
+          "step_type": "general",
+          "description": "Confirm Resolution and Inform User",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Is the issue resolved?",
+          "step_type": "decision",
+          "description": "Is the issue resolved?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "YES": 8,
+            "NO": 9
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Send Final Resolution Notice",
+          "step_type": "general",
+          "description": "Send Final Resolution Notice",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 9,
+          "step_name": "Analyze and Resolve After Escalation",
+          "step_type": "general",
+          "description": "Analyze and Resolve After Escalation",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 10,
+          "step_name": "Finalizing request",
+          "step_type": "general",
+          "description": "Finalizing request",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Is the issue resolved?",
+          "step_type": "decision",
+          "description": "Is the issue resolved?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "YES \u2013 Complete Resolution Path": 12,
+            "No - Issue Not Resolved": 3
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Resolution Finalized",
+          "step_type": "general",
+          "description": "Resolution Finalized",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    }
+  ]
+}

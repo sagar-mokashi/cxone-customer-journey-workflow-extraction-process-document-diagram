@@ -1,0 +1,317 @@
+{
+  "id": "80344678-add1-4e11-896c-e6e69f669187",
+  "name": "Purchase Requisition Process",
+  "description": "This workflow manages the purchase requisition approval process, routing requests through different payment methods (credit card or cash) and handling special cases for independent contractors before final controller approval. The process includes form completion, approval checks, purchase order generation, and invoice submission based on payment type.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "9dbe85c3-c925-4867-abbf-097d3398e47a": {
+      "id": "9dbe85c3-c925-4867-abbf-097d3398e47a",
+      "data": {
+        "type": "Start",
+        "name": "Purchase Process",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "b42c9bb0-8136-43be-8ca2-be074cea0a4e": {
+      "id": "b42c9bb0-8136-43be-8ca2-be074cea0a4e",
+      "data": {
+        "type": "General",
+        "name": "Complete Purchase Requisition Form",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7b4a38d2-0a47-4bbf-8231-44357bbfecab": {
+      "id": "7b4a38d2-0a47-4bbf-8231-44357bbfecab",
+      "data": {
+        "type": "Decision",
+        "name": "Approved",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"fdc76a5a-7558-4ba7-b88b-738772217c60\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"0ef8e997-52e0-4ada-9a5d-44fc9ad552e4\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d27daa7f-fa2f-4ad4-91c5-ffc6c912f920": {
+      "id": "d27daa7f-fa2f-4ad4-91c5-ffc6c912f920",
+      "data": {
+        "type": "General",
+        "name": "Purchase Requisition",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "19060961-e3b9-46fd-897e-937e5b26f907": {
+      "id": "19060961-e3b9-46fd-897e-937e5b26f907",
+      "data": {
+        "type": "Decision",
+        "name": "Credit Card or Cash",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Credit Card\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"45590b78-5687-4541-9fb4-a569d0ab5697\", \"BranchName\": \"Credit Card\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"962d10cc-89f9-48d9-b641-da1cc8f961ed\", \"BranchName\": \"Cash\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a1b31fa8-0720-4f60-af92-d9812b87ab9e": {
+      "id": "a1b31fa8-0720-4f60-af92-d9812b87ab9e",
+      "data": {
+        "type": "General",
+        "name": "Fill Out CCRP",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "07f18051-c1de-4b82-a3e1-1cd8436ac65a": {
+      "id": "07f18051-c1de-4b82-a3e1-1cd8436ac65a",
+      "data": {
+        "type": "Decision",
+        "name": "Is it an Independent Contractor?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"8f33069f-040e-4d86-b4dc-3bd6ea11675f\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2cc2b567-05cf-446c-999b-27dc903ec7c5\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f2813649-dbc6-4e7d-b091-c77132ef546a": {
+      "id": "f2813649-dbc6-4e7d-b091-c77132ef546a",
+      "data": {
+        "type": "General",
+        "name": "Invoice CCPR",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a4599ef1-8e29-474b-83dc-ac54a9bb915a": {
+      "id": "a4599ef1-8e29-474b-83dc-ac54a9bb915a",
+      "data": {
+        "type": "General",
+        "name": "Obtain P.O. from Controller",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9bd4bfc4-1334-4f17-a51a-e0d4ce7a8a9b": {
+      "id": "9bd4bfc4-1334-4f17-a51a-e0d4ce7a8a9b",
+      "data": {
+        "type": "General",
+        "name": "IC's Agreement filled out or on File",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "769d5f1d-61d5-4daf-8223-39c165904772": {
+      "id": "769d5f1d-61d5-4daf-8223-39c165904772",
+      "data": {
+        "type": "General",
+        "name": "Documents to Controller for Approval",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1d48c48d-7736-4d8f-93c2-830f9e89e256": {
+      "id": "1d48c48d-7736-4d8f-93c2-830f9e89e256",
+      "data": {
+        "type": "General",
+        "name": "Invoice P.O.",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "9dbe85c3-c925-4867-abbf-097d3398e47a",
+        "branchType": "output",
+        "branchId": "9dbe85c3-c925-4867-abbf-097d3398e47a-output"
+      },
+      "target": {
+        "taskId": "b42c9bb0-8136-43be-8ca2-be074cea0a4e",
+        "branchType": "input",
+        "branchId": "b42c9bb0-8136-43be-8ca2-be074cea0a4e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b42c9bb0-8136-43be-8ca2-be074cea0a4e",
+        "branchType": "output",
+        "branchId": "b42c9bb0-8136-43be-8ca2-be074cea0a4e-output"
+      },
+      "target": {
+        "taskId": "7b4a38d2-0a47-4bbf-8231-44357bbfecab",
+        "branchType": "input",
+        "branchId": "7b4a38d2-0a47-4bbf-8231-44357bbfecab-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fdc76a5a-7558-4ba7-b88b-738772217c60",
+        "branchType": "output",
+        "branchId": "fdc76a5a-7558-4ba7-b88b-738772217c60-output"
+      },
+      "target": {
+        "taskId": "d27daa7f-fa2f-4ad4-91c5-ffc6c912f920",
+        "branchType": "input",
+        "branchId": "d27daa7f-fa2f-4ad4-91c5-ffc6c912f920-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0ef8e997-52e0-4ada-9a5d-44fc9ad552e4",
+        "branchType": "output",
+        "branchId": "0ef8e997-52e0-4ada-9a5d-44fc9ad552e4-output"
+      },
+      "target": {
+        "taskId": "19060961-e3b9-46fd-897e-937e5b26f907",
+        "branchType": "input",
+        "branchId": "19060961-e3b9-46fd-897e-937e5b26f907-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "45590b78-5687-4541-9fb4-a569d0ab5697",
+        "branchType": "output",
+        "branchId": "45590b78-5687-4541-9fb4-a569d0ab5697-output"
+      },
+      "target": {
+        "taskId": "a1b31fa8-0720-4f60-af92-d9812b87ab9e",
+        "branchType": "input",
+        "branchId": "a1b31fa8-0720-4f60-af92-d9812b87ab9e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "962d10cc-89f9-48d9-b641-da1cc8f961ed",
+        "branchType": "output",
+        "branchId": "962d10cc-89f9-48d9-b641-da1cc8f961ed-output"
+      },
+      "target": {
+        "taskId": "07f18051-c1de-4b82-a3e1-1cd8436ac65a",
+        "branchType": "input",
+        "branchId": "07f18051-c1de-4b82-a3e1-1cd8436ac65a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a1b31fa8-0720-4f60-af92-d9812b87ab9e",
+        "branchType": "output",
+        "branchId": "a1b31fa8-0720-4f60-af92-d9812b87ab9e-output"
+      },
+      "target": {
+        "taskId": "f2813649-dbc6-4e7d-b091-c77132ef546a",
+        "branchType": "input",
+        "branchId": "f2813649-dbc6-4e7d-b091-c77132ef546a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8f33069f-040e-4d86-b4dc-3bd6ea11675f",
+        "branchType": "output",
+        "branchId": "8f33069f-040e-4d86-b4dc-3bd6ea11675f-output"
+      },
+      "target": {
+        "taskId": "a4599ef1-8e29-474b-83dc-ac54a9bb915a",
+        "branchType": "input",
+        "branchId": "a4599ef1-8e29-474b-83dc-ac54a9bb915a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2cc2b567-05cf-446c-999b-27dc903ec7c5",
+        "branchType": "output",
+        "branchId": "2cc2b567-05cf-446c-999b-27dc903ec7c5-output"
+      },
+      "target": {
+        "taskId": "9bd4bfc4-1334-4f17-a51a-e0d4ce7a8a9b",
+        "branchType": "input",
+        "branchId": "9bd4bfc4-1334-4f17-a51a-e0d4ce7a8a9b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9bd4bfc4-1334-4f17-a51a-e0d4ce7a8a9b",
+        "branchType": "output",
+        "branchId": "9bd4bfc4-1334-4f17-a51a-e0d4ce7a8a9b-output"
+      },
+      "target": {
+        "taskId": "a4599ef1-8e29-474b-83dc-ac54a9bb915a",
+        "branchType": "input",
+        "branchId": "a4599ef1-8e29-474b-83dc-ac54a9bb915a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f2813649-dbc6-4e7d-b091-c77132ef546a",
+        "branchType": "output",
+        "branchId": "f2813649-dbc6-4e7d-b091-c77132ef546a-output"
+      },
+      "target": {
+        "taskId": "769d5f1d-61d5-4daf-8223-39c165904772",
+        "branchType": "input",
+        "branchId": "769d5f1d-61d5-4daf-8223-39c165904772-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a4599ef1-8e29-474b-83dc-ac54a9bb915a",
+        "branchType": "output",
+        "branchId": "a4599ef1-8e29-474b-83dc-ac54a9bb915a-output"
+      },
+      "target": {
+        "taskId": "1d48c48d-7736-4d8f-93c2-830f9e89e256",
+        "branchType": "input",
+        "branchId": "1d48c48d-7736-4d8f-93c2-830f9e89e256-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1d48c48d-7736-4d8f-93c2-830f9e89e256",
+        "branchType": "output",
+        "branchId": "1d48c48d-7736-4d8f-93c2-830f9e89e256-output"
+      },
+      "target": {
+        "taskId": "769d5f1d-61d5-4daf-8223-39c165904772",
+        "branchType": "input",
+        "branchId": "769d5f1d-61d5-4daf-8223-39c165904772-input"
+      }
+    }
+  ]
+}

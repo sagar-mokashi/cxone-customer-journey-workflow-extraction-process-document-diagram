@@ -1,0 +1,407 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-03-02 11:57:31
+PDF: procurement_manual_process_document
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 14
+Final workflows: 10
+Duplicates removed: 4
+Duplicate groups: 3
+LLM Summary: Three groups of duplicate workflows were identified and consolidated based on similarity in steps and purpose. The remaining seven workflows are unique.
+
+Tokens used: 2494 input, 407 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 3 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: All three describe the International Procurement Procedures workflow. Workflows #0 and #3 are text-based (16 and 14 steps), #5 is diagram (17 steps). Text workflows have 14% and 17% less steps than diagram. Since difference is <20%, selecting TEXT version #0 (more detailed text).
+
+✓ KEPT - Workflow #0
+  Name: Public Procurement Review Board Approval Process
+  Source: text
+  Pages: 19-20
+  Steps: 5
+  Description: This workflow outlines the process for state agencies to obtain Public Procurement Review Board (PPRB) approval for specific procurement requests exce...
+
+✗ REMOVED - Workflow #3
+  Name: Multi-Step Sealed Bidding Process
+  Source: text
+  Pages: 33-36
+  Steps: 8
+  Description: A two-phase procurement process involving technical offer evaluation followed by price bid consideration to ensure competitive sealed bidding while as...
+
+✗ REMOVED - Workflow #5
+  Name: Emergency Procurement Process
+  Source: text
+  Pages: 51-65
+  Steps: 7
+  Description: A process for obtaining commodities under emergency conditions when competitive bidding is impractical, including justification, approval, and documen...
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 2: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.9
+Reason: Both workflows describe the contract cancellation process. Workflow #7 is text-based (4 steps), Workflow #8 is diagram (8 steps). Step difference is 100%, but Workflow #8 provides more details and is considered more complete.
+
+✗ REMOVED - Workflow #7
+  Name: Multi-term contract cancellation process
+  Source: text
+  Pages: 82-83
+  Steps: 4
+  Description: The process for canceling remaining contract obligations due to non-appropriated funds after the first fiscal period....
+
+✓ KEPT - Workflow #8
+  Name: Contractor Default Termination Process
+  Source: text
+  Pages: 89-102
+  Steps: 8
+  Description: This workflow outlines the process for terminating a contractor's rights due to failure to perform contract obligations, including notice requirements...
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 3: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.85
+Reason: Both workflows describe the procurement process for cooperative agreements. Workflow #9 is text-based (10 steps), Workflow #10 is diagram (8 steps). Step difference is 20%, but Workflow #10 provides more details and is considered more complete.
+
+✗ REMOVED - Workflow #9
+  Name: Protest Resolution Workflow
+  Source: text
+  Pages: 103-106
+  Steps: 10
+  Description: This workflow details the process for resolving protests related to contract solicitations or awards, including filing, decision-making, and appeal pr...
+
+✓ KEPT - Workflow #10
+  Name: Cooperative purchasing agreement process
+  Source: text
+  Pages: 110-122
+  Steps: 8
+  Description: The cooperative purchasing agreement process establishes procurement terms between state agencies and local governing authorities for commodity purcha...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Public Procurement Review Board Approval Process
+Source: text
+Pages: 19-20
+Steps: 5
+Description: This workflow outlines the process for state agencies to obtain Public Procurement Review Board (PPRB) approval for specific procurement requests exceeding $500,000 or involving construction contracts.
+
+First 3 steps:
+  1. Submit Request for Authority to Purchase
+  2. Assign to Contract Analyst
+  3. Schedule PPRB Meeting
+  ... and 2 more steps
+
+
+✓ KEPT - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Certified Purchasing Office Application Process
+Source: text
+Pages: 23-24
+Steps: 3
+Description: The process for an entity to apply to become a Certified Purchasing Office involves submitting an application with documentation to the Office of Purchasing, Travel and Fleet Management, followed by verification and issuance of a certificate valid for twelve months.
+
+First 3 steps:
+  1. Submit Application
+  2. Verification of Documentation
+  3. Issue Certificate
+
+
+✓ KEPT - Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Mississippi Purchasing Certification Program Enrollment
+Source: text
+Pages: 25-26
+Steps: 4
+Description: The process for state agency purchasing officials to enroll in the Mississippi Purchasing Certification Program, complete required coursework, pass the exam, and maintain certification through recertification every five years.
+
+First 3 steps:
+  1. Register for Class
+  2. Complete Coursework
+  3. Pass CMPA Exam
+  ... and 1 more steps
+
+
+✗ REMOVED - Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Multi-Step Sealed Bidding Process
+Source: text
+Pages: 33-36
+Steps: 8
+Description: A two-phase procurement process involving technical offer evaluation followed by price bid consideration to ensure competitive sealed bidding while assessing technical acceptability.
+
+First 3 steps:
+  1. Issuance of Invitation for Bids
+  2. Submission of Unpriced Technical Offers
+  3. Evaluation of Technical Offers
+  ... and 5 more steps
+
+
+✓ KEPT - Workflow #4
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Competitive Sealed Proposals Process
+Source: text
+Pages: 39-47
+Steps: 10
+Description: A procurement method for evaluating complex requirements where price is secondary, involving proposal evaluation, discussions, and final offer submissions.
+
+First 3 steps:
+  1. Determination of Procurement Method
+  2. Drafting Request for Proposals
+  3. Public Notice and Pre-Proposal Conference
+  ... and 7 more steps
+
+
+✗ REMOVED - Workflow #5
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Emergency Procurement Process
+Source: text
+Pages: 51-65
+Steps: 7
+Description: A process for obtaining commodities under emergency conditions when competitive bidding is impractical, including justification, approval, and documentation requirements.
+
+First 3 steps:
+  1. Determine Emergency Conditions
+  2. Prepare Written Justification
+  3. Approve Without Competitive Bidding
+  ... and 4 more steps
+
+
+✓ KEPT - Workflow #6
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Cancellation of Solicitation Process
+Source: text
+Pages: 54-67
+Steps: 6
+Description: A process for canceling solicitations or rejecting bids/proposals prior to or after opening, including notifications and documentation.
+
+First 3 steps:
+  1. Determine Cancellation Reason
+  2. Issue Cancellation Notice
+  3. Document Cancellation
+  ... and 3 more steps
+
+
+✗ REMOVED - Workflow #7
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Multi-term contract cancellation process
+Source: text
+Pages: 82-83
+Steps: 4
+Description: The process for canceling remaining contract obligations due to non-appropriated funds after the first fiscal period.
+
+First 3 steps:
+  1. Notify contractor of nonavailability of funds
+  2. Exercise cancellation provision
+  3. Payment of obligations
+  ... and 1 more steps
+
+
+✓ KEPT - Workflow #8
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Contractor Default Termination Process
+Source: text
+Pages: 89-102
+Steps: 8
+Description: This workflow outlines the process for terminating a contractor's rights due to failure to perform contract obligations, including notice requirements, cure periods, and subsequent actions by the Agency Procurement Officer.
+
+First 3 steps:
+  1. Identify Contractor Default
+  2. Issue Written Notice of Default
+  3. Evaluate Contractor Cure
+  ... and 5 more steps
+
+
+✗ REMOVED - Workflow #9
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Protest Resolution Workflow
+Source: text
+Pages: 103-106
+Steps: 10
+Description: This workflow details the process for resolving protests related to contract solicitations or awards, including filing, decision-making, and appeal procedures.
+
+First 3 steps:
+  1. File Protest
+  2. Notify Attorney General
+  3. Resolve Protest
+  ... and 7 more steps
+
+
+✓ KEPT - Workflow #10
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Cooperative purchasing agreement process
+Source: text
+Pages: 110-122
+Steps: 8
+Description: The cooperative purchasing agreement process establishes procurement terms between state agencies and local governing authorities for commodity purchases under state contracts.
+
+First 3 steps:
+  1. State procurement compliance
+  2. Local purchase order placement
+  3. Payment obligation assignment
+  ... and 5 more steps
+
+
+✓ KEPT - Workflow #11
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Disposal of personal property by sealed bid
+Source: text
+Pages: 124-126
+Steps: 5
+Description: The sealed bid disposal process for personal property involves advertising, bid submission, evaluation, and approval before final sale.
+
+First 3 steps:
+  1. Advertisement preparation
+  2. Bid submission
+  3. Bid handling compliance
+  ... and 2 more steps
+
+
+✓ KEPT - Workflow #12
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Non-contract copier rental procurement workflow
+Source: text
+Pages: 141-142
+Steps: 5
+Description: This workflow outlines the process for state agencies to rent copiers not covered by existing contracts through competitive bidding, including needs assessment, bid evaluation, and justification submission.
+
+First 3 steps:
+  1. Determine copier requirements
+  2. Contact vendors and request bids
+  3. Evaluate bids and select vendor
+  ... and 2 more steps
+
+
+✓ KEPT - Workflow #13
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Procurement card program exception request workflow
+Source: text
+Pages: 150-150
+Steps: 5
+Description: This workflow details the process for agencies to request approval to establish their own procurement card program if the state program does not meet their needs.
+
+First 3 steps:
+  1. Establish need for exception
+  2. Submit request for approval
+  3. Follow competitive proposals procedures
+  ... and 2 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Public Procurement Review Board Approval Process
+Source: text
+Pages: 19-20
+Steps: 5
+Description: This workflow outlines the process for state agencies to obtain Public Procurement Review Board (PPRB) approval for specific procurement requests exceeding $500,000 or involving construction contracts.
+
+
+Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Certified Purchasing Office Application Process
+Source: text
+Pages: 23-24
+Steps: 3
+Description: The process for an entity to apply to become a Certified Purchasing Office involves submitting an application with documentation to the Office of Purchasing, Travel and Fleet Management, followed by verification and issuance of a certificate valid for twelve months.
+
+
+Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Mississippi Purchasing Certification Program Enrollment
+Source: text
+Pages: 25-26
+Steps: 4
+Description: The process for state agency purchasing officials to enroll in the Mississippi Purchasing Certification Program, complete required coursework, pass the exam, and maintain certification through recertification every five years.
+
+
+Workflow #4
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Competitive Sealed Proposals Process
+Source: text
+Pages: 39-47
+Steps: 10
+Description: A procurement method for evaluating complex requirements where price is secondary, involving proposal evaluation, discussions, and final offer submissions.
+
+
+Workflow #5
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Cancellation of Solicitation Process
+Source: text
+Pages: 54-67
+Steps: 6
+Description: A process for canceling solicitations or rejecting bids/proposals prior to or after opening, including notifications and documentation.
+
+
+Workflow #6
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Contractor Default Termination Process
+Source: text
+Pages: 89-102
+Steps: 8
+Description: This workflow outlines the process for terminating a contractor's rights due to failure to perform contract obligations, including notice requirements, cure periods, and subsequent actions by the Agency Procurement Officer.
+
+
+Workflow #7
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Cooperative purchasing agreement process
+Source: text
+Pages: 110-122
+Steps: 8
+Description: The cooperative purchasing agreement process establishes procurement terms between state agencies and local governing authorities for commodity purchases under state contracts.
+
+
+Workflow #8
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Disposal of personal property by sealed bid
+Source: text
+Pages: 124-126
+Steps: 5
+Description: The sealed bid disposal process for personal property involves advertising, bid submission, evaluation, and approval before final sale.
+
+
+Workflow #9
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Non-contract copier rental procurement workflow
+Source: text
+Pages: 141-142
+Steps: 5
+Description: This workflow outlines the process for state agencies to rent copiers not covered by existing contracts through competitive bidding, including needs assessment, bid evaluation, and justification submission.
+
+
+Workflow #10
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Procurement card program exception request workflow
+Source: text
+Pages: 150-150
+Steps: 5
+Description: This workflow details the process for agencies to request approval to establish their own procurement card program if the state program does not meet their needs.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

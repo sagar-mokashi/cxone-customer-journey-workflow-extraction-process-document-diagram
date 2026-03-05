@@ -1,0 +1,730 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-03-02 11:57:31",
+    "pdf_path": "procurement_manual_process_document.pdf",
+    "total_pages": 157,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 10,
+        "batches_processed": 8,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.14601490000000003,
+        "tokens": {
+          "input": 414508,
+          "output": 8665
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 0,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 14,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 4,
+      "duplicates_removed": 4,
+      "final_count": 10,
+      "duplicate_groups": 3,
+      "llm_summary": "Three groups of duplicate workflows were identified and consolidated based on similarity in steps and purpose. The remaining seven workflows are unique.",
+      "filter_stats": {
+        "original_count": 14,
+        "filtered_out": 0,
+        "final_count": 14,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 2494,
+        "output": 407
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            3,
+            5
+          ],
+          "reason": "All three describe the International Procurement Procedures workflow. Workflows #0 and #3 are text-based (16 and 14 steps), #5 is diagram (17 steps). Text workflows have 14% and 17% less steps than diagram. Since difference is <20%, selecting TEXT version #0 (more detailed text).",
+          "best_version_index": 0,
+          "confidence": 0.95
+        },
+        {
+          "workflow_indices": [
+            7,
+            8
+          ],
+          "reason": "Both workflows describe the contract cancellation process. Workflow #7 is text-based (4 steps), Workflow #8 is diagram (8 steps). Step difference is 100%, but Workflow #8 provides more details and is considered more complete.",
+          "best_version_index": 8,
+          "confidence": 0.9
+        },
+        {
+          "workflow_indices": [
+            9,
+            10
+          ],
+          "reason": "Both workflows describe the procurement process for cooperative agreements. Workflow #9 is text-based (10 steps), Workflow #10 is diagram (8 steps). Step difference is 20%, but Workflow #10 provides more details and is considered more complete.",
+          "best_version_index": 10,
+          "confidence": 0.85
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              3,
+              5
+            ],
+            "reason": "All three describe the International Procurement Procedures workflow. Workflows #0 and #3 are text-based (16 and 14 steps), #5 is diagram (17 steps). Text workflows have 14% and 17% less steps than diagram. Since difference is <20%, selecting TEXT version #0 (more detailed text).",
+            "best_version_index": 0,
+            "confidence": 0.95
+          },
+          {
+            "workflow_indices": [
+              7,
+              8
+            ],
+            "reason": "Both workflows describe the contract cancellation process. Workflow #7 is text-based (4 steps), Workflow #8 is diagram (8 steps). Step difference is 100%, but Workflow #8 provides more details and is considered more complete.",
+            "best_version_index": 8,
+            "confidence": 0.9
+          },
+          {
+            "workflow_indices": [
+              9,
+              10
+            ],
+            "reason": "Both workflows describe the procurement process for cooperative agreements. Workflow #9 is text-based (10 steps), Workflow #10 is diagram (8 steps). Step difference is 20%, but Workflow #10 provides more details and is considered more complete.",
+            "best_version_index": 10,
+            "confidence": 0.85
+          }
+        ],
+        "unique_workflows": [
+          1,
+          2,
+          4,
+          6,
+          11,
+          12,
+          13
+        ],
+        "total_original": 14,
+        "total_after_dedup": 7,
+        "summary": "Three groups of duplicate workflows were identified and consolidated based on similarity in steps and purpose. The remaining seven workflows are unique.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 2494,
+          "output_tokens": 407
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "Public Procurement Review Board Approval Process",
+        "description": "This workflow outlines the process for state agencies to obtain Public Procurement Review Board (PPRB) approval for specific procurement requests exceeding $500,000 or involving construction contracts.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.85,
+        "section_indicator": "2.102.05 Public Procurement Review Board (PPRB) Approval",
+        "pdf_page_range": "19-20",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Submit Request for Authority to Purchase",
+            "step_type": "start",
+            "description": "State agencies submit a Request for Authority to Purchase, P-1, to the Office of Purchasing, Travel and Fleet Management (OPTFM) for purchases exceeding $500,000 or involving construction contracts.",
+            "page_reference": "Page 19",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Assign to Contract Analyst",
+            "step_type": "general",
+            "description": "OPTFM assigns the request to a DFA Contract Analyst who evaluates the request and provides a recommendation to the PPRB.",
+            "page_reference": "Page 19",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Schedule PPRB Meeting",
+            "step_type": "general",
+            "description": "The PPRB regularly schedules meetings on the first Wednesday of every month. Requests must be submitted to OPTFM no later than the deadline posted on PPRB's website.",
+            "page_reference": "Page 19",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "PPRB Review and Approval",
+            "step_type": "general",
+            "description": "The PPRB reviews the request and provides approval for the procurement. Requests received after the deadline will be delayed until the next regular meeting.",
+            "page_reference": "Page 19",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Award Procurement",
+            "step_type": "end",
+            "description": "State agencies may award the procurement or construction contract only after receiving PPRB approval.",
+            "page_reference": "Page 19",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Certified Purchasing Office Application Process",
+        "description": "The process for an entity to apply to become a Certified Purchasing Office involves submitting an application with documentation to the Office of Purchasing, Travel and Fleet Management, followed by verification and issuance of a certificate valid for twelve months.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.85,
+        "section_indicator": "2.104 Certified Purchasing Office",
+        "pdf_page_range": "23-24",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Submit Application",
+            "step_type": "start",
+            "description": "An entity completes an application found on the OPTFM website and submits it with appropriate documentation to the Office of Purchasing, Travel and Fleet Management.",
+            "page_reference": "Page 23",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Verification of Documentation",
+            "step_type": "general",
+            "description": "The Office of Purchasing, Travel and Fleet Management verifies that 50% or more of the purchasing agents are certified by a qualified entity (UPPCC or other nationally recognized certification) and, for state agencies, that 100% hold a certification from the State of Mississippi's Basic or Advanced Purchasing Program.",
+            "page_reference": "Page 23",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Issue Certificate",
+            "step_type": "end",
+            "description": "Upon successful verification, the Office issues a certificate valid for a twelve-month period.",
+            "page_reference": "Page 23",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Mississippi Purchasing Certification Program Enrollment",
+        "description": "The process for state agency purchasing officials to enroll in the Mississippi Purchasing Certification Program, complete required coursework, pass the exam, and maintain certification through recertification every five years.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.9,
+        "section_indicator": "2.105.01 Eligibility Requirements and Maintaining Certification",
+        "pdf_page_range": "25-26",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Register for Class",
+            "step_type": "start",
+            "description": "New employees should register for the first available class as part of the Mississippi Purchasing Certification Program.",
+            "page_reference": "Page 25",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Complete Coursework",
+            "step_type": "general",
+            "description": "Successfully complete the Mississippi Basic Purchasing Certification Program coursework.",
+            "page_reference": "Page 25",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Pass CMPA Exam",
+            "step_type": "general",
+            "description": "Pass the Certified Mississippi Purchasing Agent (CMPA) exam with a score of 70% or higher.",
+            "page_reference": "Page 25",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Recertify Every Five Years",
+            "step_type": "end",
+            "description": "Recertify every five years by following the same process of registration, coursework completion, and exam passage.",
+            "page_reference": "Page 25",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Competitive Sealed Proposals Process",
+        "description": "A procurement method for evaluating complex requirements where price is secondary, involving proposal evaluation, discussions, and final offer submissions.",
+        "source": "text",
+        "workflow_type": "hybrid",
+        "confidence_score": 0.9,
+        "section_indicator": "3.107",
+        "pdf_page_range": "39-47",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Determination of Procurement Method",
+            "step_type": "start",
+            "description": "The head purchasing agent determines if competitive sealed bidding is impractical or non-advantageous and seeks Public Procurement Review Board approval for using proposals.",
+            "page_reference": "Page 40",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Drafting Request for Proposals",
+            "step_type": "general",
+            "description": "The request for proposals is prepared with evaluation criteria, submission instructions, and contract terms.",
+            "page_reference": "Page 41",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Public Notice and Pre-Proposal Conference",
+            "step_type": "general",
+            "description": "Public notice is posted, and optional pre-proposal conferences are held to clarify requirements.",
+            "page_reference": "Page 42",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Receipt and Registration of Proposals",
+            "step_type": "general",
+            "description": "Proposals are received, date-stamped, and registered anonymously until evaluation.",
+            "page_reference": "Page 46",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Evaluation of Proposals",
+            "step_type": "decision",
+            "description": "The evaluation committee assesses proposals against predefined criteria and categorizes them as acceptable, potentially acceptable, or unacceptable.",
+            "page_reference": "Page 46",
+            "next_steps": {
+              "Acceptable": 6,
+              "Potentially Acceptable": 7,
+              "Unacceptable": 8
+            }
+          },
+          {
+            "step_number": 6,
+            "step_name": "Discussions with Acceptable Offerers",
+            "step_type": "general",
+            "description": "Discussions are held with acceptable offerers to clarify requirements and refine proposals.",
+            "page_reference": "Page 47",
+            "next_steps": 9
+          },
+          {
+            "step_number": 7,
+            "step_name": "Discussions with Potentially Acceptable Offerers",
+            "step_type": "general",
+            "description": "Discussions are held with potentially acceptable offerers to address gaps and improve proposals.",
+            "page_reference": "Page 47",
+            "next_steps": 9
+          },
+          {
+            "step_number": 8,
+            "step_name": "Notification of Unacceptable Proposals",
+            "step_type": "end",
+            "description": "Offerers with unacceptable proposals are notified and excluded from further consideration.",
+            "page_reference": "Page 47",
+            "next_steps": null
+          },
+          {
+            "step_number": 9,
+            "step_name": "Submission of Best and Final Offers",
+            "step_type": "general",
+            "description": "Offerers submit best and final offers following discussions, with strict limits on revisions.",
+            "page_reference": "Page 47",
+            "next_steps": 10
+          },
+          {
+            "step_number": 10,
+            "step_name": "Award of Contract",
+            "step_type": "end",
+            "description": "The evaluation committee recommends and the head purchasing agent awards the contract to the most advantageous offerer.",
+            "page_reference": "Page 47",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Cancellation of Solicitation Process",
+        "description": "A process for canceling solicitations or rejecting bids/proposals prior to or after opening, including notifications and documentation.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.9,
+        "section_indicator": "3.112 Cancellation of Invitations for Bids or Requests for Proposals",
+        "pdf_page_range": "54-67",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Determine Cancellation Reason",
+            "step_type": "start",
+            "description": "Identify valid reasons for cancellation, such as lack of need, funding issues, or significant solicitation amendments.",
+            "page_reference": "Page 55",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Issue Cancellation Notice",
+            "step_type": "general",
+            "description": "Send a written notice to all solicited businesses, including solicitation details, cancellation reason, and future competition opportunities.",
+            "page_reference": "Page 55",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Document Cancellation",
+            "step_type": "general",
+            "description": "Record the cancellation reasons in the procurement file for public inspection.",
+            "page_reference": "Page 55",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Reject Bids/Proposals Post-Opening",
+            "step_type": "decision",
+            "description": "Reject bids or proposals after opening if the procurement is no longer required, specifications are inadequate, or bids are unreasonable.",
+            "page_reference": "Page 55-56",
+            "next_steps": {
+              "Valid Rejection": 5,
+              "Invalid Rejection": null
+            }
+          },
+          {
+            "step_number": 5,
+            "step_name": "Notify Rejected Parties",
+            "step_type": "general",
+            "description": "Send a notice of rejection to all submitting businesses, citing reasons per Subsection 3.112.04.1.",
+            "page_reference": "Page 56",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Archive Documentation",
+            "step_type": "end",
+            "description": "Retain rejected bids/proposals in the procurement file or return them to submitters.",
+            "page_reference": "Page 56",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Contractor Default Termination Process",
+        "description": "This workflow outlines the process for terminating a contractor's rights due to failure to perform contract obligations, including notice requirements, cure periods, and subsequent actions by the Agency Procurement Officer.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.85,
+        "section_indicator": "5.101.02",
+        "pdf_page_range": "89-102",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Identify Contractor Default",
+            "step_type": "start",
+            "description": "The Agency Procurement Officer identifies if the contractor refuses or fails to perform contract provisions with required diligence, or commits a substantial breach.",
+            "page_reference": "Page 89",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Issue Written Notice of Default",
+            "step_type": "general",
+            "description": "The Agency Procurement Officer notifies the contractor in writing of the delay or non-performance and specifies the cure period.",
+            "page_reference": "Page 89",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Evaluate Contractor Cure",
+            "step_type": "decision",
+            "description": "Determine if the contractor cures the default within the specified time or any longer period stated in writing.",
+            "page_reference": "Page 89",
+            "next_steps": {
+              "Contractor Cures Default": 4,
+              "Contractor Fails to Cure": 5
+            }
+          },
+          {
+            "step_number": 4,
+            "step_name": "Resume Contract Performance",
+            "step_type": "general",
+            "description": "The contractor continues performance of the contract to the extent it is not terminated.",
+            "page_reference": "Page 89",
+            "next_steps": 6
+          },
+          {
+            "step_number": 5,
+            "step_name": "Terminate Contract Rights",
+            "step_type": "general",
+            "description": "The Agency Procurement Officer terminates the contractor's right to proceed with the contract or part of it due to failure to cure.",
+            "page_reference": "Page 89",
+            "next_steps": 7
+          },
+          {
+            "step_number": 6,
+            "step_name": "Contract Completion",
+            "step_type": "end",
+            "description": "The contract proceeds to completion without further termination actions.",
+            "page_reference": "Page 89",
+            "next_steps": null
+          },
+          {
+            "step_number": 7,
+            "step_name": "Procure Replacement Supplies/Services",
+            "step_type": "general",
+            "description": "The Agency Procurement Officer procures similar supplies or services as deemed appropriate.",
+            "page_reference": "Page 89",
+            "next_steps": 8
+          },
+          {
+            "step_number": 8,
+            "step_name": "Finalize Termination",
+            "step_type": "end",
+            "description": "The termination process concludes with the contractor liable for excess costs incurred.",
+            "page_reference": "Page 89",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Cooperative purchasing agreement process",
+        "description": "The cooperative purchasing agreement process establishes procurement terms between state agencies and local governing authorities for commodity purchases under state contracts.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.85,
+        "section_indicator": "7.103.01",
+        "pdf_page_range": "110-122",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "State procurement compliance",
+            "step_type": "start",
+            "description": "The State conducts procurements in compliance with the Mississippi Procurement Manual and applicable statutes.",
+            "page_reference": "Page 110",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Local purchase order placement",
+            "step_type": "general",
+            "description": "Local public procurement units place purchase orders against state contracts per contract terms.",
+            "page_reference": "Page 110",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Payment obligation assignment",
+            "step_type": "general",
+            "description": "Payment for supplies/services under state contracts is the exclusive obligation of the local jurisdiction.",
+            "page_reference": "Page 110",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Inspection and acceptance",
+            "step_type": "general",
+            "description": "Inspection and acceptance of supplies/services under state contracts is the exclusive obligation of the local jurisdiction.",
+            "page_reference": "Page 110",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Agreement termination",
+            "step_type": "general",
+            "description": "The State may terminate agreements for non-compliance or failure to pay contractors.",
+            "page_reference": "Page 110",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Warranty rights exercise",
+            "step_type": "general",
+            "description": "Exercise of warranty rights for commodities under state contracts is the exclusive obligation of the local jurisdiction.",
+            "page_reference": "Page 110",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Performance failure consequences",
+            "step_type": "general",
+            "description": "Failure to secure contractor performance does not require discontinuation of procurement under the contract.",
+            "page_reference": "Page 122",
+            "next_steps": 8
+          },
+          {
+            "step_number": 8,
+            "step_name": "Transaction compliance",
+            "step_type": "end",
+            "description": "All transactions comply with applicable sections of the Mississippi Code of 1972, Annotated.",
+            "page_reference": "Page 122",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Disposal of personal property by sealed bid",
+        "description": "The sealed bid disposal process for personal property involves advertising, bid submission, evaluation, and approval before final sale.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.9,
+        "section_indicator": "8.101.02.1",
+        "pdf_page_range": "124-126",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Advertisement preparation",
+            "step_type": "start",
+            "description": "Advertise the sale in newspapers per Section 31-7-13(c), Mississippi Code of 1972, Annotated, for two consecutive weeks.",
+            "page_reference": "Page 124",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Bid submission",
+            "step_type": "general",
+            "description": "Receive bids for the sale of personal property following advertisement guidelines.",
+            "page_reference": "Page 124",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Bid handling compliance",
+            "step_type": "general",
+            "description": "Handle bids in compliance with Subsection 3.106.11, Receipt, Opening, and Recording of Bids.",
+            "page_reference": "Page 124",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Approval requirement",
+            "step_type": "general",
+            "description": "No equipment is released until the Inventory Deletion Form is approved by the Office of Purchasing, Travel and Fleet Management and Property Control.",
+            "page_reference": "Page 124",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Bid opening compliance",
+            "step_type": "end",
+            "description": "Opening of sealed bids complies with Subsection 3.106.11, Receipt, Opening and Recording of Bids.",
+            "page_reference": "Page 124",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Non-contract copier rental procurement workflow",
+        "description": "This workflow outlines the process for state agencies to rent copiers not covered by existing contracts through competitive bidding, including needs assessment, bid evaluation, and justification submission.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.85,
+        "section_indicator": "10.104.01.3",
+        "pdf_page_range": "141-142",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Determine copier requirements",
+            "step_type": "start",
+            "description": "The agency assesses needs for copies per minute, monthly volume, duplexing, finishing, collating, reduction/enlargement, electrical capabilities, space allocation, and lease duration.",
+            "page_reference": "Page 141",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Contact vendors and request bids",
+            "step_type": "general",
+            "description": "The agency contacts at least two vendors and requests bids meeting the specified requirements.",
+            "page_reference": "Page 141",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Evaluate bids and select vendor",
+            "step_type": "general",
+            "description": "The agency evaluates bids to determine the most suitable vendor based on alignment with requirements.",
+            "page_reference": "Page 141",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Submit P-1 and justification",
+            "step_type": "general",
+            "description": "The agency submits a P-1 to the Office of Purchasing with bid copies and a justification letter explaining vendor selection, especially if not the lowest bidder.",
+            "page_reference": "Page 142",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Receive contract approval",
+            "step_type": "end",
+            "description": "The Office of Purchasing approves the contract, enabling the agency to proceed with the rental agreement.",
+            "page_reference": "Page 142",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Procurement card program exception request workflow",
+        "description": "This workflow details the process for agencies to request approval to establish their own procurement card program if the state program does not meet their needs.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.8,
+        "section_indicator": "10.111.04",
+        "pdf_page_range": "150-150",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Establish need for exception",
+            "step_type": "start",
+            "description": "The agency determines that the State Procurement Card Program cannot meet its needs.",
+            "page_reference": "Page 150",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Submit request for approval",
+            "step_type": "general",
+            "description": "The agency submits a request for approval to the Office of Purchasing, Travel and Fleet Management.",
+            "page_reference": "Page 150",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Follow competitive proposals procedures",
+            "step_type": "general",
+            "description": "Upon approval, the agency follows procedures from Section 3.107, Competitive Sealed Proposals.",
+            "page_reference": "Page 150",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Submit justification",
+            "step_type": "general",
+            "description": "Justification is submitted to the Office of Purchasing explaining how the new program better meets agency needs and differs from the state program.",
+            "page_reference": "Page 150",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Receive approval and implement",
+            "step_type": "end",
+            "description": "Approval is granted, and the agency implements its procurement card program.",
+            "page_reference": "Page 150",
+            "next_steps": null
+          }
+        ]
+      }
+    ],
+    "diagram_based": []
+  },
+  "summary": {
+    "total_workflows": 10,
+    "text_workflows": 10,
+    "diagram_workflows": 0,
+    "total_cost": 0.14601490000000003
+  }
+}

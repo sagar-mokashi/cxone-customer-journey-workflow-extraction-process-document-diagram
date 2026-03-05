@@ -1,0 +1,139 @@
+{
+	"id": "85b3f61f-78b6-4a02-8bd8-00693baaaf94",
+	"name": "trisept1_decision",
+	"description": "",
+	"busNo": 26262684,
+	"version": "0.1.0",
+	"tasks": {
+		"c40c2a47-b1f6-4dec-b0d8-8d941e9fe6e2": {
+			"id": "c40c2a47-b1f6-4dec-b0d8-8d941e9fe6e2",
+			"data": {
+				"type": "Start",
+				"name": "customer reported flight delay",
+				"description": "customer reported flight delay"
+			},
+			"position": {
+				"x": -123,
+				"y": -250.5625
+			},
+			"startNode": true,
+			"endNode": false
+		},
+		"51dac963-5c92-400d-bab7-415f22c14616": {
+			"id": "51dac963-5c92-400d-bab7-415f22c14616",
+			"data": {
+				"type": "Decision",
+				"name": "is delay > 1 hour",
+				"description": "whether the flight delay is more than an hour",
+				"inputs": [
+					{
+						"name": "conditions",
+						"value": "[{\"Expressions\":[{\"LogicalOperator\":null,\"Field\":\"delay\",\"IsValue1Mapped\":false,\"ValueType\":\"Number\",\"Operator\":\"less than or equal to\",\"Value\":1,\"IsValue2Mapped\":false}],\"Branch\":{\"BranchId\":\"a3541833-0cec-49f2-a76e-a5232c82e05b\",\"BranchName\":\"Branch 1\"}}]"
+					},
+					{
+						"name": "defaultBranch",
+						"value": "{\"BranchId\":\"3933ad42-e5c4-4e09-9324-677f7e44d145\",\"BranchName\":\"Default\"}"
+					}
+				]
+			},
+			"position": {
+				"x": -123,
+				"y": -92.5625
+			},
+			"startNode": false,
+			"endNode": false
+		},
+		"dc0fd530-a890-43c1-9b25-0a35e2c992f8": {
+			"id": "dc0fd530-a890-43c1-9b25-0a35e2c992f8",
+			"data": {
+				"type": "General",
+				"name": "contact transportation service",
+				"description": "contact transportation service"
+			},
+			"position": {
+				"x": 19,
+				"y": 90.4375
+			},
+			"startNode": false,
+			"endNode": false
+		},
+		"9b4f9cf8-3943-40a6-8d8c-b8fea9d2254f": {
+			"id": "9b4f9cf8-3943-40a6-8d8c-b8fea9d2254f",
+			"data": {
+				"type": "End",
+				"name": "notify customer - short delay - existing pickup will wait",
+				"description": "no notice needed to transportation"
+			},
+			"position": {
+				"x": -265,
+				"y": 160.4375
+			},
+			"startNode": false,
+			"endNode": true
+		},
+		"2425d352-7534-42db-8692-82ac8ff08368": {
+			"id": "2425d352-7534-42db-8692-82ac8ff08368",
+			"data": {
+				"type": "End",
+				"name": "update pickup schedule",
+				"description": "update pickup schedule"
+			},
+			"position": {
+				"x": 19,
+				"y": 318.4375
+			},
+			"startNode": false,
+			"endNode": true
+		}
+	},
+	"connections": [
+		{
+			"source": {
+				"taskId": "c40c2a47-b1f6-4dec-b0d8-8d941e9fe6e2",
+				"branchType": "output",
+				"branchId": "c40c2a47-b1f6-4dec-b0d8-8d941e9fe6e2-output"
+			},
+			"target": {
+				"taskId": "51dac963-5c92-400d-bab7-415f22c14616",
+				"branchType": "input",
+				"branchId": "51dac963-5c92-400d-bab7-415f22c14616-input"
+			}
+		},
+		{
+			"source": {
+				"taskId": "3933ad42-e5c4-4e09-9324-677f7e44d145",
+				"branchType": "output",
+				"branchId": "3933ad42-e5c4-4e09-9324-677f7e44d145-output"
+			},
+			"target": {
+				"taskId": "dc0fd530-a890-43c1-9b25-0a35e2c992f8",
+				"branchType": "input",
+				"branchId": "dc0fd530-a890-43c1-9b25-0a35e2c992f8-input"
+			}
+		},
+		{
+			"source": {
+				"taskId": "a3541833-0cec-49f2-a76e-a5232c82e05b",
+				"branchType": "output",
+				"branchId": "a3541833-0cec-49f2-a76e-a5232c82e05b-output"
+			},
+			"target": {
+				"taskId": "9b4f9cf8-3943-40a6-8d8c-b8fea9d2254f",
+				"branchType": "input",
+				"branchId": "9b4f9cf8-3943-40a6-8d8c-b8fea9d2254f-input"
+			}
+		},
+		{
+			"source": {
+				"taskId": "dc0fd530-a890-43c1-9b25-0a35e2c992f8",
+				"branchType": "output",
+				"branchId": "dc0fd530-a890-43c1-9b25-0a35e2c992f8-output"
+			},
+			"target": {
+				"taskId": "2425d352-7534-42db-8692-82ac8ff08368",
+				"branchType": "input",
+				"branchId": "2425d352-7534-42db-8692-82ac8ff08368-input"
+			}
+		}
+	]
+}

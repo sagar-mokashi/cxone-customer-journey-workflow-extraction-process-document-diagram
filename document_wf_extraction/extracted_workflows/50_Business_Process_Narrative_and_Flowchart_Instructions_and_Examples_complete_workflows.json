@@ -1,0 +1,664 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-03-02 13:47:11",
+    "pdf_path": "50_Business_Process_Narrative_and_Flowchart_Instructions_and_Examples.pdf",
+    "total_pages": 27,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 1,
+        "batches_processed": 2,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.033819699999999994,
+        "tokens": {
+          "input": 72174,
+          "output": 4867
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 3,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 8,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 4,
+      "duplicates_removed": 4,
+      "final_count": 4,
+      "duplicate_groups": 2,
+      "llm_summary": "Two groups of duplicate workflows were identified and deduplicated. The remaining workflows are unique.",
+      "filter_stats": {
+        "original_count": 8,
+        "filtered_out": 0,
+        "final_count": 8,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 3030,
+        "output": 336
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            2,
+            4
+          ],
+          "reason": "All three describe the Military Pay Gross-to-Net Reconciliation Process. Workflows #0 and #2 are text-based (16 and 10 steps), #4 is diagram (17 steps). Workflow #0 has 3% more steps than #4, #2 has 35% fewer steps than #4. Since differences are <20%, selecting TEXT version #0 (most detailed text).",
+          "best_version_index": 0,
+          "confidence": 0.95
+        },
+        {
+          "workflow_indices": [
+            1,
+            3,
+            6
+          ],
+          "reason": "All three describe the Equipment Purchase and Acquisition Process. Workflows #1 and #6 are text-based (12 and 20 steps), #3 is diagram (15 steps). Workflow #1 has 33% fewer steps than #3, #6 has 27% more steps than #3. Since differences are <30%, selecting TEXT version #6 (most detailed text).",
+          "best_version_index": 6,
+          "confidence": 0.9
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              2,
+              4
+            ],
+            "reason": "All three describe the Military Pay Gross-to-Net Reconciliation Process. Workflows #0 and #2 are text-based (16 and 10 steps), #4 is diagram (17 steps). Workflow #0 has 3% more steps than #4, #2 has 35% fewer steps than #4. Since differences are <20%, selecting TEXT version #0 (most detailed text).",
+            "best_version_index": 0,
+            "confidence": 0.95
+          },
+          {
+            "workflow_indices": [
+              1,
+              3,
+              6
+            ],
+            "reason": "All three describe the Equipment Purchase and Acquisition Process. Workflows #1 and #6 are text-based (12 and 20 steps), #3 is diagram (15 steps). Workflow #1 has 33% fewer steps than #3, #6 has 27% more steps than #3. Since differences are <30%, selecting TEXT version #6 (most detailed text).",
+            "best_version_index": 6,
+            "confidence": 0.9
+          }
+        ],
+        "unique_workflows": [
+          5,
+          7
+        ],
+        "total_original": 8,
+        "total_after_dedup": 5,
+        "summary": "Two groups of duplicate workflows were identified and deduplicated. The remaining workflows are unique.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 3030,
+          "output_tokens": 336
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "Military Pay Gross-to-Net Reconciliation Process",
+        "description": "This workflow documents the end-to-end process for reconciling entitlements certified in the Defense Joint Military Pay System to actual payments processed through the disbursing system and reported to Treasury.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.95,
+        "section_indicator": "Example Business Process Narrative #1",
+        "pdf_page_range": "4-10",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Create 1A Summary File",
+            "step_type": "start",
+            "description": "The DJMS-AC Production Control creates the 1A summary file containing active and reserve personnel appropriations, stored in DJMS.",
+            "page_reference": "Page 5",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Download and Import 1A File",
+            "step_type": "general",
+            "description": "The Disbursing Accountant downloads the 1A file, imports it into Microsoft Excel, and emails the spreadsheet to the service branch personnel office.",
+            "page_reference": "Page 5",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Crosswalk SAFID Categories",
+            "step_type": "general",
+            "description": "The Disbursing Accountant executes macros in the DJMS RECON Excel template to crosswalk and summarize SAFID identifiers into entitlement and deduction categories.",
+            "page_reference": "Page 5",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Verify Out of Balance Amount",
+            "step_type": "decision",
+            "description": "The Disbursing Accountant verifies that the 'Out of Balance' amount in the G2N_MONTH_YR workbook matches the last amount on the 1A file.",
+            "page_reference": "Page 5",
+            "next_steps": {
+              "Amounts Match": 7,
+              "Amounts Do Not Match": 5
+            }
+          },
+          {
+            "step_number": 5,
+            "step_name": "Resolve Mismatched Amounts",
+            "step_type": "general",
+            "description": "If amounts do not match, the Disbursing Accountant reviews the DJMS-AC Summary of Out of Balance Listing Report to verify the correct file was downloaded and resolves discrepancies.",
+            "page_reference": "Page 5",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Regenerate or Correct File",
+            "step_type": "general",
+            "description": "The DJMS-AC Production Control analyst regenerates the 1A file or provides corrected amounts. The Disbursing Accountant applies corrections or restarts the process.",
+            "page_reference": "Page 5",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Verify Suppressed Transactions",
+            "step_type": "general",
+            "description": "The Disbursing Accountant uses DJMS-AC report JUH099871 to verify suppressed transactions and carried-forward amounts match the 1A file.",
+            "page_reference": "Page 6",
+            "next_steps": 8
+          },
+          {
+            "step_number": 8,
+            "step_name": "Print and Submit Reconciliation",
+            "step_type": "general",
+            "description": "The Disbursing Accountant prints the G2N_MONTH_YR workbook and submits it to the Deputy Director, Disbursing, for review and approval.",
+            "page_reference": "Page 6",
+            "next_steps": 9
+          },
+          {
+            "step_number": 9,
+            "step_name": "Deputy Director Approval",
+            "step_type": "general",
+            "description": "The Deputy Director reviews the reconciliation for timeliness and accuracy, signs and dates the hard copy, and forwards it to the personnel office.",
+            "page_reference": "Page 6",
+            "next_steps": 10
+          },
+          {
+            "step_number": 10,
+            "step_name": "Personnel Office Review",
+            "step_type": "general",
+            "description": "The Personnel Office retrieves the reconciliation, reviews and signs it, and sends it to Disbursing Operations for retention.",
+            "page_reference": "Page 6",
+            "next_steps": 11
+          },
+          {
+            "step_number": 11,
+            "step_name": "Compare Payment Files",
+            "step_type": "general",
+            "description": "The Disbursing Accountant compares the Military Pay Distribution Schedules Report to the G2N_MONTH_YR workbook and verifies payment file amounts.",
+            "page_reference": "Page 6",
+            "next_steps": 12
+          },
+          {
+            "step_number": 12,
+            "step_name": "Create DJMS_WKS_MMYY Workbook",
+            "step_type": "general",
+            "description": "The Disbursing Accountant populates separate tabs for each payment type in a new Excel spreadsheet to determine voucher amounts.",
+            "page_reference": "Page 7",
+            "next_steps": 13
+          },
+          {
+            "step_number": 13,
+            "step_name": "Create Manual Vouchers",
+            "step_type": "general",
+            "description": "A Disbursing Technician creates manual vouchers in the disbursing system based on the DJMS_WKS_MMYY workbook.",
+            "page_reference": "Page 7",
+            "next_steps": 14
+          },
+          {
+            "step_number": 14,
+            "step_name": "Verify Voucher Details",
+            "step_type": "decision",
+            "description": "The Disbursing Accountant compares voucher details to the DJMS_WKS_MMYY workbook. If discrepancies exist, corrections are made.",
+            "page_reference": "Page 7",
+            "next_steps": {
+              "Voucher Details Agree": 16,
+              "Voucher Details Do Not Agree": 15
+            }
+          },
+          {
+            "step_number": 15,
+            "step_name": "Correct Voucher Errors",
+            "step_type": "general",
+            "description": "Errors in voucher details are corrected by the Disbursing Accountant or the disbursing technician before rechecking in Step 14.",
+            "page_reference": "Page 7",
+            "next_steps": 14
+          },
+          {
+            "step_number": 16,
+            "step_name": "Final Review and Approval",
+            "step_type": "end",
+            "description": "The Deputy Director, Disbursing, performs a final review of the reconciliation to ensure payment amounts are accurate before processing.",
+            "page_reference": "Page 7",
+            "next_steps": null
+          }
+        ]
+      }
+    ],
+    "diagram_based": [
+      {
+        "workflow_name": "G2N Reconciliation Process",
+        "description": "This workflow manages the reconciliation of payment files and reports by comparing amounts and deductions, creating vouchers in the disbursing system, and obtaining approval for payment processing. The process includes validation checkpoints, error correction loops, and multi-level review before final approval by the Disbursing Deputy Director.",
+        "source": "diagram",
+        "source_image": "page_23_diagram.png",
+        "mermaid_code": "flowchart TD\n    A((\"1\"))\n    B[\"11a. Disbursing Accountant retrieves 6 payment files and compares to JUH099C160 report and G2N_MONTH_YR workbook.\"]\n    C{\"Do amounts and gross deductions match?\"}\n    D[\"12. Disbursing Accountant populates 6 separate tabs in DJMS_WKS_MMYY workbook using 6 payment files and the JUH099C160 and JUH099C194X reports.\"]\n    E[\"11b. Disbursing Accountant locates and corrects data entry or formula errors.\"]\n    F[\"13. Disbursing Technician manually creates vouchers in the disbursing system, signs voucher cover sheet, and returns it to Disbursing Accountant\"]\n    G[\"14. Disbursing Accountant reviews LOA and voucher amount for accuracy.\"]\n    H{\"Are LOA and amounts correct?\"}\n    I[\"15. Disbursing Accountant looks for and corrects data or formula errors in the DJMS_WKS_MMYY spreadsheet. Otherwise, the Disbursing Technician corrects the voucher in the disbursing system.\"]\n    J[\"16. Disbursing Deputy Director reviews reconciliation for accuracy and approves payment vouchers for processing.\"]\n    K[\"G2N Recon process ends\"]\n    L[\"OPD Process\"]\n    \n    A --> B\n    B --> C\n    C -->|Yes| D\n    C -->|No| E\n    E --> C\n    D --> F\n    F --> G\n    G --> H\n    H -->|No| I\n    I --> G\n    H -->|Yes| J\n    J --> K\n    K --> L",
+        "mermaid_file": "page_23_diagram_mermaid.md",
+        "extraction_phase": "phase_2_diagram",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "1",
+            "step_type": "general",
+            "description": "1",
+            "page_reference": "Diagram",
+            "next_steps": 11
+          },
+          {
+            "step_number": 3,
+            "step_name": "Do amounts and gross deductions match?",
+            "step_type": "decision",
+            "description": "Do amounts and gross deductions match?",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Yes": 12,
+              "No": 11
+            }
+          },
+          {
+            "step_number": 8,
+            "step_name": "Are LOA and amounts correct?",
+            "step_type": "decision",
+            "description": "Are LOA and amounts correct?",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "No": 15,
+              "Yes": 16
+            }
+          },
+          {
+            "step_number": 11,
+            "step_name": "a. Disbursing Accountant retrieves 6 payment files and compares to JUH099C160 report and G2N_MONTH_Y",
+            "step_type": "general",
+            "description": "11a. Disbursing Accountant retrieves 6 payment files and compares to JUH099C160 report and G2N_MONTH_YR workbook.",
+            "page_reference": "Diagram",
+            "next_steps": 3
+          },
+          {
+            "step_number": 11,
+            "step_name": "b. Disbursing Accountant locates and corrects data entry or formula errors.",
+            "step_type": "general",
+            "description": "11b. Disbursing Accountant locates and corrects data entry or formula errors.",
+            "page_reference": "Diagram",
+            "next_steps": 3
+          },
+          {
+            "step_number": 11,
+            "step_name": "G2N Recon process ends",
+            "step_type": "general",
+            "description": "G2N Recon process ends",
+            "page_reference": "Diagram",
+            "next_steps": 12
+          },
+          {
+            "step_number": 12,
+            "step_name": "Disbursing Accountant populates 6 separate tabs in DJMS_WKS_MMYY workbook using 6 payment files and ",
+            "step_type": "general",
+            "description": "12. Disbursing Accountant populates 6 separate tabs in DJMS_WKS_MMYY workbook using 6 payment files and the JUH099C160 and JUH099C194X reports.",
+            "page_reference": "Diagram",
+            "next_steps": 13
+          },
+          {
+            "step_number": 12,
+            "step_name": "OPD Process",
+            "step_type": "general",
+            "description": "OPD Process",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 13,
+            "step_name": "Disbursing Technician manually creates vouchers in the disbursing system, signs voucher cover sheet,",
+            "step_type": "general",
+            "description": "13. Disbursing Technician manually creates vouchers in the disbursing system, signs voucher cover sheet, and returns it to Disbursing Accountant",
+            "page_reference": "Diagram",
+            "next_steps": 14
+          },
+          {
+            "step_number": 14,
+            "step_name": "Disbursing Accountant reviews LOA and voucher amount for accuracy.",
+            "step_type": "general",
+            "description": "14. Disbursing Accountant reviews LOA and voucher amount for accuracy.",
+            "page_reference": "Diagram",
+            "next_steps": 8
+          },
+          {
+            "step_number": 15,
+            "step_name": "Disbursing Accountant looks for and corrects data or formula errors in the DJMS_WKS_MMYY spreadsheet",
+            "step_type": "general",
+            "description": "15. Disbursing Accountant looks for and corrects data or formula errors in the DJMS_WKS_MMYY spreadsheet. Otherwise, the Disbursing Technician corrects the voucher in the disbursing system.",
+            "page_reference": "Diagram",
+            "next_steps": 14
+          },
+          {
+            "step_number": 16,
+            "step_name": "Disbursing Deputy Director reviews reconciliation for accuracy and approves payment vouchers for pro",
+            "step_type": "general",
+            "description": "16. Disbursing Deputy Director reviews reconciliation for accuracy and approves payment vouchers for processing.",
+            "page_reference": "Diagram",
+            "next_steps": 11
+          }
+        ]
+      },
+      {
+        "workflow_name": "Equipment Purchase and Acquisition",
+        "description": "This workflow manages the complete process of purchasing equipment, from initial request and approval through contract award, delivery, and asset recording. It involves multiple departments including program office, financial management, contracting, logistics, and receiving locations to ensure proper authorization, funding verification, procurement, and property management.",
+        "source": "diagram",
+        "source_image": "page_25_diagram.png",
+        "mermaid_code": "flowchart TD\n    A((\"Start\"))\n    B[\"1. Complete Equipment Purchase Request\"]\n    C[\"2. Route to authorizing official for approval\"]\n    D{\"EPR Approved?\"}\n    E[\"3. Return to requestor for reconsideration\"]\n    F((\"To A\"))\n    G((\"A\"))\n    H[\"4. Certifying official verifies availability of funds\"]\n    I{\"Funds certified?\"}\n    J[\"5. Process EPR\"]\n    K[\"6. Award contract and send obligation to budget system\"]\n    L[\"7a. Verify obligation and approve for posting\"]\n    M[\"7b. Property Specialist notified of awarded contract\"]\n    N[\"8. Property Specialist notifies receiving location of impending delivery\"]\n    O[\"9. Receiving location accepts delivery of equipment\"]\n    P[\"10. Property Custodian barcodes property and enters into property system\"]\n    Q[\"11. Property Specialist prepares Asset Valuation form, updates DPROP, uploads DD-250 to WAWF and forwards asset package to Financial Mgmt\"]\n    R((\"To B\"))\n    S[\"12. Financial Mgmt Accountant reviews and verifies asset acquisition cost\"]\n    T((\"B\"))\n    U[\"Continue to Property Mgmt\"]\n    \n    A --> B\n    B --> C\n    C --> D\n    D -->|No| E\n    E --> B\n    D -->|Yes| F\n    G --> H\n    H --> I\n    I -->|Yes| J\n    I -->|No| B\n    J --> K\n    K --> L\n    K --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    L --> S\n    S --> T\n    P --> U",
+        "mermaid_file": "page_25_diagram_mermaid.md",
+        "extraction_phase": "phase_2_diagram",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Complete Equipment Purchase Request",
+            "step_type": "general",
+            "description": "1. Complete Equipment Purchase Request",
+            "page_reference": "Diagram",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Route to authorizing official for approval",
+            "step_type": "general",
+            "description": "2. Route to authorizing official for approval",
+            "page_reference": "Diagram",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "EPR Approved?",
+            "step_type": "decision",
+            "description": "EPR Approved?",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "No": 3,
+              "Yes": 5
+            }
+          },
+          {
+            "step_number": 3,
+            "step_name": "Return to requestor for reconsideration",
+            "step_type": "general",
+            "description": "3. Return to requestor for reconsideration",
+            "page_reference": "Diagram",
+            "next_steps": 1
+          },
+          {
+            "step_number": 4,
+            "step_name": "Certifying official verifies availability of funds",
+            "step_type": "general",
+            "description": "4. Certifying official verifies availability of funds",
+            "page_reference": "Diagram",
+            "next_steps": 8
+          },
+          {
+            "step_number": 5,
+            "step_name": "To A",
+            "step_type": "general",
+            "description": "To A",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 5,
+            "step_name": "Process EPR",
+            "step_type": "general",
+            "description": "5. Process EPR",
+            "page_reference": "Diagram",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "A",
+            "step_type": "general",
+            "description": "A",
+            "page_reference": "Diagram",
+            "next_steps": 4
+          },
+          {
+            "step_number": 6,
+            "step_name": "Award contract and send obligation to budget system",
+            "step_type": "decision",
+            "description": "6. Award contract and send obligation to budget system",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Branch 1": 7,
+              "Branch 2": 7
+            }
+          },
+          {
+            "step_number": 7,
+            "step_name": "a. Verify obligation and approve for posting",
+            "step_type": "general",
+            "description": "7a. Verify obligation and approve for posting",
+            "page_reference": "Diagram",
+            "next_steps": 12
+          },
+          {
+            "step_number": 7,
+            "step_name": "b. Property Specialist notified of awarded contract",
+            "step_type": "general",
+            "description": "7b. Property Specialist notified of awarded contract",
+            "page_reference": "Diagram",
+            "next_steps": 8
+          },
+          {
+            "step_number": 8,
+            "step_name": "Funds certified?",
+            "step_type": "decision",
+            "description": "Funds certified?",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Yes": 5,
+              "No": 1
+            }
+          },
+          {
+            "step_number": 8,
+            "step_name": "Property Specialist notifies receiving location of impending delivery",
+            "step_type": "general",
+            "description": "8. Property Specialist notifies receiving location of impending delivery",
+            "page_reference": "Diagram",
+            "next_steps": 9
+          },
+          {
+            "step_number": 9,
+            "step_name": "Receiving location accepts delivery of equipment",
+            "step_type": "general",
+            "description": "9. Receiving location accepts delivery of equipment",
+            "page_reference": "Diagram",
+            "next_steps": 10
+          },
+          {
+            "step_number": 10,
+            "step_name": "Property Custodian barcodes property and enters into property system",
+            "step_type": "decision",
+            "description": "10. Property Custodian barcodes property and enters into property system",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Branch 1": 11,
+              "Branch 2": 20
+            }
+          },
+          {
+            "step_number": 11,
+            "step_name": "Property Specialist prepares Asset Valuation form, updates DPROP, uploads DD-250 to WAWF and forward",
+            "step_type": "general",
+            "description": "11. Property Specialist prepares Asset Valuation form, updates DPROP, uploads DD-250 to WAWF and forwards asset package to Financial Mgmt",
+            "page_reference": "Diagram",
+            "next_steps": 17
+          },
+          {
+            "step_number": 12,
+            "step_name": "Financial Mgmt Accountant reviews and verifies asset acquisition cost",
+            "step_type": "general",
+            "description": "12. Financial Mgmt Accountant reviews and verifies asset acquisition cost",
+            "page_reference": "Diagram",
+            "next_steps": 19
+          },
+          {
+            "step_number": 17,
+            "step_name": "To B",
+            "step_type": "general",
+            "description": "To B",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 19,
+            "step_name": "B",
+            "step_type": "general",
+            "description": "B",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 20,
+            "step_name": "Continue to Property Mgmt",
+            "step_type": "general",
+            "description": "Continue to Property Mgmt",
+            "page_reference": "Diagram",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Property Management and Accountability",
+        "description": "This workflow manages the lifecycle of accountable property from activation through transfer/disposal, including annual physical inventory reconciliation. It coordinates activities across logistics, property locations, and financial management to maintain accurate property records in DPROP and ensure proper accounting.",
+        "source": "diagram",
+        "source_image": "page_26_diagram.png",
+        "mermaid_code": "flowchart TD\n    A[Property Mgmt]\n    B[13. Project Manager notifies Property Specialist asset is configured and placed into service]\n    C[14. Logistics Property Specialist verifies DPROP data and enters activation date]\n    D[15a. Property Custodian or Project Manager determines if transfer or disposal appropriate and completes Form 1348-1A]\n    E[15b. Form 1348-1A is reviewed and approved by an authorized supervisory]\n    F[16. Accountable Property Officer approves transfer or disposal and forwards to Logistics.]\n    G[17. Based on approved 1348-1A, Logistics contacts DRMO and updates DPROP]\n    H[18a. Logistics conducts annual physical inventory at all locations.]\n    I[19. Logistics and property custodians reconcile physical inventory discrepancies and update DPROP.]\n    J[18b. Hand receipt holders annually recertify possession and location of accountable property.]\n    K[20. FM Accountant reconciles depreciation and subsidiary ledger to general ledger monthly.]\n    \n    A --> B\n    B --> C\n    B --> D\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    H --> J\n    C --> K",
+        "mermaid_file": "page_26_diagram_mermaid.md",
+        "extraction_phase": "phase_2_diagram",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Property Mgmt",
+            "step_type": "general",
+            "description": "Property Mgmt",
+            "page_reference": "Diagram",
+            "next_steps": 13
+          },
+          {
+            "step_number": 13,
+            "step_name": "Project Manager notifies Property Specialist asset is configured and placed into service",
+            "step_type": "decision",
+            "description": "13. Project Manager notifies Property Specialist asset is configured and placed into service",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Branch 1": 14,
+              "Branch 2": 15
+            }
+          },
+          {
+            "step_number": 14,
+            "step_name": "Logistics Property Specialist verifies DPROP data and enters activation date",
+            "step_type": "general",
+            "description": "14. Logistics Property Specialist verifies DPROP data and enters activation date",
+            "page_reference": "Diagram",
+            "next_steps": 20
+          },
+          {
+            "step_number": 15,
+            "step_name": "a. Property Custodian or Project Manager determines if transfer or disposal appropriate and complete",
+            "step_type": "general",
+            "description": "15a. Property Custodian or Project Manager determines if transfer or disposal appropriate and completes Form 1348-1A",
+            "page_reference": "Diagram",
+            "next_steps": 15
+          },
+          {
+            "step_number": 15,
+            "step_name": "b. Form 1348-1A is reviewed and approved by an authorized supervisory",
+            "step_type": "general",
+            "description": "15b. Form 1348-1A is reviewed and approved by an authorized supervisory",
+            "page_reference": "Diagram",
+            "next_steps": 16
+          },
+          {
+            "step_number": 16,
+            "step_name": "Accountable Property Officer approves transfer or disposal and forwards to Logistics.",
+            "step_type": "general",
+            "description": "16. Accountable Property Officer approves transfer or disposal and forwards to Logistics.",
+            "page_reference": "Diagram",
+            "next_steps": 17
+          },
+          {
+            "step_number": 17,
+            "step_name": "Based on approved 1348-1A, Logistics contacts DRMO and updates DPROP",
+            "step_type": "general",
+            "description": "17. Based on approved 1348-1A, Logistics contacts DRMO and updates DPROP",
+            "page_reference": "Diagram",
+            "next_steps": 18
+          },
+          {
+            "step_number": 18,
+            "step_name": "a. Logistics conducts annual physical inventory at all locations.",
+            "step_type": "decision",
+            "description": "18a. Logistics conducts annual physical inventory at all locations.",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Branch 1": 19,
+              "Branch 2": 18
+            }
+          },
+          {
+            "step_number": 18,
+            "step_name": "b. Hand receipt holders annually recertify possession and location of accountable property.",
+            "step_type": "general",
+            "description": "18b. Hand receipt holders annually recertify possession and location of accountable property.",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 19,
+            "step_name": "Logistics and property custodians reconcile physical inventory discrepancies and update DPROP.",
+            "step_type": "general",
+            "description": "19. Logistics and property custodians reconcile physical inventory discrepancies and update DPROP.",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 20,
+            "step_name": "FM Accountant reconciles depreciation and subsidiary ledger to general ledger monthly.",
+            "step_type": "general",
+            "description": "20. FM Accountant reconciles depreciation and subsidiary ledger to general ledger monthly.",
+            "page_reference": "Diagram",
+            "next_steps": null
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "total_workflows": 4,
+    "text_workflows": 1,
+    "diagram_workflows": 3,
+    "total_cost": 0.033819699999999994
+  }
+}

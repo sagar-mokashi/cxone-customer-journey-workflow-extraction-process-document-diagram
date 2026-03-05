@@ -1,0 +1,307 @@
+{
+  "id": "f63cd59f-87fa-466d-a976-54f86e799dc9",
+  "name": "Service Request Workflow",
+  "description": "This workflow manages incoming service requests by first determining if they are emergencies. Emergency requests are immediately dispatched for mitigation, while non-emergency requests are routed to supervisors for evaluation and scheduling, with all work ultimately reviewed before completion.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "c3d1734a-6ed4-435c-a471-e4b04dbdb829": {
+      "id": "c3d1734a-6ed4-435c-a471-e4b04dbdb829",
+      "data": {
+        "type": "Start",
+        "name": "START",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "ae3ee5ed-6030-411b-b88a-11bf4057c4b0": {
+      "id": "ae3ee5ed-6030-411b-b88a-11bf4057c4b0",
+      "data": {
+        "type": "General",
+        "name": "Service Request Submitted Called In",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "01994940-5bca-47aa-ab4d-718df0ba5b96": {
+      "id": "01994940-5bca-47aa-ab4d-718df0ba5b96",
+      "data": {
+        "type": "Decision",
+        "name": "Emergency?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"1cb5b038-b00b-4fe3-a7bf-57e410842a4a\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"60a90303-d1e1-459b-b74c-853654088a6d\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "518082d5-d2fc-4dc8-bfac-8603eca19256": {
+      "id": "518082d5-d2fc-4dc8-bfac-8603eca19256",
+      "data": {
+        "type": "General",
+        "name": "Route to Trade Supervisor for Evaluation and Scheduling",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "deaafe4f-3d33-4a1b-a03f-6bd1fdb03d17": {
+      "id": "deaafe4f-3d33-4a1b-a03f-6bd1fdb03d17",
+      "data": {
+        "type": "General",
+        "name": "Work Executed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "90d431de-7ec9-4894-94d7-3bdc5407576a": {
+      "id": "90d431de-7ec9-4894-94d7-3bdc5407576a",
+      "data": {
+        "type": "General",
+        "name": "Supervisor Review",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "404b9586-4204-4809-a4a8-00a7aed2758d": {
+      "id": "404b9586-4204-4809-a4a8-00a7aed2758d",
+      "data": {
+        "type": "General",
+        "name": "End",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "93b5069b-d01e-40df-b78f-1a00451607ed": {
+      "id": "93b5069b-d01e-40df-b78f-1a00451607ed",
+      "data": {
+        "type": "General",
+        "name": "Assign/Dispatch Facilities Technician",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d9f8aad0-605a-4a9f-81ab-578394ac670c": {
+      "id": "d9f8aad0-605a-4a9f-81ab-578394ac670c",
+      "data": {
+        "type": "General",
+        "name": "Bring Emergency Situation under Control/Mitigate Issue",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f7615996-e5e5-46c0-bd69-e64fefd429bd": {
+      "id": "f7615996-e5e5-46c0-bd69-e64fefd429bd",
+      "data": {
+        "type": "General",
+        "name": "Close Out Work Order",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1517c980-7116-4cae-bae8-8dfc6e0c0aab": {
+      "id": "1517c980-7116-4cae-bae8-8dfc6e0c0aab",
+      "data": {
+        "type": "Decision",
+        "name": "Follow-up Work Required?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"e568d88b-68c1-4c71-a7c2-9d8e3b5520c3\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"91d1ada1-7189-4474-92bb-4e6c13e0ffee\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fe3906e8-fa62-4fdb-894c-fba9d1bd1211": {
+      "id": "fe3906e8-fa62-4fdb-894c-fba9d1bd1211",
+      "data": {
+        "type": "General",
+        "name": "Follow-Up Work Order Created",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "c3d1734a-6ed4-435c-a471-e4b04dbdb829",
+        "branchType": "output",
+        "branchId": "c3d1734a-6ed4-435c-a471-e4b04dbdb829-output"
+      },
+      "target": {
+        "taskId": "ae3ee5ed-6030-411b-b88a-11bf4057c4b0",
+        "branchType": "input",
+        "branchId": "ae3ee5ed-6030-411b-b88a-11bf4057c4b0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ae3ee5ed-6030-411b-b88a-11bf4057c4b0",
+        "branchType": "output",
+        "branchId": "ae3ee5ed-6030-411b-b88a-11bf4057c4b0-output"
+      },
+      "target": {
+        "taskId": "01994940-5bca-47aa-ab4d-718df0ba5b96",
+        "branchType": "input",
+        "branchId": "01994940-5bca-47aa-ab4d-718df0ba5b96-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1cb5b038-b00b-4fe3-a7bf-57e410842a4a",
+        "branchType": "output",
+        "branchId": "1cb5b038-b00b-4fe3-a7bf-57e410842a4a-output"
+      },
+      "target": {
+        "taskId": "518082d5-d2fc-4dc8-bfac-8603eca19256",
+        "branchType": "input",
+        "branchId": "518082d5-d2fc-4dc8-bfac-8603eca19256-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "518082d5-d2fc-4dc8-bfac-8603eca19256",
+        "branchType": "output",
+        "branchId": "518082d5-d2fc-4dc8-bfac-8603eca19256-output"
+      },
+      "target": {
+        "taskId": "deaafe4f-3d33-4a1b-a03f-6bd1fdb03d17",
+        "branchType": "input",
+        "branchId": "deaafe4f-3d33-4a1b-a03f-6bd1fdb03d17-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "deaafe4f-3d33-4a1b-a03f-6bd1fdb03d17",
+        "branchType": "output",
+        "branchId": "deaafe4f-3d33-4a1b-a03f-6bd1fdb03d17-output"
+      },
+      "target": {
+        "taskId": "90d431de-7ec9-4894-94d7-3bdc5407576a",
+        "branchType": "input",
+        "branchId": "90d431de-7ec9-4894-94d7-3bdc5407576a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "90d431de-7ec9-4894-94d7-3bdc5407576a",
+        "branchType": "output",
+        "branchId": "90d431de-7ec9-4894-94d7-3bdc5407576a-output"
+      },
+      "target": {
+        "taskId": "404b9586-4204-4809-a4a8-00a7aed2758d",
+        "branchType": "input",
+        "branchId": "404b9586-4204-4809-a4a8-00a7aed2758d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "60a90303-d1e1-459b-b74c-853654088a6d",
+        "branchType": "output",
+        "branchId": "60a90303-d1e1-459b-b74c-853654088a6d-output"
+      },
+      "target": {
+        "taskId": "93b5069b-d01e-40df-b78f-1a00451607ed",
+        "branchType": "input",
+        "branchId": "93b5069b-d01e-40df-b78f-1a00451607ed-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "93b5069b-d01e-40df-b78f-1a00451607ed",
+        "branchType": "output",
+        "branchId": "93b5069b-d01e-40df-b78f-1a00451607ed-output"
+      },
+      "target": {
+        "taskId": "d9f8aad0-605a-4a9f-81ab-578394ac670c",
+        "branchType": "input",
+        "branchId": "d9f8aad0-605a-4a9f-81ab-578394ac670c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d9f8aad0-605a-4a9f-81ab-578394ac670c",
+        "branchType": "output",
+        "branchId": "d9f8aad0-605a-4a9f-81ab-578394ac670c-output"
+      },
+      "target": {
+        "taskId": "f7615996-e5e5-46c0-bd69-e64fefd429bd",
+        "branchType": "input",
+        "branchId": "f7615996-e5e5-46c0-bd69-e64fefd429bd-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f7615996-e5e5-46c0-bd69-e64fefd429bd",
+        "branchType": "output",
+        "branchId": "f7615996-e5e5-46c0-bd69-e64fefd429bd-output"
+      },
+      "target": {
+        "taskId": "1517c980-7116-4cae-bae8-8dfc6e0c0aab",
+        "branchType": "input",
+        "branchId": "1517c980-7116-4cae-bae8-8dfc6e0c0aab-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e568d88b-68c1-4c71-a7c2-9d8e3b5520c3",
+        "branchType": "output",
+        "branchId": "e568d88b-68c1-4c71-a7c2-9d8e3b5520c3-output"
+      },
+      "target": {
+        "taskId": "90d431de-7ec9-4894-94d7-3bdc5407576a",
+        "branchType": "input",
+        "branchId": "90d431de-7ec9-4894-94d7-3bdc5407576a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "91d1ada1-7189-4474-92bb-4e6c13e0ffee",
+        "branchType": "output",
+        "branchId": "91d1ada1-7189-4474-92bb-4e6c13e0ffee-output"
+      },
+      "target": {
+        "taskId": "fe3906e8-fa62-4fdb-894c-fba9d1bd1211",
+        "branchType": "input",
+        "branchId": "fe3906e8-fa62-4fdb-894c-fba9d1bd1211-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fe3906e8-fa62-4fdb-894c-fba9d1bd1211",
+        "branchType": "output",
+        "branchId": "fe3906e8-fa62-4fdb-894c-fba9d1bd1211-output"
+      },
+      "target": {
+        "taskId": "518082d5-d2fc-4dc8-bfac-8603eca19256",
+        "branchType": "input",
+        "branchId": "518082d5-d2fc-4dc8-bfac-8603eca19256-input"
+      }
+    }
+  ]
+}

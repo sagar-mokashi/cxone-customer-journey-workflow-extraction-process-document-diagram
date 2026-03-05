@@ -1,0 +1,383 @@
+{
+  "id": "1ec78175-e59f-4e57-8e09-1384c8684978",
+  "name": "Doctor Appointment Booking",
+  "description": "This workflow enables patients to search for doctors by speciality and location, select an appointment date and time, complete login/registration if needed, and book an appointment with either online payment or on-visit PIN verification.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "fad67a92-d25d-4a6b-abf2-b12f8070d9eb": {
+      "id": "fad67a92-d25d-4a6b-abf2-b12f8070d9eb",
+      "data": {
+        "type": "Start",
+        "name": "Speciality",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "85e30261-dd69-4bdf-8f0b-ee07a98a46b5": {
+      "id": "85e30261-dd69-4bdf-8f0b-ee07a98a46b5",
+      "data": {
+        "type": "General",
+        "name": "Location",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5": {
+      "id": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5",
+      "data": {
+        "type": "General",
+        "name": "Search Doctor",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "94474fd6-82c9-49e9-b58f-56968deff543": {
+      "id": "94474fd6-82c9-49e9-b58f-56968deff543",
+      "data": {
+        "type": "General",
+        "name": "Select Doctor",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "de1cb814-b7ef-4416-9e37-73aabfa7bc6d": {
+      "id": "de1cb814-b7ef-4416-9e37-73aabfa7bc6d",
+      "data": {
+        "type": "General",
+        "name": "Select Appointment Date",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "792dc8fe-3d69-4a8f-acbe-af86a2922fa9": {
+      "id": "792dc8fe-3d69-4a8f-acbe-af86a2922fa9",
+      "data": {
+        "type": "General",
+        "name": "Appointment Timings",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a0f673a6-411e-4a36-80a9-36337bf84eb5": {
+      "id": "a0f673a6-411e-4a36-80a9-36337bf84eb5",
+      "data": {
+        "type": "Decision",
+        "name": "Is User Logged In?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"32a4c85a-acb4-4916-8e0b-327b9ceba973\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"6a6c9493-2a12-4044-b6a1-77383c1192d2\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "795b7ac0-9a52-4079-a0c6-10bee809586b": {
+      "id": "795b7ac0-9a52-4079-a0c6-10bee809586b",
+      "data": {
+        "type": "Decision",
+        "name": "Login Or Register?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Login\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"91f903a6-69bd-4b3f-a133-7b1937fcc840\", \"BranchName\": \"Login\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"1eb2c9db-7481-4943-9ba7-934ed9df953e\", \"BranchName\": \"Register\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8faae2a3-d855-490d-9b94-087329a5076e": {
+      "id": "8faae2a3-d855-490d-9b94-087329a5076e",
+      "data": {
+        "type": "General",
+        "name": "Registration Process",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "433923a4-0d7f-40e8-a2d8-54bc79021e1a": {
+      "id": "433923a4-0d7f-40e8-a2d8-54bc79021e1a",
+      "data": {
+        "type": "General",
+        "name": "Login",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b5bbcc5d-1f3d-491c-820c-3ccc84375830": {
+      "id": "b5bbcc5d-1f3d-491c-820c-3ccc84375830",
+      "data": {
+        "type": "General",
+        "name": "Confirm Appointment Details",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "afb1d3c6-cafc-4661-80f6-a5bee502c5f7": {
+      "id": "afb1d3c6-cafc-4661-80f6-a5bee502c5f7",
+      "data": {
+        "type": "General",
+        "name": "Book Appointment",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0c307580-197f-4baa-9af7-0ee845d80187": {
+      "id": "0c307580-197f-4baa-9af7-0ee845d80187",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Method",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Online\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"39aa3393-bdb9-4815-a73c-a7e366f6017a\", \"BranchName\": \"Online\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"54c6f6a0-6ed7-446d-bd65-2bdc72aa81d5\", \"BranchName\": \"On Visit\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "88064c51-8c3a-48c8-9aa1-4109cea66381": {
+      "id": "88064c51-8c3a-48c8-9aa1-4109cea66381",
+      "data": {
+        "type": "General",
+        "name": "Online Payment Gateway",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d960b16f-d2f9-45f7-9583-fc64bb66080e": {
+      "id": "d960b16f-d2f9-45f7-9583-fc64bb66080e",
+      "data": {
+        "type": "General",
+        "name": "Pin verification on Mobile",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "fad67a92-d25d-4a6b-abf2-b12f8070d9eb",
+        "branchType": "output",
+        "branchId": "fad67a92-d25d-4a6b-abf2-b12f8070d9eb-output"
+      },
+      "target": {
+        "taskId": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5",
+        "branchType": "input",
+        "branchId": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "85e30261-dd69-4bdf-8f0b-ee07a98a46b5",
+        "branchType": "output",
+        "branchId": "85e30261-dd69-4bdf-8f0b-ee07a98a46b5-output"
+      },
+      "target": {
+        "taskId": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5",
+        "branchType": "input",
+        "branchId": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5",
+        "branchType": "output",
+        "branchId": "dbcc6483-6e8b-46d0-bbbb-d3af8dfe6ab5-output"
+      },
+      "target": {
+        "taskId": "94474fd6-82c9-49e9-b58f-56968deff543",
+        "branchType": "input",
+        "branchId": "94474fd6-82c9-49e9-b58f-56968deff543-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "94474fd6-82c9-49e9-b58f-56968deff543",
+        "branchType": "output",
+        "branchId": "94474fd6-82c9-49e9-b58f-56968deff543-output"
+      },
+      "target": {
+        "taskId": "de1cb814-b7ef-4416-9e37-73aabfa7bc6d",
+        "branchType": "input",
+        "branchId": "de1cb814-b7ef-4416-9e37-73aabfa7bc6d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "de1cb814-b7ef-4416-9e37-73aabfa7bc6d",
+        "branchType": "output",
+        "branchId": "de1cb814-b7ef-4416-9e37-73aabfa7bc6d-output"
+      },
+      "target": {
+        "taskId": "792dc8fe-3d69-4a8f-acbe-af86a2922fa9",
+        "branchType": "input",
+        "branchId": "792dc8fe-3d69-4a8f-acbe-af86a2922fa9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "792dc8fe-3d69-4a8f-acbe-af86a2922fa9",
+        "branchType": "output",
+        "branchId": "792dc8fe-3d69-4a8f-acbe-af86a2922fa9-output"
+      },
+      "target": {
+        "taskId": "a0f673a6-411e-4a36-80a9-36337bf84eb5",
+        "branchType": "input",
+        "branchId": "a0f673a6-411e-4a36-80a9-36337bf84eb5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6a6c9493-2a12-4044-b6a1-77383c1192d2",
+        "branchType": "output",
+        "branchId": "6a6c9493-2a12-4044-b6a1-77383c1192d2-output"
+      },
+      "target": {
+        "taskId": "795b7ac0-9a52-4079-a0c6-10bee809586b",
+        "branchType": "input",
+        "branchId": "795b7ac0-9a52-4079-a0c6-10bee809586b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "32a4c85a-acb4-4916-8e0b-327b9ceba973",
+        "branchType": "output",
+        "branchId": "32a4c85a-acb4-4916-8e0b-327b9ceba973-output"
+      },
+      "target": {
+        "taskId": "b5bbcc5d-1f3d-491c-820c-3ccc84375830",
+        "branchType": "input",
+        "branchId": "b5bbcc5d-1f3d-491c-820c-3ccc84375830-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1eb2c9db-7481-4943-9ba7-934ed9df953e",
+        "branchType": "output",
+        "branchId": "1eb2c9db-7481-4943-9ba7-934ed9df953e-output"
+      },
+      "target": {
+        "taskId": "8faae2a3-d855-490d-9b94-087329a5076e",
+        "branchType": "input",
+        "branchId": "8faae2a3-d855-490d-9b94-087329a5076e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "91f903a6-69bd-4b3f-a133-7b1937fcc840",
+        "branchType": "output",
+        "branchId": "91f903a6-69bd-4b3f-a133-7b1937fcc840-output"
+      },
+      "target": {
+        "taskId": "433923a4-0d7f-40e8-a2d8-54bc79021e1a",
+        "branchType": "input",
+        "branchId": "433923a4-0d7f-40e8-a2d8-54bc79021e1a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8faae2a3-d855-490d-9b94-087329a5076e",
+        "branchType": "output",
+        "branchId": "8faae2a3-d855-490d-9b94-087329a5076e-output"
+      },
+      "target": {
+        "taskId": "433923a4-0d7f-40e8-a2d8-54bc79021e1a",
+        "branchType": "input",
+        "branchId": "433923a4-0d7f-40e8-a2d8-54bc79021e1a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "433923a4-0d7f-40e8-a2d8-54bc79021e1a",
+        "branchType": "output",
+        "branchId": "433923a4-0d7f-40e8-a2d8-54bc79021e1a-output"
+      },
+      "target": {
+        "taskId": "b5bbcc5d-1f3d-491c-820c-3ccc84375830",
+        "branchType": "input",
+        "branchId": "b5bbcc5d-1f3d-491c-820c-3ccc84375830-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b5bbcc5d-1f3d-491c-820c-3ccc84375830",
+        "branchType": "output",
+        "branchId": "b5bbcc5d-1f3d-491c-820c-3ccc84375830-output"
+      },
+      "target": {
+        "taskId": "afb1d3c6-cafc-4661-80f6-a5bee502c5f7",
+        "branchType": "input",
+        "branchId": "afb1d3c6-cafc-4661-80f6-a5bee502c5f7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "afb1d3c6-cafc-4661-80f6-a5bee502c5f7",
+        "branchType": "output",
+        "branchId": "afb1d3c6-cafc-4661-80f6-a5bee502c5f7-output"
+      },
+      "target": {
+        "taskId": "0c307580-197f-4baa-9af7-0ee845d80187",
+        "branchType": "input",
+        "branchId": "0c307580-197f-4baa-9af7-0ee845d80187-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "39aa3393-bdb9-4815-a73c-a7e366f6017a",
+        "branchType": "output",
+        "branchId": "39aa3393-bdb9-4815-a73c-a7e366f6017a-output"
+      },
+      "target": {
+        "taskId": "88064c51-8c3a-48c8-9aa1-4109cea66381",
+        "branchType": "input",
+        "branchId": "88064c51-8c3a-48c8-9aa1-4109cea66381-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "54c6f6a0-6ed7-446d-bd65-2bdc72aa81d5",
+        "branchType": "output",
+        "branchId": "54c6f6a0-6ed7-446d-bd65-2bdc72aa81d5-output"
+      },
+      "target": {
+        "taskId": "d960b16f-d2f9-45f7-9583-fc64bb66080e",
+        "branchType": "input",
+        "branchId": "d960b16f-d2f9-45f7-9583-fc64bb66080e-input"
+      }
+    }
+  ]
+}

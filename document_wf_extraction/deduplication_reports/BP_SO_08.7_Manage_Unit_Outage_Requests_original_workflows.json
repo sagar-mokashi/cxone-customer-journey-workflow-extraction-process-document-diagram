@@ -1,0 +1,200 @@
+{
+  "pdf_name": "BP_SO_08.7_Manage_Unit_Outage_Requests",
+  "total_workflows": 2,
+  "workflows": [
+    {
+      "workflow_name": "Manage Unit Outage Requests",
+      "description": "This workflow handles the submission, review, assessment, and approval or rejection of generator outage requests by Transmission System Operators, ensuring compliance with grid codes and system reliability.",
+      "source": "text",
+      "workflow_type": "hybrid",
+      "confidence_score": 0.95,
+      "section_indicator": "BP_SO 8.7",
+      "pdf_page_range": "6-8",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Submit outage request form",
+          "step_type": "start",
+          "description": "The unit owner submits an outage request to the TSO Near Time department via email or online forms, providing all required details.",
+          "page_reference": "Page 6",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Review form for completeness",
+          "step_type": "general",
+          "description": "The Near Time department checks the outage request form for completeness and liaises with the unit for clarifications or further information as required.",
+          "page_reference": "Page 7",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Form complete to enable processing?",
+          "step_type": "decision",
+          "description": "Determines if the form contains all required information and can proceed to processing.",
+          "page_reference": "Page 7",
+          "next_steps": {
+            "Yes": 6,
+            "No": 4
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Contact unit requesting missing information",
+          "step_type": "general",
+          "description": "The Near Time department contacts the unit to request any missing information needed to process the outage request.",
+          "page_reference": "Page 7",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Provide all necessary information",
+          "step_type": "general",
+          "description": "The unit owner submits all necessary information requested to allow processing of the outage request.",
+          "page_reference": "Page 7",
+          "next_steps": 2
+        },
+        {
+          "step_number": 6,
+          "step_name": "Assess feasibility of outage request",
+          "step_type": "general",
+          "description": "The Near Time department assesses the feasibility of the outage request against generation capacity margin and transmission system impact.",
+          "page_reference": "Page 7",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Outage Feasible?",
+          "step_type": "decision",
+          "description": "Determines if the outage is feasible based on system constraints and grid code requirements.",
+          "page_reference": "Page 7",
+          "next_steps": {
+            "Yes": 9,
+            "No": 8
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Email unit to reject outage & provide reasons",
+          "step_type": "general",
+          "description": "If the outage is not feasible, the Near Time department emails the unit to reject the outage and provides reasons for the rejection.",
+          "page_reference": "Page 7",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "Email unit informing them that the outage can proceed",
+          "step_type": "general",
+          "description": "The Near Time department emails the unit to inform them that the outage can proceed, confirming approval.",
+          "page_reference": "Page 7",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Update REMIT",
+          "step_type": "end",
+          "description": "The Near Time department updates the outage information in the REMIT system to reflect the approved outage.",
+          "page_reference": "Page 7",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "TSO Outage Request Management",
+      "description": "This workflow manages the submission, review, and approval process for outage requests submitted to a Transmission System Operator (TSO). It includes validation of request completeness, feasibility assessment, and notification of approval or rejection with final REMIT system updates.",
+      "source": "diagram",
+      "source_image": "page_6_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[\"1. Submit outage request form to TSO\"]\n    B[\"2. Review outage request form for completeness\"]\n    C{\"3. Form complete?\"}\n    D[\"4. Contact unit requesting missing information\"]\n    E[\"5. Update outage request form\"]\n    F[\"6. Assess feasibility of outage request\"]\n    G{\"7. Outage Feasible?\"}\n    H[\"8. Email unit to reject outage & provide reasons\"]\n    I[\"9. Inform unit that outage can proceed\"]\n    J[\"10. Update REMIT\"]\n    \n    A --> B\n    B --> C\n    C -->|No| D\n    D --> E\n    E --> B\n    C -->|Yes| F\n    F --> G\n    G -->|Yes| I\n    G -->|No| H\n    I --> J",
+      "mermaid_file": "page_6_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Submit outage request form to TSO",
+          "step_type": "general",
+          "description": "1. Submit outage request form to TSO",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Review outage request form for completeness",
+          "step_type": "general",
+          "description": "2. Review outage request form for completeness",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Form complete?",
+          "step_type": "decision",
+          "description": "3. Form complete?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "No": 4,
+            "Yes": 6
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Contact unit requesting missing information",
+          "step_type": "general",
+          "description": "4. Contact unit requesting missing information",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Update outage request form",
+          "step_type": "general",
+          "description": "5. Update outage request form",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 6,
+          "step_name": "Assess feasibility of outage request",
+          "step_type": "general",
+          "description": "6. Assess feasibility of outage request",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Outage Feasible?",
+          "step_type": "decision",
+          "description": "7. Outage Feasible?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Yes": 9,
+            "No": 8
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Email unit to reject outage & provide reasons",
+          "step_type": "general",
+          "description": "8. Email unit to reject outage & provide reasons",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "Inform unit that outage can proceed",
+          "step_type": "general",
+          "description": "9. Inform unit that outage can proceed",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Update REMIT",
+          "step_type": "general",
+          "description": "10. Update REMIT",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    }
+  ]
+}

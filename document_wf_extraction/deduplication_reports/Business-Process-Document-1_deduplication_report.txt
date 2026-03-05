@@ -1,0 +1,98 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-03-02 13:14:42
+PDF: Business-Process-Document-1
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 2
+Final workflows: 1
+Duplicates removed: 1
+Duplicate groups: 1
+LLM Summary: Workflows #0 and #1 are duplicates as they describe the same staffing process with no significant differences in step count or detail.
+
+Tokens used: 1297 input, 172 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 2 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: Workflows #0 and #1 describe the same Acme Personnel Staffing Process. Workflow #0 is text-based (16 steps), Workflow #1 is diagram-based (16 steps). There is no step count difference, so both are considered equally detailed.
+
+✓ KEPT - Workflow #0
+  Name: Acme Personnel Staffing Process
+  Source: text
+  Pages: 4-6
+  Steps: 16
+  Description: This workflow outlines the end-to-end process for identifying, recruiting, and hiring qualified internal staff to fulfill Acme Corporation's operation...
+
+✗ REMOVED - Workflow #1
+  Name: Employee Recruitment Process
+  Source: diagram
+  Pages: N/A
+  Steps: 16
+  Description: This workflow manages the end-to-end hiring process from identifying staffing needs through posting positions, screening and interviewing candidates, ...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Acme Personnel Staffing Process
+Source: text
+Pages: 4-6
+Steps: 16
+Description: This workflow outlines the end-to-end process for identifying, recruiting, and hiring qualified internal staff to fulfill Acme Corporation's operational division staffing needs through a standardized approach.
+
+First 3 steps:
+  1. Identify Staffing Need
+  2. Request Job Details
+  3. Obtain Executive Approval
+  ... and 13 more steps
+
+
+✗ REMOVED - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Employee Recruitment Process
+Source: diagram
+Pages: N/A
+Steps: 16
+Description: This workflow manages the end-to-end hiring process from identifying staffing needs through posting positions, screening and interviewing candidates, making offers, and onboarding new employees. It involves coordination between HR and operational divisions with feedback loops for rejected offers and unqualified candidate pools.
+
+First 3 steps:
+  1. Operational Division (Op Div
+  2. HR provides Op Div with Data Sheet to fill out
+  3. HR receives data sheet and gets executive approval
+  ... and 13 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Acme Personnel Staffing Process
+Source: text
+Pages: 4-6
+Steps: 16
+Description: This workflow outlines the end-to-end process for identifying, recruiting, and hiring qualified internal staff to fulfill Acme Corporation's operational division staffing needs through a standardized approach.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

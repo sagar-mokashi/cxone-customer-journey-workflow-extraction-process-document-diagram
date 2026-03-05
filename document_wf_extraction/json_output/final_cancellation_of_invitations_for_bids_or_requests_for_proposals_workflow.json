@@ -1,0 +1,263 @@
+{
+  "id": "f442ddb5-0c05-4187-bf5d-a6f0d54b78e0",
+  "name": "Cancellation of Invitations for Bids or Requests for Proposals",
+  "description": "Process for canceling solicitations, rejecting all bids/proposals, or rejecting individual bids/proposals with proper documentation and justification",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "2d1dfe53-ac48-4d3f-b062-e107d0a76605": {
+      "id": "2d1dfe53-ac48-4d3f-b062-e107d0a76605",
+      "data": {
+        "type": "Start",
+        "name": "Determine Cancellation Authority",
+        "description": "Chief Procurement Officer or head of purchasing agency determines cancellation is in State's best interest"
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "fe161b27-9b05-4595-85d0-5da81b933323": {
+      "id": "fe161b27-9b05-4595-85d0-5da81b933323",
+      "data": {
+        "type": "Decision",
+        "name": "Assess Timing",
+        "description": "Determine if cancellation is prior to opening or after opening but before award",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"prior_to_opening\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"a714911b-aad9-461d-be56-698622668564\", \"BranchName\": \"prior_to_opening\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"4d7822f4-26c7-4e01-9109-3235cfaec38a\", \"BranchName\": \"after_opening_before_award\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "343c024d-da65-4f5b-ba39-d012a35605fe": {
+      "id": "343c024d-da65-4f5b-ba39-d012a35605fe",
+      "data": {
+        "type": "General",
+        "name": "Cancel Prior to Opening",
+        "description": "Cancel solicitation when agency no longer requires items, cannot fund procurement, or amendments would require new solicitation"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c46140cd-a140-45c9-924c-7f3a6262f915": {
+      "id": "c46140cd-a140-45c9-924c-7f3a6262f915",
+      "data": {
+        "type": "General",
+        "name": "Send Cancellation Notice Prior to Opening",
+        "description": "Send notice to all businesses solicited identifying solicitation, explaining reason, and noting future opportunities"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6bcde619-2242-4189-a7b1-3628a1b40777": {
+      "id": "6bcde619-2242-4189-a7b1-3628a1b40777",
+      "data": {
+        "type": "General",
+        "name": "Reject After Opening",
+        "description": "Reject all bids or proposals when items no longer required, specifications inadequate, prices exceed funds, or bids unreasonable"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c9198ddb-5bd3-4474-a6e4-06a5f3c53913": {
+      "id": "c9198ddb-5bd3-4474-a6e4-06a5f3c53913",
+      "data": {
+        "type": "General",
+        "name": "Send Rejection Notice After Opening",
+        "description": "Send notice of rejection to all businesses that submitted bids or proposals"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6e3c20ed-2a9b-4a98-aa6d-4470c93a642e": {
+      "id": "6e3c20ed-2a9b-4a98-aa6d-4470c93a642e",
+      "data": {
+        "type": "General",
+        "name": "Reject Individual Bid",
+        "description": "Reject individual bid when business is non-responsible, bid is not responsive, or item is unacceptable"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8d57ddf0-096f-476a-a4b0-140ab4915c90": {
+      "id": "8d57ddf0-096f-476a-a4b0-140ab4915c90",
+      "data": {
+        "type": "General",
+        "name": "Reject Individual Proposal",
+        "description": "Reject individual proposal when business is non-responsible, proposal fails requirements, or price is unreasonable"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "62c5c50c-59df-4131-b2c0-e1a62b39dd2e": {
+      "id": "62c5c50c-59df-4131-b2c0-e1a62b39dd2e",
+      "data": {
+        "type": "General",
+        "name": "Notify Individual Rejection",
+        "description": "Notify vendors of individual bid or proposal rejection with reasons"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "76cec45c-12a8-4af5-957a-944ae0e1339c": {
+      "id": "76cec45c-12a8-4af5-957a-944ae0e1339c",
+      "data": {
+        "type": "General",
+        "name": "Document in Procurement File",
+        "description": "Make reasons for cancellation or rejection part of procurement file available for public inspection"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d69ec5b3-f47e-4e90-be79-a5b73addc847": {
+      "id": "d69ec5b3-f47e-4e90-be79-a5b73addc847",
+      "data": {
+        "type": "General",
+        "name": "Dispose of Bids or Proposals",
+        "description": "Retain opened bids or proposals in procurement file or return unopened bids to bidders or offerers"
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "2d1dfe53-ac48-4d3f-b062-e107d0a76605",
+        "branchType": "output",
+        "branchId": "2d1dfe53-ac48-4d3f-b062-e107d0a76605-output"
+      },
+      "target": {
+        "taskId": "fe161b27-9b05-4595-85d0-5da81b933323",
+        "branchType": "input",
+        "branchId": "fe161b27-9b05-4595-85d0-5da81b933323-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fe161b27-9b05-4595-85d0-5da81b933323",
+        "branchType": "output",
+        "branchId": "52873f59-f608-4c90-8168-a5b86c176989"
+      },
+      "target": {
+        "taskId": "343c024d-da65-4f5b-ba39-d012a35605fe",
+        "branchType": "input",
+        "branchId": "343c024d-da65-4f5b-ba39-d012a35605fe-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fe161b27-9b05-4595-85d0-5da81b933323",
+        "branchType": "output",
+        "branchId": "cf6b5674-404a-4596-8342-aa5b1bba48fe"
+      },
+      "target": {
+        "taskId": "6bcde619-2242-4189-a7b1-3628a1b40777",
+        "branchType": "input",
+        "branchId": "6bcde619-2242-4189-a7b1-3628a1b40777-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "343c024d-da65-4f5b-ba39-d012a35605fe",
+        "branchType": "output",
+        "branchId": "343c024d-da65-4f5b-ba39-d012a35605fe-output"
+      },
+      "target": {
+        "taskId": "c46140cd-a140-45c9-924c-7f3a6262f915",
+        "branchType": "input",
+        "branchId": "c46140cd-a140-45c9-924c-7f3a6262f915-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c46140cd-a140-45c9-924c-7f3a6262f915",
+        "branchType": "output",
+        "branchId": "c46140cd-a140-45c9-924c-7f3a6262f915-output"
+      },
+      "target": {
+        "taskId": "76cec45c-12a8-4af5-957a-944ae0e1339c",
+        "branchType": "input",
+        "branchId": "76cec45c-12a8-4af5-957a-944ae0e1339c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6bcde619-2242-4189-a7b1-3628a1b40777",
+        "branchType": "output",
+        "branchId": "6bcde619-2242-4189-a7b1-3628a1b40777-output"
+      },
+      "target": {
+        "taskId": "c9198ddb-5bd3-4474-a6e4-06a5f3c53913",
+        "branchType": "input",
+        "branchId": "c9198ddb-5bd3-4474-a6e4-06a5f3c53913-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c9198ddb-5bd3-4474-a6e4-06a5f3c53913",
+        "branchType": "output",
+        "branchId": "c9198ddb-5bd3-4474-a6e4-06a5f3c53913-output"
+      },
+      "target": {
+        "taskId": "76cec45c-12a8-4af5-957a-944ae0e1339c",
+        "branchType": "input",
+        "branchId": "76cec45c-12a8-4af5-957a-944ae0e1339c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6e3c20ed-2a9b-4a98-aa6d-4470c93a642e",
+        "branchType": "output",
+        "branchId": "6e3c20ed-2a9b-4a98-aa6d-4470c93a642e-output"
+      },
+      "target": {
+        "taskId": "8d57ddf0-096f-476a-a4b0-140ab4915c90",
+        "branchType": "input",
+        "branchId": "8d57ddf0-096f-476a-a4b0-140ab4915c90-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8d57ddf0-096f-476a-a4b0-140ab4915c90",
+        "branchType": "output",
+        "branchId": "8d57ddf0-096f-476a-a4b0-140ab4915c90-output"
+      },
+      "target": {
+        "taskId": "62c5c50c-59df-4131-b2c0-e1a62b39dd2e",
+        "branchType": "input",
+        "branchId": "62c5c50c-59df-4131-b2c0-e1a62b39dd2e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "62c5c50c-59df-4131-b2c0-e1a62b39dd2e",
+        "branchType": "output",
+        "branchId": "62c5c50c-59df-4131-b2c0-e1a62b39dd2e-output"
+      },
+      "target": {
+        "taskId": "76cec45c-12a8-4af5-957a-944ae0e1339c",
+        "branchType": "input",
+        "branchId": "76cec45c-12a8-4af5-957a-944ae0e1339c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "76cec45c-12a8-4af5-957a-944ae0e1339c",
+        "branchType": "output",
+        "branchId": "76cec45c-12a8-4af5-957a-944ae0e1339c-output"
+      },
+      "target": {
+        "taskId": "d69ec5b3-f47e-4e90-be79-a5b73addc847",
+        "branchType": "input",
+        "branchId": "d69ec5b3-f47e-4e90-be79-a5b73addc847-input"
+      }
+    }
+  ]
+}

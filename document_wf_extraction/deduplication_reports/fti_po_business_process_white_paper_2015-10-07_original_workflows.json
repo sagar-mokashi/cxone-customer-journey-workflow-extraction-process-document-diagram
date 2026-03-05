@@ -1,0 +1,185 @@
+{
+  "pdf_name": "fti_po_business_process_white_paper_2015-10-07",
+  "total_workflows": 2,
+  "workflows": [
+    {
+      "workflow_name": "Full Telecommunications Service Procurement Workflow",
+      "description": "This workflow outlines the complete process for procuring telecommunications services from the FTI Vendor, starting with requirement formulation through to invoice validation. It includes customer engagement, quote generation, order placement, service implementation, and financial validation steps.",
+      "source": "text",
+      "confidence_score": 0.92,
+      "section_indicator": "3.0",
+      "pdf_page_range": "3-6",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Formulate Telecommunications Service Requirements",
+          "step_type": "start",
+          "description": "Interactions with FAA internal customers determine performance parameters, bandwidth, interface types, and special requirements for telecommunications services.",
+          "page_reference": "Page 4",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Convey Requirements to Implementation Database",
+          "step_type": "general",
+          "description": "Service requirements and attributes are entered into the Implementation Database (IDB) shared with the FTI Vendor.",
+          "page_reference": "Page 4",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Generate Vendor Quote Request",
+          "step_type": "general",
+          "description": "The FTI Program Office changes the service requirement state to RFQ, triggering the vendor to generate quotes.",
+          "page_reference": "Page 4",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Validate Vendor Quote Accuracy",
+          "step_type": "decision",
+          "description": "The FTI Program Office reviews quotes to ensure alignment with contract pricing structures and service requirements.",
+          "page_reference": "Page 5",
+          "next_steps": {
+            "Yes- quote valid": 5,
+            "No": 3
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Place Service Order via IBS",
+          "step_type": "general",
+          "description": "Quotes accepted through the Integrated Business System (IBS), with independent record-keeping by the FTI Program Office.",
+          "page_reference": "Page 5",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Implement and Accept Service Delivery",
+          "step_type": "general",
+          "description": "FTI Vendor delivers service within timeframe; FAA conducts acceptance tests generating Site/Service Acceptance Reports.",
+          "page_reference": "Page 5",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Validate Vendor Invoice Accuracy",
+          "step_type": "end",
+          "description": "IFMS Vendor validates invoices against accepted quotes and SAR dates, resolving discrepancies with the FTI Vendor.",
+          "page_reference": "Page 6",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "FTI Vendor Service Procurement",
+      "description": "This workflow manages the end-to-end process of procuring services from an FTI vendor through an Interagency Data Base (IDB). It covers requirements definition, cost estimation, vendor quoting, funding allocation, service implementation, and financial tracking until final invoicing and acceptance.",
+      "source": "diagram",
+      "source_image": "page_4_diagram.png",
+      "mermaid_code": "flowchart TD\n    A((\"Start\"))\n    B[\"Requirements Definition\"]\n    C[\"Generate Cost Estimate\"]\n    D[\"Alternatives Analysis\"]\n    E[\"Convey Requirement To FTI Vendor (IDB)\"]\n    F[\"FTI Vendor Generates Quote(s)\"]\n    G[\"Internal FAA Customer Provides Funding\"]\n    H[\"Quote(s) Are Validated Then Ordered\"]\n    I[\"Track Status of Customer Funds\"]\n    J[\"Expense Customer Funds\"]\n    K[\"Services Are Invoiced\"]\n    L[\"Service & Site Acceptance\"]\n    M[\"Service Implementation\"]\n    \n    A --> B\n    B --> C\n    C --> E\n    E --> F\n    F --> H\n    H --> M\n    M --> L\n    L --> K\n    K --> J\n    J --> I\n    G --> J\n    D --> B\n    C --> D",
+      "mermaid_file": "page_4_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Requirements Definition",
+          "step_type": "general",
+          "description": "Requirements Definition",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Generate Cost Estimate",
+          "step_type": "decision",
+          "description": "Generate Cost Estimate",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 4,
+            "Branch 2": 3
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Alternatives Analysis",
+          "step_type": "general",
+          "description": "Alternatives Analysis",
+          "page_reference": "Diagram",
+          "next_steps": 1
+        },
+        {
+          "step_number": 4,
+          "step_name": "Convey Requirement To FTI Vendor (IDB",
+          "step_type": "general",
+          "description": "Convey Requirement To FTI Vendor (IDB",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "FTI Vendor Generates Quote(s",
+          "step_type": "general",
+          "description": "FTI Vendor Generates Quote(s",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 6,
+          "step_name": "Internal FAA Customer Provides Funding",
+          "step_type": "general",
+          "description": "Internal FAA Customer Provides Funding",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 7,
+          "step_name": "Quote(s",
+          "step_type": "general",
+          "description": "Quote(s",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 8,
+          "step_name": "Track Status of Customer Funds",
+          "step_type": "general",
+          "description": "Track Status of Customer Funds",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "Expense Customer Funds",
+          "step_type": "general",
+          "description": "Expense Customer Funds",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 10,
+          "step_name": "Services Are Invoiced",
+          "step_type": "general",
+          "description": "Services Are Invoiced",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 11,
+          "step_name": "Service & Site Acceptance",
+          "step_type": "general",
+          "description": "Service & Site Acceptance",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 12,
+          "step_name": "Service Implementation",
+          "step_type": "general",
+          "description": "Service Implementation",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        }
+      ]
+    }
+  ]
+}

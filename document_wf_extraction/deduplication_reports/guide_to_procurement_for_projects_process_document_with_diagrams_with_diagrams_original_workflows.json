@@ -1,0 +1,123 @@
+{
+  "pdf_name": "guide_to_procurement_for_projects_process_document_with_diagrams_with_diagrams",
+  "total_workflows": 3,
+  "workflows": [
+    {
+      "workflow_name": "Procurement Complaints Procedure",
+      "description": "This workflow outlines the procedure for handling procurement complaints against both the promoter and the Bank, including who can complain, what can be complained about, how to complain, when to complain, and the process for reviewing complaints.",
+      "source": "text",
+      "workflow_type": "sequential",
+      "confidence_score": 0.95,
+      "section_indicator": "Annex 7",
+      "pdf_page_range": "35-42",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Complaints against promoter\u2019s action",
+          "step_type": "general",
+          "description": "Responsibility for addressing such complaints and resolving them lies with the promoter. While the Bank is committed to ensuring that only contracts procured in line with its Guide to Procurement will be eligible for financing by its loans, the role of the Bank is limited to verifying whether the conditions attached to its financing are met.",
+          "page_reference": "Page 35",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Requirements for complaints against the Bank\u2019s action",
+          "step_type": "general",
+          "description": "Complainants may challenge the Bank\u2019s decision on whether the procurement process complies with the Guide to Procurement. Allegations of Prohibited Conduct related to a procurement process will be handled by the competent EIB services, in line with the Bank\u2019s Anti-Fraud Policy.",
+          "page_reference": "Page 35",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Who can complain",
+          "step_type": "general",
+          "description": "Any party having or having had an interest in obtaining a particular contract and who has been, or risks being, harmed by an alleged infringement of the Guide to Procurement may submit a procurement complaint to the Bank\u2019s Procurement Complaints Committee (PCC).",
+          "page_reference": "Page 35",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "What can be complained about",
+          "step_type": "general",
+          "description": "Complainants may challenge the Bank\u2019s decision on whether the procurement process complies with the Guide to Procurement.",
+          "page_reference": "Page 35",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "How to complain",
+          "step_type": "general",
+          "description": "Complaints should be submitted by post or email (procurementcomplaints@eib.org). Complaints addressed to the Bank using other means will be redirected to the Procurement Complaints Committee.",
+          "page_reference": "Page 35",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "When to complain",
+          "step_type": "general",
+          "description": "Complainants are encouraged to submit complaints before the expiry of the standstill period. Tenderers should note that submitting a complaint after the standstill period has expired may result in a situation where the procurement process can no longer be redressed.",
+          "page_reference": "Page 35",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Process",
+          "step_type": "general",
+          "description": "Once the Bank has received a complaint, the Bank will acknowledge receipt of the complaint and inform the promoter, but will not enter into discussion or correspondence with any tenderer about the details of a complaint during the review process.",
+          "page_reference": "Page 35",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Complaints submitted before the Bank has issued its non-objection to the contract award",
+          "step_type": "general",
+          "description": "The substance of the complaint will be considered when the Bank decides whether or not to provide its non-objection to the contract award.",
+          "page_reference": "Page 36",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Complaints submitted after the Bank has provided its non-objection to the contract award and during the standstill period",
+          "step_type": "general",
+          "description": "The Procurement Complaints Committee reviews the Bank\u2019s position on whether to confirm or withdraw its non-objection. The Bank suspends its non-objection until the Procurement Complaints Committee has completed its review.",
+          "page_reference": "Page 36",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Complaints received after the standstill period has expired",
+          "step_type": "general",
+          "description": "The Procurement Complaints Committee will still examine the case to decide whether the Bank will confirm or withdraw its financing of the contract.",
+          "page_reference": "Page 36",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "Final decision and communication",
+          "step_type": "end",
+          "description": "Once a final decision is taken, the Bank will inform the promoter. The Bank will also send a substantiated response to the complainant.",
+          "page_reference": "Page 36",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Purchase Order Process",
+      "description": "This workflow manages the complete procurement cycle from submitting a purchase request through vendor selection, quote collection, approval processes, to final payment submission. It includes feedback loops for denied requests and ensures adequate vendor quotes are obtained before proceeding with purchases.",
+      "source": "diagram",
+      "source_image": "page_45_diagram.png",
+      "mermaid_code": "flowchart TD\n    A([\"Submit request to the purchasing department\"])\n    B[\"Investigate vendors\"]\n    C[\"Request quotes from vendors for the item needed\"]\n    D{\"Do you have enough quotes?\"}\n    E[\"Select a vendor\"]\n    F[\"Submit purchase requisition for approval\"]\n    G{\"Was the purchase order approved?\"}\n    H[\"Issue purchase order to vendor\"]\n    I[\"Review reason for denial\"]\n    J[\"Receive invoice from vendor\"]\n    K[\"Receive goods/completed service\"]\n    L[\"Review order\"]\n    M([\"Submit payment\"])\n    \n    A --> B\n    B --> C\n    C --> D\n    D -->|YES| E\n    D -->|NO| C\n    E --> F\n    F --> G\n    G -->|YES| H\n    G -->|NO| I\n    I --> A\n    H --> J\n    J --> K\n    K --> L\n    L --> M",
+      "mermaid_file": "page_45_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram"
+    },
+    {
+      "workflow_name": "Purchase Requisition Process",
+      "description": "This workflow manages the purchase requisition and approval process, routing requests through different payment methods (credit card or cash) and handling special cases for independent contractors. All purchases require controller approval with appropriate documentation based on the payment type selected.",
+      "source": "diagram",
+      "source_image": "page_46_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[Purchase Process]\n    B[Complete Purchase Requisition Form]\n    C{Approved}\n    D[Purchase Requisition]\n    E{Credit Card or Cash}\n    F[Fill Out CCRP]\n    G{It it an Independent Contractor?}\n    H[Invoice CCPR]\n    I[IC's Agreement filled out or on File]\n    J[Obtain P.O. from Controller]\n    K[Documents to Controller for Approval]\n    L[Invoice P.O.]\n    \n    A --> B\n    B --> C\n    C -->|No| D\n    C -->|Yes| E\n    E -->|Credit Card| F\n    E -->|Cash| G\n    F --> H\n    G -->|Yes| I\n    G -->|No| J\n    I --> J\n    H --> K\n    J --> L\n    L --> K",
+      "mermaid_file": "page_46_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram"
+    }
+  ]
+}

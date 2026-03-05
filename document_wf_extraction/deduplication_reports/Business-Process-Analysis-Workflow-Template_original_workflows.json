@@ -1,0 +1,738 @@
+{
+  "pdf_name": "Business-Process-Analysis-Workflow-Template",
+  "total_workflows": 6,
+  "workflows": [
+    {
+      "workflow_name": "PBHCI referral intake and screening process",
+      "description": "This workflow outlines the process for handling new referrals to PBHCI (HMBA) services, including patient contact, screening, eligibility determination, and warm transfer procedures.",
+      "source": "text",
+      "confidence_score": 0.85,
+      "section_indicator": "Adult Services > New Referral to PBHCI (HMBA)",
+      "pdf_page_range": "8-16",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Evaluate patient interest and initiate referral",
+          "step_type": "start",
+          "description": "Mental Health Professional assesses patient need and interest, then refers to Wellness Educator for screening.",
+          "page_reference": "Page 14",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Contact patient for appointment scheduling",
+          "step_type": "general",
+          "description": "Wellness Educator contacts patient to determine ability to contact and schedule screening appointment.",
+          "page_reference": "Page 14",
+          "next_steps": {
+            "Able to contact": 3,
+            "Unable to contact": 7
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Conduct initial screening assessment",
+          "step_type": "general",
+          "description": "Wellness Educator conducts screening if patient shows for appointment and determines eligibility.",
+          "page_reference": "Page 14",
+          "next_steps": {
+            "Eligible": 4,
+            "Not Eligible": 8
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "Accept warm transfer request",
+          "step_type": "decision",
+          "description": "Nurse Care Manager accepts warm transfer request from Wellness Educator.",
+          "page_reference": "Page 15",
+          "next_steps": {
+            "Yes": 5,
+            "No": 9
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Collect clinical documentation data",
+          "step_type": "general",
+          "description": "Nurse Care Manager collects NOMs, vitals, and samples as part of intake process.",
+          "page_reference": "Page 15",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Refer to primary care provider",
+          "step_type": "general",
+          "description": "Nurse Care Manager refers patient to PCP for follow-up care coordination.",
+          "page_reference": "Page 15",
+          "next_steps": {
+            "Patient shows": 10,
+            "Patient no-show": 11
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Handle unreachable patient scenario",
+          "step_type": "general",
+          "description": "Wellness Educator follows up on patients unable to be contacted for screening.",
+          "page_reference": "Page 14",
+          "next_steps": null
+        },
+        {
+          "step_number": 8,
+          "step_name": "Process ineligible referral outcome",
+          "step_type": "general",
+          "description": "Wellness Educator handles patients determined ineligible for PBHCI services.",
+          "page_reference": "Page 14",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "Handle rejected warm transfer",
+          "step_type": "general",
+          "description": "Nurse Care Manager processes cases where warm transfer request was declined.",
+          "page_reference": "Page 15",
+          "next_steps": null
+        },
+        {
+          "step_number": 10,
+          "step_name": "Complete patient intake session",
+          "step_type": "general",
+          "description": "Primary Care Provider conducts intake session with patient following referral.",
+          "page_reference": "Page 15",
+          "next_steps": null
+        },
+        {
+          "step_number": 11,
+          "step_name": "Address patient no-show situation",
+          "step_type": "general",
+          "description": "Nurse Care Manager handles cases where patient fails to appear for scheduled appointment.",
+          "page_reference": "Page 15",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Facilitated workflow development process",
+      "description": "This workflow outlines the collaborative process for creating optimized business process narratives through structured facilitation and stakeholder engagement.",
+      "source": "text",
+      "confidence_score": 0.92,
+      "section_indicator": null,
+      "pdf_page_range": "21-24",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Establish facilitation protocol guidelines",
+          "step_type": "start",
+          "description": "It is very important that the facilitator be allowed to effectively moderate the discussion. Otherwise, those involved will either quickly lose sight of the task and/or strong participants will dominate the analysis.",
+          "page_reference": "Page 21",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "Ensure decision-maker participation",
+          "step_type": "general",
+          "description": "There must be decision-makers at the table who have the authority to make changes in workflows, but the staff implementing the workflow must feel free to talk about what they actually do without fear of consequences.",
+          "page_reference": "Page 21",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "Gather organizational input sources",
+          "step_type": "general",
+          "description": "There are many sources for input into the analysis. Policies and procedures should be updated and available. Forms, reports and billing tools should be on hand for reference.",
+          "page_reference": "Page 22",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Define high-level workflow processes",
+          "step_type": "general",
+          "description": "Make list of workflows around each of these five high level processes (we all do the same things): Screening, Intake, Assessment and Evaluation, Treatment, Discharge.",
+          "page_reference": "Page 23",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Conduct initial workflow diagramming",
+          "step_type": "general",
+          "description": "The first few sessions should be kept as simple as possible, since the first task is to acquire the skill of workflow diagramming.",
+          "page_reference": "Page 23",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Validate real-world execution patterns",
+          "step_type": "general",
+          "description": "Follow staff around to see if this is what they REALLY do.",
+          "page_reference": "Page 24",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Complete comprehensive documentation",
+          "step_type": "end",
+          "description": "Avoid talking about the \"To Be\" state until you have finished the \"As Is\" snapshot, or you will waste time.",
+          "page_reference": "Page 24",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "PBHCI Patient Screening",
+      "description": "This workflow manages the process of screening patients for PBHCI (Primary and Behavioral Health Care Integration) eligibility, from initial patient interest through contact attempts, appointment scheduling, screening completion, and transfer to care management for eligible patients.",
+      "source": "diagram",
+      "source_image": "page_9_diagram.png",
+      "mermaid_code": "flowchart TD\n    A{\"Patient interested?\"}\n    B[\"Document for follow up\"]\n    C[\"Refer to PBHCI for screening\"]\n    D[\"Contact patient\"]\n    E{\"Able to contact?\"}\n    F((\"See \"Can't Contact\" workflow\"))\n    G{\"Shows for Appt.?\"}\n    H((\"See \"No-Show\" Workflow\"))\n    I[\"Conduct screening\"]\n    J{\"Elig.?\"}\n    K((\"See \"Not Eligible\" Workflow\"))\n    L((\"See \"Eligible\" Workflow\"))\n    M[\"Conduct Warm Transfer to Nurse Care Manager\"]\n    \n    A -->|N| B\n    A -->|Y| C\n    C --> D\n    D --> E\n    E -->|Y| G\n    E -->|N| F\n    G -->|N| H\n    G --> I\n    I --> J\n    J -->|N| K\n    J -->|Y| L\n    L --> M",
+      "mermaid_file": "page_9_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Patient interested?",
+          "step_type": "decision",
+          "description": "Patient interested?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "N": 2,
+            "Y": 3
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Document for follow up",
+          "step_type": "general",
+          "description": "Document for follow up",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 3,
+          "step_name": "Refer to PBHCI for screening",
+          "step_type": "general",
+          "description": "Refer to PBHCI for screening",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Contact patient",
+          "step_type": "general",
+          "description": "Contact patient",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Able to contact?",
+          "step_type": "decision",
+          "description": "Able to contact?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Y": 6
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Shows for Appt.?",
+          "step_type": "decision",
+          "description": "Shows for Appt.?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Branch 1": 7
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Conduct screening",
+          "step_type": "general",
+          "description": "Conduct screening",
+          "page_reference": "Diagram",
+          "next_steps": 8
+        },
+        {
+          "step_number": 8,
+          "step_name": "Elig.?",
+          "step_type": "general",
+          "description": "Elig.?",
+          "page_reference": "Diagram"
+        },
+        {
+          "step_number": 9,
+          "step_name": "Conduct Warm Transfer to Nurse Care Manager",
+          "step_type": "general",
+          "description": "Conduct Warm Transfer to Nurse Care Manager",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "New Patient Central Intake",
+      "description": "This workflow manages the complete patient intake process from initial PCP referral through eligibility verification, screening, assessment, treatment planning, and appointment scheduling. It includes decision points for determining appropriate services and pathways leading to either ongoing appointment series or discharge back to the referring provider.",
+      "source": "diagram",
+      "source_image": "page_14_diagram.png",
+      "mermaid_code": "flowchart TD\n    A[PCP REFERRAL]\n    B[REFERRAL]\n    C[PATIENT]\n    D[ELG]\n    E[INTAKE]\n    F[REFERRAL]\n    G{PROCESS}\n    H[APPT]\n    I[GREETING]\n    J[PROCESS MANAGER]\n    K[APPT]\n    L[SCREENING]\n    M[REVIEW ASSESS]\n    N[INTAKE ASSESSMENT]\n    O[EVAL MEDICATION]\n    P[REV WALK]\n    Q[ASSESS]\n    R[INITIAL SERVICES/EDUCATION]\n    S[TREATMENT PLANNING/EDUCATION]\n    T[SCHEDULE]\n    U[APPT]\n    V[PROCESS]\n    W{DECISION}\n    X[APPT SERIES]\n    Y[DISCHARGE]\n    Z[PCP REFERRAL]\n    \n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    J --> K\n    K --> L\n    M --> N\n    N --> O\n    P --> Q\n    R --> S\n    T --> U\n    V --> W\n    W --> X\n    X --> Y",
+      "mermaid_file": "page_14_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "PCP REFERRAL",
+          "step_type": "general",
+          "description": "PCP REFERRAL",
+          "page_reference": "Diagram",
+          "next_steps": 2
+        },
+        {
+          "step_number": 2,
+          "step_name": "REFERRAL",
+          "step_type": "general",
+          "description": "REFERRAL",
+          "page_reference": "Diagram",
+          "next_steps": 3
+        },
+        {
+          "step_number": 3,
+          "step_name": "PATIENT",
+          "step_type": "general",
+          "description": "PATIENT",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "ELG",
+          "step_type": "general",
+          "description": "ELG",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "INTAKE",
+          "step_type": "general",
+          "description": "INTAKE",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "REFERRAL",
+          "step_type": "general",
+          "description": "REFERRAL",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "PROCESS",
+          "step_type": "general",
+          "description": "PROCESS",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 8,
+          "step_name": "APPT",
+          "step_type": "general",
+          "description": "APPT",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "GREETING",
+          "step_type": "general",
+          "description": "GREETING",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 10,
+          "step_name": "PROCESS MANAGER",
+          "step_type": "general",
+          "description": "PROCESS MANAGER",
+          "page_reference": "Diagram",
+          "next_steps": 11
+        },
+        {
+          "step_number": 11,
+          "step_name": "APPT",
+          "step_type": "general",
+          "description": "APPT",
+          "page_reference": "Diagram",
+          "next_steps": 12
+        },
+        {
+          "step_number": 12,
+          "step_name": "SCREENING",
+          "step_type": "general",
+          "description": "SCREENING",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 13,
+          "step_name": "REVIEW ASSESS",
+          "step_type": "general",
+          "description": "REVIEW ASSESS",
+          "page_reference": "Diagram",
+          "next_steps": 14
+        },
+        {
+          "step_number": 14,
+          "step_name": "INTAKE ASSESSMENT",
+          "step_type": "general",
+          "description": "INTAKE ASSESSMENT",
+          "page_reference": "Diagram",
+          "next_steps": 15
+        },
+        {
+          "step_number": 15,
+          "step_name": "EVAL MEDICATION",
+          "step_type": "general",
+          "description": "EVAL MEDICATION",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 16,
+          "step_name": "REV WALK",
+          "step_type": "general",
+          "description": "REV WALK",
+          "page_reference": "Diagram",
+          "next_steps": 17
+        },
+        {
+          "step_number": 17,
+          "step_name": "ASSESS",
+          "step_type": "general",
+          "description": "ASSESS",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 18,
+          "step_name": "INITIAL SERVICES/EDUCATION",
+          "step_type": "general",
+          "description": "INITIAL SERVICES/EDUCATION",
+          "page_reference": "Diagram",
+          "next_steps": 19
+        },
+        {
+          "step_number": 19,
+          "step_name": "TREATMENT PLANNING/EDUCATION",
+          "step_type": "general",
+          "description": "TREATMENT PLANNING/EDUCATION",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 20,
+          "step_name": "SCHEDULE",
+          "step_type": "general",
+          "description": "SCHEDULE",
+          "page_reference": "Diagram",
+          "next_steps": 21
+        },
+        {
+          "step_number": 21,
+          "step_name": "APPT",
+          "step_type": "general",
+          "description": "APPT",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 22,
+          "step_name": "PROCESS",
+          "step_type": "general",
+          "description": "PROCESS",
+          "page_reference": "Diagram",
+          "next_steps": 23
+        },
+        {
+          "step_number": 23,
+          "step_name": "DECISION",
+          "step_type": "general",
+          "description": "DECISION",
+          "page_reference": "Diagram",
+          "next_steps": 24
+        },
+        {
+          "step_number": 24,
+          "step_name": "APPT SERIES",
+          "step_type": "general",
+          "description": "APPT SERIES",
+          "page_reference": "Diagram",
+          "next_steps": 25
+        },
+        {
+          "step_number": 25,
+          "step_name": "DISCHARGE",
+          "step_type": "general",
+          "description": "DISCHARGE",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 26,
+          "step_name": "PCP REFERRAL",
+          "step_type": "general",
+          "description": "PCP REFERRAL",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "PBHCI Patient Screening Referral",
+      "description": "This workflow manages the process of referring patients to Primary and Behavioral Health Care Integration (PBHCI) screening, from initial interest assessment through eligibility determination and transfer to care management. It includes decision points for patient contact, appointment attendance, and eligibility status with corresponding sub-workflows for each outcome.",
+      "source": "diagram",
+      "source_image": "page_15_diagram.png",
+      "mermaid_code": "flowchart TD\n    A{\"Patient interested?\"}\n    B[\"Document for follow up\"]\n    C[\"Refer to PBHCI for screening\"]\n    D[\"Contact patient\"]\n    E{\"Able to contact?\"}\n    F((\"See 'Can't Contact' workflow\"))\n    G{\"Shows for Appt.?\"}\n    H((\"See 'No-Show' Workflow\"))\n    I[\"Conduct screening\"]\n    J{\"Elig.?\"}\n    K((\"See 'Eligible' Workflow\"))\n    L[\"See 'Not Eligible' Workflow\"]\n    M[\"Conduct Warm Transfer to Nurse Care Manager\"]\n    \n    A -->|N| B\n    A -->|Y| C\n    C --> D\n    D --> E\n    E -->|N| F\n    E -->|Y| G\n    G -->|N| H\n    G -->|Y| I\n    I --> J\n    J -->|N| L\n    J -->|Y| K\n    K --> M",
+      "mermaid_file": "page_15_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Patient interested?",
+          "step_type": "decision",
+          "description": "Patient interested?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "N": 2,
+            "Y": 3
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Document for follow up",
+          "step_type": "general",
+          "description": "Document for follow up",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 3,
+          "step_name": "Refer to PBHCI for screening",
+          "step_type": "general",
+          "description": "Refer to PBHCI for screening",
+          "page_reference": "Diagram",
+          "next_steps": 4
+        },
+        {
+          "step_number": 4,
+          "step_name": "Contact patient",
+          "step_type": "general",
+          "description": "Contact patient",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "Able to contact?",
+          "step_type": "decision",
+          "description": "Able to contact?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "N": 6,
+            "Y": 7
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "See 'Can't Contact' workflow",
+          "step_type": "general",
+          "description": "See 'Can't Contact' workflow",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 7,
+          "step_name": "Shows for Appt.?",
+          "step_type": "decision",
+          "description": "Shows for Appt.?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "N": 8,
+            "Y": 9
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "See 'No-Show' Workflow",
+          "step_type": "general",
+          "description": "See 'No-Show' Workflow",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 9,
+          "step_name": "Conduct screening",
+          "step_type": "general",
+          "description": "Conduct screening",
+          "page_reference": "Diagram",
+          "next_steps": 10
+        },
+        {
+          "step_number": 10,
+          "step_name": "Elig.?",
+          "step_type": "decision",
+          "description": "Elig.?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "N": 12,
+            "Y": 11
+          }
+        },
+        {
+          "step_number": 11,
+          "step_name": "See 'Eligible' Workflow",
+          "step_type": "general",
+          "description": "See 'Eligible' Workflow",
+          "page_reference": "Diagram",
+          "next_steps": 13
+        },
+        {
+          "step_number": 12,
+          "step_name": "See 'Not Eligible' Workflow",
+          "step_type": "general",
+          "description": "See 'Not Eligible' Workflow",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 13,
+          "step_name": "Conduct Warm Transfer to Nurse Care Manager",
+          "step_type": "general",
+          "description": "Conduct Warm Transfer to Nurse Care Manager",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    },
+    {
+      "workflow_name": "Patient Warm Transfer Intake",
+      "description": "This workflow manages the patient intake process when a warm transfer is accepted, including collecting patient information (NOMs, vitals, samples), referring to primary care, and handling patient appointments. If the warm transfer is declined, it routes to an alternative no warm transfer workflow.",
+      "source": "diagram",
+      "source_image": "page_16_diagram.png",
+      "mermaid_code": "flowchart TD\n    A{\"Accept Warm Transfer?\"}\n    B((\"See No Warm Transfer Workflow\"))\n    C[\"5 minutes\"]\n    D[\"Collect NOMs\"]\n    E[\"Collect vitals\"]\n    F[\"Collect samples\"]\n    G((\"Refer to PCP WF\"))\n    H[\"30 minutes\"]\n    I{\"Patient Shows?\"}\n    J[\"15 minutes\"]\n    K[\"Sees patient\"]\n    L[\"No Show WF\"]\n    M[\"1-5 days\"]\n    \n    A -->|N| B\n    B --> C\n    A -->|Y| D\n    D --> E\n    E --> F\n    F --> G\n    G --> I\n    I -->|Y| K\n    I -->|N| L",
+      "mermaid_file": "page_16_diagram_mermaid.md",
+      "extraction_phase": "phase_2_diagram",
+      "workflow_steps": [
+        {
+          "step_number": 1,
+          "step_name": "Accept Warm Transfer?",
+          "step_type": "decision",
+          "description": "Accept Warm Transfer?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "N": 2,
+            "Y": 4
+          }
+        },
+        {
+          "step_number": 1,
+          "step_name": "-5 days",
+          "step_type": "general",
+          "description": "1-5 days",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 2,
+          "step_name": "See No Warm Transfer Workflow",
+          "step_type": "general",
+          "description": "See No Warm Transfer Workflow",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 4,
+          "step_name": "Collect NOMs",
+          "step_type": "general",
+          "description": "Collect NOMs",
+          "page_reference": "Diagram",
+          "next_steps": 5
+        },
+        {
+          "step_number": 5,
+          "step_name": "minutes",
+          "step_type": "general",
+          "description": "5 minutes",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 5,
+          "step_name": "Collect vitals",
+          "step_type": "general",
+          "description": "Collect vitals",
+          "page_reference": "Diagram",
+          "next_steps": 6
+        },
+        {
+          "step_number": 6,
+          "step_name": "Collect samples",
+          "step_type": "general",
+          "description": "Collect samples",
+          "page_reference": "Diagram",
+          "next_steps": 7
+        },
+        {
+          "step_number": 7,
+          "step_name": "Refer to PCP WF",
+          "step_type": "general",
+          "description": "Refer to PCP WF",
+          "page_reference": "Diagram",
+          "next_steps": 9
+        },
+        {
+          "step_number": 9,
+          "step_name": "Patient Shows?",
+          "step_type": "decision",
+          "description": "Patient Shows?",
+          "page_reference": "Diagram",
+          "next_steps": {
+            "Y": 11,
+            "N": 12
+          }
+        },
+        {
+          "step_number": 11,
+          "step_name": "Sees patient",
+          "step_type": "general",
+          "description": "Sees patient",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 12,
+          "step_name": "No Show WF",
+          "step_type": "general",
+          "description": "No Show WF",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 15,
+          "step_name": "minutes",
+          "step_type": "general",
+          "description": "15 minutes",
+          "page_reference": "Diagram",
+          "next_steps": null
+        },
+        {
+          "step_number": 30,
+          "step_name": "minutes",
+          "step_type": "general",
+          "description": "30 minutes",
+          "page_reference": "Diagram",
+          "next_steps": null
+        }
+      ]
+    }
+  ]
+}

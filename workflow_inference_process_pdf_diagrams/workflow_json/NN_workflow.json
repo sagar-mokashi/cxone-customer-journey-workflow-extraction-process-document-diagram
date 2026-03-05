@@ -1,0 +1,253 @@
+{
+  "id": "f0a8f314-f758-43e2-abb9-1390f5bd07f6",
+  "name": "Pipeline RUL Prediction",
+  "description": "This workflow uses machine learning (FFBPN model) to predict the Remaining Useful Life (RUL) of crude oil pipelines by analyzing failure parameters and developing deterioration profiles. The process includes data collection, model training with iterative refinement, validation, and final prediction output.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "669b433b-bb73-4e19-96b5-b5badafc5f70": {
+      "id": "669b433b-bb73-4e19-96b5-b5badafc5f70",
+      "data": {
+        "type": "Start",
+        "name": "Data collection from crude oil industry",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "ad7e4f9c-9475-4cd2-ad5a-b27c27360313": {
+      "id": "ad7e4f9c-9475-4cd2-ad5a-b27c27360313",
+      "data": {
+        "type": "General",
+        "name": "Identification of parameters that are contributing the pipeline failure",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fc445f11-5740-4e4a-9dd1-c1e79d292020": {
+      "id": "fc445f11-5740-4e4a-9dd1-c1e79d292020",
+      "data": {
+        "type": "General",
+        "name": "/\"Normalization of data\"/",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "92cbeb99-a609-4751-999e-7efc39b73850": {
+      "id": "92cbeb99-a609-4751-999e-7efc39b73850",
+      "data": {
+        "type": "General",
+        "name": "Selection of learning algorithm",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "65cfe9c0-cae8-4f34-838b-6eeb094d3a80": {
+      "id": "65cfe9c0-cae8-4f34-838b-6eeb094d3a80",
+      "data": {
+        "type": "General",
+        "name": "Training of FFBPN model",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9ec56b9c-2209-4d9e-99ea-bdea765ea89e": {
+      "id": "9ec56b9c-2209-4d9e-99ea-bdea765ea89e",
+      "data": {
+        "type": "Decision",
+        "name": "If training criteria met",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"9cbf267c-4be7-4791-8b24-a1b68ebc0bab\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"77ad330a-eee5-42a7-aee2-ec763fa10e62\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "012f17fe-29cd-412b-9ef4-890d5bb4c1ca": {
+      "id": "012f17fe-29cd-412b-9ef4-890d5bb4c1ca",
+      "data": {
+        "type": "General",
+        "name": "Testing for different set of values",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fa76c1d8-bea0-459a-afcc-616211971830": {
+      "id": "fa76c1d8-bea0-459a-afcc-616211971830",
+      "data": {
+        "type": "General",
+        "name": "/\"Validation of model\"/",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c7b1351d-ebca-418c-a963-e878d4bc32c2": {
+      "id": "c7b1351d-ebca-418c-a963-e878d4bc32c2",
+      "data": {
+        "type": "General",
+        "name": "RUL prediction",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "63f348e5-03b4-41ef-a965-90b0a4a7d095": {
+      "id": "63f348e5-03b4-41ef-a965-90b0a4a7d095",
+      "data": {
+        "type": "General",
+        "name": "Deterioration profiles development",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "669b433b-bb73-4e19-96b5-b5badafc5f70",
+        "branchType": "output",
+        "branchId": "669b433b-bb73-4e19-96b5-b5badafc5f70-output"
+      },
+      "target": {
+        "taskId": "ad7e4f9c-9475-4cd2-ad5a-b27c27360313",
+        "branchType": "input",
+        "branchId": "ad7e4f9c-9475-4cd2-ad5a-b27c27360313-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ad7e4f9c-9475-4cd2-ad5a-b27c27360313",
+        "branchType": "output",
+        "branchId": "ad7e4f9c-9475-4cd2-ad5a-b27c27360313-output"
+      },
+      "target": {
+        "taskId": "fc445f11-5740-4e4a-9dd1-c1e79d292020",
+        "branchType": "input",
+        "branchId": "fc445f11-5740-4e4a-9dd1-c1e79d292020-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fc445f11-5740-4e4a-9dd1-c1e79d292020",
+        "branchType": "output",
+        "branchId": "fc445f11-5740-4e4a-9dd1-c1e79d292020-output"
+      },
+      "target": {
+        "taskId": "92cbeb99-a609-4751-999e-7efc39b73850",
+        "branchType": "input",
+        "branchId": "92cbeb99-a609-4751-999e-7efc39b73850-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "92cbeb99-a609-4751-999e-7efc39b73850",
+        "branchType": "output",
+        "branchId": "92cbeb99-a609-4751-999e-7efc39b73850-output"
+      },
+      "target": {
+        "taskId": "65cfe9c0-cae8-4f34-838b-6eeb094d3a80",
+        "branchType": "input",
+        "branchId": "65cfe9c0-cae8-4f34-838b-6eeb094d3a80-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "65cfe9c0-cae8-4f34-838b-6eeb094d3a80",
+        "branchType": "output",
+        "branchId": "65cfe9c0-cae8-4f34-838b-6eeb094d3a80-output"
+      },
+      "target": {
+        "taskId": "9ec56b9c-2209-4d9e-99ea-bdea765ea89e",
+        "branchType": "input",
+        "branchId": "9ec56b9c-2209-4d9e-99ea-bdea765ea89e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9cbf267c-4be7-4791-8b24-a1b68ebc0bab",
+        "branchType": "output",
+        "branchId": "9cbf267c-4be7-4791-8b24-a1b68ebc0bab-output"
+      },
+      "target": {
+        "taskId": "012f17fe-29cd-412b-9ef4-890d5bb4c1ca",
+        "branchType": "input",
+        "branchId": "012f17fe-29cd-412b-9ef4-890d5bb4c1ca-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "012f17fe-29cd-412b-9ef4-890d5bb4c1ca",
+        "branchType": "output",
+        "branchId": "012f17fe-29cd-412b-9ef4-890d5bb4c1ca-output"
+      },
+      "target": {
+        "taskId": "fa76c1d8-bea0-459a-afcc-616211971830",
+        "branchType": "input",
+        "branchId": "fa76c1d8-bea0-459a-afcc-616211971830-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fa76c1d8-bea0-459a-afcc-616211971830",
+        "branchType": "output",
+        "branchId": "fa76c1d8-bea0-459a-afcc-616211971830-output"
+      },
+      "target": {
+        "taskId": "c7b1351d-ebca-418c-a963-e878d4bc32c2",
+        "branchType": "input",
+        "branchId": "c7b1351d-ebca-418c-a963-e878d4bc32c2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c7b1351d-ebca-418c-a963-e878d4bc32c2",
+        "branchType": "output",
+        "branchId": "c7b1351d-ebca-418c-a963-e878d4bc32c2-output"
+      },
+      "target": {
+        "taskId": "63f348e5-03b4-41ef-a965-90b0a4a7d095",
+        "branchType": "input",
+        "branchId": "63f348e5-03b4-41ef-a965-90b0a4a7d095-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "77ad330a-eee5-42a7-aee2-ec763fa10e62",
+        "branchType": "output",
+        "branchId": "77ad330a-eee5-42a7-aee2-ec763fa10e62-output"
+      },
+      "target": {
+        "taskId": "92cbeb99-a609-4751-999e-7efc39b73850",
+        "branchType": "input",
+        "branchId": "92cbeb99-a609-4751-999e-7efc39b73850-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fa76c1d8-bea0-459a-afcc-616211971830",
+        "branchType": "output",
+        "branchId": "fa76c1d8-bea0-459a-afcc-616211971830-output"
+      },
+      "target": {
+        "taskId": "92cbeb99-a609-4751-999e-7efc39b73850",
+        "branchType": "input",
+        "branchId": "92cbeb99-a609-4751-999e-7efc39b73850-input"
+      }
+    }
+  ]
+}

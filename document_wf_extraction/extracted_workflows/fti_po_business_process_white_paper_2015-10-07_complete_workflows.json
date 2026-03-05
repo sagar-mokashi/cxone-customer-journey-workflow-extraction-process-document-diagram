@@ -1,0 +1,202 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-02-27 14:58:31",
+    "pdf_path": "fti_po_business_process_white_paper_2015-10-07.pdf",
+    "total_pages": 7,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 0,
+        "batches_processed": 1,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.007763300000000001,
+        "tokens": {
+          "input": 19961,
+          "output": 710
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 1,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 2,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 1,
+      "duplicates_removed": 1,
+      "final_count": 1,
+      "duplicate_groups": 1,
+      "llm_summary": "One duplicate group was identified, consisting of Workflows #0 and #1, which describe the same procurement process. Workflow #1 was selected as the best version due to its completeness and additional details.",
+      "filter_stats": {
+        "original_count": 2,
+        "filtered_out": 0,
+        "final_count": 2,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 1156,
+        "output": 252
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            1
+          ],
+          "reason": "Workflows #0 and #1 describe the same business process of procuring telecommunications services from an FTI vendor. Workflow #0 is text-based with 7 steps, while Workflow #1 is diagram-based with 12 steps. The step count difference is ((12-7)/7) * 100 = 71%, which is greater than 30%. However, Workflow #1 contains more detailed steps, including funding and status tracking, which are not present in Workflow #0. Therefore, Workflow #1 is selected as the best version.",
+          "best_version_index": 1,
+          "confidence": 0.9
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              1
+            ],
+            "reason": "Workflows #0 and #1 describe the same business process of procuring telecommunications services from an FTI vendor. Workflow #0 is text-based with 7 steps, while Workflow #1 is diagram-based with 12 steps. The step count difference is ((12-7)/7) * 100 = 71%, which is greater than 30%. However, Workflow #1 contains more detailed steps, including funding and status tracking, which are not present in Workflow #0. Therefore, Workflow #1 is selected as the best version.",
+            "best_version_index": 1,
+            "confidence": 0.9
+          }
+        ],
+        "unique_workflows": [],
+        "total_original": 2,
+        "total_after_dedup": 1,
+        "summary": "One duplicate group was identified, consisting of Workflows #0 and #1, which describe the same procurement process. Workflow #1 was selected as the best version due to its completeness and additional details.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 1156,
+          "output_tokens": 252
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [],
+    "diagram_based": [
+      {
+        "workflow_name": "FTI Vendor Service Procurement",
+        "description": "This workflow manages the end-to-end process of procuring services from an FTI vendor through an Interagency Data Base (IDB). It covers requirements definition, cost estimation, vendor quoting, funding allocation, service implementation, and financial tracking until final invoicing and acceptance.",
+        "source": "diagram",
+        "source_image": "page_4_diagram.png",
+        "mermaid_code": "flowchart TD\n    A((\"Start\"))\n    B[\"Requirements Definition\"]\n    C[\"Generate Cost Estimate\"]\n    D[\"Alternatives Analysis\"]\n    E[\"Convey Requirement To FTI Vendor (IDB)\"]\n    F[\"FTI Vendor Generates Quote(s)\"]\n    G[\"Internal FAA Customer Provides Funding\"]\n    H[\"Quote(s) Are Validated Then Ordered\"]\n    I[\"Track Status of Customer Funds\"]\n    J[\"Expense Customer Funds\"]\n    K[\"Services Are Invoiced\"]\n    L[\"Service & Site Acceptance\"]\n    M[\"Service Implementation\"]\n    \n    A --> B\n    B --> C\n    C --> E\n    E --> F\n    F --> H\n    H --> M\n    M --> L\n    L --> K\n    K --> J\n    J --> I\n    G --> J\n    D --> B\n    C --> D",
+        "mermaid_file": "page_4_diagram_mermaid.md",
+        "extraction_phase": "phase_2_diagram",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Requirements Definition",
+            "step_type": "general",
+            "description": "Requirements Definition",
+            "page_reference": "Diagram",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Generate Cost Estimate",
+            "step_type": "decision",
+            "description": "Generate Cost Estimate",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Branch 1": 4,
+              "Branch 2": 3
+            }
+          },
+          {
+            "step_number": 3,
+            "step_name": "Alternatives Analysis",
+            "step_type": "general",
+            "description": "Alternatives Analysis",
+            "page_reference": "Diagram",
+            "next_steps": 1
+          },
+          {
+            "step_number": 4,
+            "step_name": "Convey Requirement To FTI Vendor (IDB",
+            "step_type": "general",
+            "description": "Convey Requirement To FTI Vendor (IDB",
+            "page_reference": "Diagram",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "FTI Vendor Generates Quote(s",
+            "step_type": "general",
+            "description": "FTI Vendor Generates Quote(s",
+            "page_reference": "Diagram",
+            "next_steps": 7
+          },
+          {
+            "step_number": 6,
+            "step_name": "Internal FAA Customer Provides Funding",
+            "step_type": "general",
+            "description": "Internal FAA Customer Provides Funding",
+            "page_reference": "Diagram",
+            "next_steps": 9
+          },
+          {
+            "step_number": 7,
+            "step_name": "Quote(s",
+            "step_type": "general",
+            "description": "Quote(s",
+            "page_reference": "Diagram",
+            "next_steps": 12
+          },
+          {
+            "step_number": 8,
+            "step_name": "Track Status of Customer Funds",
+            "step_type": "general",
+            "description": "Track Status of Customer Funds",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 9,
+            "step_name": "Expense Customer Funds",
+            "step_type": "general",
+            "description": "Expense Customer Funds",
+            "page_reference": "Diagram",
+            "next_steps": 8
+          },
+          {
+            "step_number": 10,
+            "step_name": "Services Are Invoiced",
+            "step_type": "general",
+            "description": "Services Are Invoiced",
+            "page_reference": "Diagram",
+            "next_steps": 9
+          },
+          {
+            "step_number": 11,
+            "step_name": "Service & Site Acceptance",
+            "step_type": "general",
+            "description": "Service & Site Acceptance",
+            "page_reference": "Diagram",
+            "next_steps": 10
+          },
+          {
+            "step_number": 12,
+            "step_name": "Service Implementation",
+            "step_type": "general",
+            "description": "Service Implementation",
+            "page_reference": "Diagram",
+            "next_steps": 11
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "total_workflows": 1,
+    "text_workflows": 0,
+    "diagram_workflows": 1,
+    "total_cost": 0.007763300000000001
+  }
+}

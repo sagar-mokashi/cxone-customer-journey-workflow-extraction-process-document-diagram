@@ -1,0 +1,283 @@
+{
+  "id": "1046b51c-50a0-4758-9a85-f72ea667bac8",
+  "name": "Staff Scheduling Review Process",
+  "description": "This workflow manages the creation, review, and approval of staff work schedules. It ensures staff members can review their schedules, request changes if conflicts exist, and routes the final schedule through appropriate approval channels before publication.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "bffe22f2-6c9c-4189-aac4-fa0f38513e0f": {
+      "id": "bffe22f2-6c9c-4189-aac4-fa0f38513e0f",
+      "data": {
+        "type": "Start",
+        "name": "\"Program Associate creates and publishes a bid listing for labor in which men are to sign up for their six weeks of shifts.\"",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "d7f0d07a-8fe9-4704-a4f6-5ad06faeaa42": {
+      "id": "d7f0d07a-8fe9-4704-a4f6-5ad06faeaa42",
+      "data": {
+        "type": "General",
+        "name": "/\"Staff members list conflicts that they have with the work schedule.\"\\",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5ff86f12-1320-432a-a9b3-1e98d2f4b1c7": {
+      "id": "5ff86f12-1320-432a-a9b3-1e98d2f4b1c7",
+      "data": {
+        "type": "General",
+        "name": "\"Staff members follow the list, with the first staff member filling in 40 hours a week of shifts that they are able to work.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "96cc9a58-29bd-4e89-8a5b-28aaf67781f0": {
+      "id": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0",
+      "data": {
+        "type": "General",
+        "name": "\"Subsequent staff members follow the list when they are available to be present on the unit to enter their shifts.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cca225e9-fcf4-4153-ba16-7b121548a709": {
+      "id": "cca225e9-fcf4-4153-ba16-7b121548a709",
+      "data": {
+        "type": "General",
+        "name": "\"RN/LPN staff members must come to the unit, regardless of whether or not they are scheduled to work, to schedule themselves for unassigned shifts for which they are available.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "72688e4f-b62d-4aa8-a2b2-b6901ab19423": {
+      "id": "72688e4f-b62d-4aa8-a2b2-b6901ab19423",
+      "data": {
+        "type": "General",
+        "name": "\"Program Associate must review the schedule, making sure that coverage is as full as possible, without conflicts.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "620385d9-eef0-416a-b3dd-780877d084e4": {
+      "id": "620385d9-eef0-416a-b3dd-780877d084e4",
+      "data": {
+        "type": "General",
+        "name": "\"Each individual full-time and PRN staff member must be physically present to review the schedule and make sure that they are available to work all of the hours for which they have been scheduled.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8e29dd65-d350-476d-94af-3e898ee67cb8": {
+      "id": "8e29dd65-d350-476d-94af-3e898ee67cb8",
+      "data": {
+        "type": "Decision",
+        "name": "\"Can the Program Associate reasonably file final review of the schedule?\"",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"5633870b-bf34-4081-acba-836db6c7cb7b\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"27951356-6775-4011-9ee1-5f390948d0a6\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "46fa7e09-ff54-47e2-b445-deb02d2c1b32": {
+      "id": "46fa7e09-ff54-47e2-b445-deb02d2c1b32",
+      "data": {
+        "type": "General",
+        "name": "\"Schedule is sent to the nursing director for final review.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d5c72bb7-9ab8-45a7-8827-f74d29a13982": {
+      "id": "d5c72bb7-9ab8-45a7-8827-f74d29a13982",
+      "data": {
+        "type": "Decision",
+        "name": "\"Did the nursing director approve the schedule?\"",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"da23a1c6-7b39-4179-a697-1d349b7a6f40\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"8ee9b896-f507-427d-ae81-c39211ef8569\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2693aed6-3728-4176-b04c-3b597a535821": {
+      "id": "2693aed6-3728-4176-b04c-3b597a535821",
+      "data": {
+        "type": "General",
+        "name": "\"Nursing director sends the finalized schedule to HR and payroll.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "77b9bb89-e32b-4d37-82b7-dbdc31c135df": {
+      "id": "77b9bb89-e32b-4d37-82b7-dbdc31c135df",
+      "data": {
+        "type": "General",
+        "name": "\"Schedule is published for staff to see.\"",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "d7f0d07a-8fe9-4704-a4f6-5ad06faeaa42",
+        "branchType": "output",
+        "branchId": "d7f0d07a-8fe9-4704-a4f6-5ad06faeaa42-output"
+      },
+      "target": {
+        "taskId": "5ff86f12-1320-432a-a9b3-1e98d2f4b1c7",
+        "branchType": "input",
+        "branchId": "5ff86f12-1320-432a-a9b3-1e98d2f4b1c7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5ff86f12-1320-432a-a9b3-1e98d2f4b1c7",
+        "branchType": "output",
+        "branchId": "5ff86f12-1320-432a-a9b3-1e98d2f4b1c7-output"
+      },
+      "target": {
+        "taskId": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0",
+        "branchType": "input",
+        "branchId": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0",
+        "branchType": "output",
+        "branchId": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0-output"
+      },
+      "target": {
+        "taskId": "cca225e9-fcf4-4153-ba16-7b121548a709",
+        "branchType": "input",
+        "branchId": "cca225e9-fcf4-4153-ba16-7b121548a709-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cca225e9-fcf4-4153-ba16-7b121548a709",
+        "branchType": "output",
+        "branchId": "cca225e9-fcf4-4153-ba16-7b121548a709-output"
+      },
+      "target": {
+        "taskId": "72688e4f-b62d-4aa8-a2b2-b6901ab19423",
+        "branchType": "input",
+        "branchId": "72688e4f-b62d-4aa8-a2b2-b6901ab19423-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "72688e4f-b62d-4aa8-a2b2-b6901ab19423",
+        "branchType": "output",
+        "branchId": "72688e4f-b62d-4aa8-a2b2-b6901ab19423-output"
+      },
+      "target": {
+        "taskId": "620385d9-eef0-416a-b3dd-780877d084e4",
+        "branchType": "input",
+        "branchId": "620385d9-eef0-416a-b3dd-780877d084e4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "620385d9-eef0-416a-b3dd-780877d084e4",
+        "branchType": "output",
+        "branchId": "620385d9-eef0-416a-b3dd-780877d084e4-output"
+      },
+      "target": {
+        "taskId": "8e29dd65-d350-476d-94af-3e898ee67cb8",
+        "branchType": "input",
+        "branchId": "8e29dd65-d350-476d-94af-3e898ee67cb8-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "27951356-6775-4011-9ee1-5f390948d0a6",
+        "branchType": "output",
+        "branchId": "27951356-6775-4011-9ee1-5f390948d0a6-output"
+      },
+      "target": {
+        "taskId": "46fa7e09-ff54-47e2-b445-deb02d2c1b32",
+        "branchType": "input",
+        "branchId": "46fa7e09-ff54-47e2-b445-deb02d2c1b32-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5633870b-bf34-4081-acba-836db6c7cb7b",
+        "branchType": "output",
+        "branchId": "5633870b-bf34-4081-acba-836db6c7cb7b-output"
+      },
+      "target": {
+        "taskId": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0",
+        "branchType": "input",
+        "branchId": "96cc9a58-29bd-4e89-8a5b-28aaf67781f0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "46fa7e09-ff54-47e2-b445-deb02d2c1b32",
+        "branchType": "output",
+        "branchId": "46fa7e09-ff54-47e2-b445-deb02d2c1b32-output"
+      },
+      "target": {
+        "taskId": "d5c72bb7-9ab8-45a7-8827-f74d29a13982",
+        "branchType": "input",
+        "branchId": "d5c72bb7-9ab8-45a7-8827-f74d29a13982-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8ee9b896-f507-427d-ae81-c39211ef8569",
+        "branchType": "output",
+        "branchId": "8ee9b896-f507-427d-ae81-c39211ef8569-output"
+      },
+      "target": {
+        "taskId": "2693aed6-3728-4176-b04c-3b597a535821",
+        "branchType": "input",
+        "branchId": "2693aed6-3728-4176-b04c-3b597a535821-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "da23a1c6-7b39-4179-a697-1d349b7a6f40",
+        "branchType": "output",
+        "branchId": "da23a1c6-7b39-4179-a697-1d349b7a6f40-output"
+      },
+      "target": {
+        "taskId": "72688e4f-b62d-4aa8-a2b2-b6901ab19423",
+        "branchType": "input",
+        "branchId": "72688e4f-b62d-4aa8-a2b2-b6901ab19423-input"
+      }
+    }
+  ]
+}

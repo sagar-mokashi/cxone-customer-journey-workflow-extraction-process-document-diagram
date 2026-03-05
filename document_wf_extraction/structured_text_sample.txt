@@ -1,0 +1,388 @@
+
+
+================================================================================
+PAGE 1
+================================================================================
+
+
+
+### Guide to procurement ###
+
+
+
+### for projects financed by the EIB ###
+
+
+
+================================================================================
+PAGE 2
+================================================================================
+
+
+
+================================================================================
+PAGE 3
+================================================================================
+
+
+
+### Guide to procurement ###
+
+
+
+### for projects financed by the EIB ###
+
+
+
+================================================================================
+PAGE 4
+================================================================================
+
+Guide to procurement for projects financed by the EIB
+© European Investment Bank, 2024.
+All rights reserved.
+All questions on rights and licensing should be addressed to publications@eib.org.
+European Investment Bank
+98 -100, boulevard Konrad Adenauer
+L-2950 Luxembourg
+For further information on the EIB’s activities, please consult our website, www.eib.org.
+You can also contact our Info Desk, info@eib.org. Get our e-newsletter at www.eib.org/sign-up.
+Published by the European Investment Bank.
+Printed on FSC® Paper.
+
+
+================================================================================
+PAGE 5
+================================================================================
+
+
+
+### Contents ###
+
+Introduction ....................................................................................................................... 1
+1 General Aspects ............................................................................................................. 2
+1.1 The Bank’s policy ............................................................................................................................ 2
+1.2 Eligibility of contractors and suppliers of goods and services ........................................................... 2
+1.3 The Bank and promoters: respective roles ....................................................................................... 2
+1.4 Ethical conduct ............................................................................................................................... 3
+1.5 Conflict of interest .......................................................................................................................... 3
+1.6 Transparency of the Bank’s activities .............................................................................................. 4
+1.7 Environmental and social policies ................................................................................................... 4
+1.8 Procurement complaints ................................................................................................................. 4
+  1.8.1
+      Complaints against promoter’s action ........................................................................................................... 4
+  1.8.2
+      Complaints against Bank’s action .................................................................................................................. 4
+2 Operations Within the European Union ......................................................................... 5
+2.1 Operations to which EU directives apply ......................................................................................... 5
+2.2 Operations to which EU directives do not apply .............................................................................. 6
+3 Operations Outside the European Union ........................................................................ 7
+3.1 General ........................................................................................................................................... 7
+3.2 Eligibility of providers of works, goods and services ........................................................................ 7
+  3.2.1
+      Financing from the Bank’s own resources ..................................................................................................... 7
+  3.2.2
+      Financing from resources from third parties ................................................................................................. 7
+  3.2.3
+      Co-financing from the Bank’s own resources ................................................................................................ 7
+3.3 Description of procurement procedures .......................................................................................... 7
+  3.3.1
+      General .......................................................................................................................................................... 7
+  3.3.2
+      International procurement procedures ......................................................................................................... 8
+  3.3.3
+      National procurement procedures ................................................................................................................ 8
+3.4 Selection of procurement procedures ............................................................................................. 9
+  3.4.1
+      Operations in the public sector ...................................................................................................................... 9
+  3.4.2
+      Operations in the private sector .................................................................................................................. 10
+  3.4.3
+      Concession operations ................................................................................................................................. 11
+  3.4.4
+      Specific operations ....................................................................................................................................... 12
+  3.4.5
+      Cases of joint co-financing ........................................................................................................................... 13
+3.5 The Bank’s review of procurement decisions .................................................................................. 13
+  3.5.1
+      Public sector operations .............................................................................................................................. 13
+  3.5.2
+      Private sector operations ............................................................................................................................. 14
+  3.5.3
+      Concession operations ................................................................................................................................. 14
+3.6 Prohibited Conduct — Covenant of Integrity .................................................................................. 15
+3.7 International procurement procedures .......................................................................................... 16
+  3.7.1
+      General aspects ........................................................................................................................................... 16
+  3.7.2
+      Publication of the procurement notice ........................................................................................................ 16
+  3.7.3
+      Pre-qualification in restricted procedures ................................................................................................... 16
+  3.7.4
+      Tender documents ....................................................................................................................................... 17
+  3.7.5
+      Language ...................................................................................................................................................... 17
+  3.7.6
+      Technical specifications ............................................................................................................................... 17
+
+
+================================================================================
+PAGE 6
+================================================================================
+
+  3.7.7
+      Tender prices for works, goods and services ............................................................................................... 17
+  3.7.8
+      Currency ....................................................................................................................................................... 18
+  3.7.9
+      Local preference for goods .......................................................................................................................... 18
+  3.7.10 Tender evaluation criteria............................................................................................................................ 18
+  3.7.11 Opening of tenders ...................................................................................................................................... 19
+  3.7.12 Evaluation of tenders ................................................................................................................................... 19
+  3.7.13 Award and signing of the contract ............................................................................................................... 19
+  3.7.14 Award notice ................................................................................................................................................ 19
+3.8 Environmental and Social Covenant ............................................................................................... 20
+4 Consultancy Services Financed by the Bank ................................................................. 21
+4.1 Projects located within the European Union ................................................................................... 21
+4.2 Projects located outside the European Union ................................................................................. 21
+  4.2.1
+      Description of procedures ........................................................................................................................... 21
+  4.2.2
+      Selection of procedures ............................................................................................................................... 21
+  4.2.3
+      Evaluation of the consultant’s proposals ..................................................................................................... 22
+  4.2.4
+      Management of the contract ....................................................................................................................... 22
+Annex 1 ............................................................................................................................ 23
+Procurement terms and practices .......................................................................................................... 23
+  International procedures ......................................................................................................................................... 23
+  National procedures ................................................................................................................................................. 24
+  Specific practices under an open or restricted procedure ....................................................................................... 24
+Annex 2 ............................................................................................................................ 25
+The bank’s review of procurement decisions .......................................................................................... 25
+in public sector operations located outside the European Union ............................................................ 25
+  International procurement procedures ................................................................................................................... 25
+  Other procurement procedures ............................................................................................................................... 25
+Annex 3 ............................................................................................................................ 27
+Covenant of Integrity template .............................................................................................................. 27
+Annex 4 ............................................................................................................................ 29
+Eligibility for operations financed by resources from third parties .......................................................... 29
+Annex 5 ............................................................................................................................ 30
+Definition of public sector operations outside the European Union ........................................................ 30
+Annex 6 ............................................................................................................................ 32
+Environmental and Social Covenant Template ........................................................................................ 32
+Annex 7 ............................................................................................................................ 35
+Procurement Complaints Procedure ....................................................................................................... 35
+
+
+================================================================================
+PAGE 7
+================================================================================
+
+                                      Introduction | 1
+
+
+### Introduction ###
+
+The purpose of this Guide to Procurement is to inform the promoters of projects whose contracts are financed
+in whole or in part by the European Investment Bank (“the Bank”) — or financed by loans guaranteed by the
+Bank — of the arrangements for procuring works, goods and services required for the project.
+This guide applies specifically to components of a project identified for Bank’s financing. However, to ensure the
+overall feasibility of the project, the Bank requires that procurement of the other project components does not
+compromise the project’s technical, economic and financial viability.
+The terms “open procedure”, “restricted procedure”, “negotiated procedure” and “competitive dialogue” are
+used in this guide with the meaning defined in European Union directives on procurement (see the definitions
+set out in Annex 1).
+This guide will be updated as deemed necessary by the Bank.
+Version dated March 2024.
+
+
+================================================================================
+PAGE 8
+================================================================================
+
+2 | Guide to procurement for projects financed by the EIB
+
+
+### 1 General Aspects ###
+
+
+
+### 1.1 The Bank’s policy ###
+
+The main elements of the Bank’s policy on procurement are as follows:
+• The Bank will ensure that its funds are employed as rationally as possible. This requires that the works, goods
+and services procured under its financing are of appropriate quality and are acquired at economic prices and
+in a timely manner. This is generally best achieved through open international competition. It is consistent
+with the Bank’s statute and accords with the interests of promoters.
+• In projects located within the European Union, and in Candidate Countries (with which negotiations are
+already in progress for their accession to the European Union) and potential candidate countries that have
+already incorporated the relevant EU legislation, the Bank requires that the applicable EU law on public
+procurement, in particular the relevant EU procurement directives concerning competitive tendering on the
+basis of fair and non-discriminatory terms, be complied with, particularly in open or restricted procedures
+with publication in the Official Journal of the European Union (OJEU).
+• In all other countries outside the European Union, the Bank requires that the main mechanisms of the EU
+directives on procurement be followed, with the necessary procedural adaptations. These mechanisms may
+be summarised as open international competition, non-discrimination of tenderers, fairness and
+transparency of the process, and selection of the most economically advantageous offer. Thus, an open or
+restricted procedure with publication in the OJEU and/or on the European Investment Bank (EIB) website is
+the Bank’s preferred method. The actual choice of procurement procedure ultimately has to take into account
+a range of considerations, relating in particular to the commercial nature and interests of the promoter; the
+sector involved; the nature of the works, goods and services to be procured; the technology to be used; the
+size of individual components; the timetable for implementation; the number of firms potentially able to
+undertake the work or provide the supplies or services; the competitiveness of the market; etc. In the case
+where an open or restricted procedure is not followed, promoters must, to the satisfaction of the Bank, justify
+their decision to use a different procedure; they must also prove that the prices for the works, goods or
+services are commensurate with those obtained for equivalent investments in the light of market conditions
+and that, at the very least, any differences in cost can be explained by specific verifiable factors.
+
+
+### 1.2 Eligibility of contractors and suppliers of goods and services ###
+
+In the case of projects (both inside and outside the Union) financed by the Bank’s “own resources” (funds raised
+mainly through the Bank’s borrowings on capital markets), firms originating from all countries of the world are
+eligible to tender for works, goods and services contracts.
+In some specific cases of projects outside the Union, the Bank’s financing comes from third parties, and the origin
+of firms eligible to participate in the procurement may then be partly restricted. Details of such restrictions are
+provided in section 3.2.
+The Bank will not provide or otherwise make funds available, directly or indirectly, to or for the benefit of an
+individual or entity that is subject to financial sanctions imposed by the European Union,1 either autonomously
+or pursuant to the financial sanctions decided by the United Nations Security Council on the basis of Article 41
+of the United Nations Charter.
+In addition, individuals or firms may not be eligible to tender in application of section 1.4 on ethical conduct.
+
+
+### 1.3 The Bank and promoters: respective roles ###
+
+Promoters are fully responsible for implementing projects financed by the Bank, in particular for all aspects of
+the procurement process, from drafting tender documents and awarding contracts to implementing contracts.
+1
+Pursuant to Chapter 2 of Title V of the Treaty on European Union (EU Treaty) and the objectives of the Common Foreign and Security
+Policy set out in Article 21 of the EU Treaty and Article 215 of the Treaty on the Functioning of the European Union.
+
+
+================================================================================
+PAGE 9
+================================================================================
+
+                                    General Aspects | 3
+The involvement of the Bank is confined solely to verifying whether or not the conditions attached to its financing
+are met.
+The Bank may advise or assist promoters in the procurement process, but is not a party to the resulting contracts.
+The Bank has the right and obligation to ensure that, in the case of projects inside the Union, EU provisions in
+this field or, in the case of projects outside the Union, the relevant criteria on the proper management of its
+financing are respected, the procurement process is fair and transparent, and the tender selected is the most
+economically advantageous. The rights and obligations of the promoter in relation to the tenderers for works,
+goods or services to be furnished for a project are governed by the local legislation and tender documents
+published by the promoter, and not by this guide.
+
+
+### 1.4 Ethical conduct ###
+
+The Bank requires that promoters, as well as tenderers, contractors, suppliers and consultants under Bank-
+financed contracts, observe the highest standard of ethics during the procurement and execution of contracts.
+The Bank reserves the right to take all appropriate action in order to enforce this policy.
+Moreover, the Bank is committed to ensuring that its loans are used for the purposes intended and that its
+operations are free from Prohibited Conduct (including fraud, corruption, collusion, coercion, obstruction,
+money laundering and terrorist financing).2
+As set out in the EIB’s Anti-Fraud Policy, if it is established to the required standards3 that a project-related party4
+has engaged in Prohibited Conduct in the course of a procurement process or the implementation of a contract
+(to be) financed by the Bank, the Bank may:
+• seek appropriate remediation of the Prohibited Conduct to its satisfaction;
+• declare the project-related party ineligible for the award of the contract; and/or
+• withhold the Bank’s no objection to contract award5 and apply appropriate contractual remedies, which may
+include suspension and cancellation, unless the Prohibited Conduct has been dealt with to the satisfaction of
+the Bank.
+Furthermore, within the framework of its Exclusion Policy, the Bank may declare the project-related party
+ineligible for the award of a contract under any EIB project or to enter into any relationship with the Bank.
+
+
+### 1.5 Conflict of interest ###
+
+Conflict of interest occurs when the impartial and objective exercise of the functions of the promoter, or the
+respect of the principles of competition, non-discrimination or equality of treatment related to the procurement
+procedure or contract, is compromised for reasons involving family, emotional life, political or national affinity,
+economic interest or any other shared interest. The concept of conflict of interest covers any situation where
+staff members of the promoter (or consultants acting on behalf of the promoter) who are involved in the conduct
+of the procurement procedure or may influence the outcome of that procedure have, directly or indirectly, a
+financial, economic or other personal interest that might be perceived as compromising their impartiality and
+independence in the context of the procurement procedure or contract execution.
+Promoters must take appropriate measures to effectively prevent, identify and remedy conflicts of interest
+arising in the conduct of procurement procedures or contracts to avoid any distortion of competition and ensure
+the impartial and objective exercise of the functions of the promoter and equal treatment of all tenderers or
+contractors.
+The assessment of whether or not there is a conflict of interest has to be carried out on a case-by-case basis,
+considering the actual risk of conflict based on the specific circumstances of the case. The individual or entity in
+question should declare whether they have any conflict of interest and, if they do, present supporting evidence
+that might remove or remedy the conflict of interest.
+2
+See the EIB’s Anti-Fraud Policy for definitions (http://www.eib.org/en/infocentre/publications/all/anti-fraud-policy.htm).
+3
+In line with the EIB’s Investigation Procedures.
+4
+See the EIB’s Anti-Fraud Policy.
+5
+For contracts subject to prior review in operations outside the European Union.
+
+
+================================================================================
+PAGE 10
+================================================================================
+
+4 | Guide to procurement for projects financed by the EIB
+In cases where a conflict of interest cannot be effectively remedied by other less intrusive measures, the Bank
+requires promoters to exclude from participation in EIB-financed procurement procedures or contracts any
+tenderer or contractor affected by the conflict of interest.
+
+
+### 1.6 Transparency of the Bank’s activities ###
+
+The Bank is committed to achieving the highest possible level of transparency. It follows a Transparency Policy,6
+which is an integral part of its corporate responsibility policies. The Transparency Policy sets out the rules under
+which the public may access information held by the Bank. Although the Bank is committed to a presumption of
+disclosure under the policy, it also has a duty to respect professional secrecy to comply with the relevant
+legislation and standards.
+
+
+### 1.7 Environmental and social policies ###
+
+The EIB aims to add value by enhancing the environmental and social sustainability of all the projects that it is
+financing, and therefore all projects must comply with the environmental and social requirements of the Bank.
+The promoters are responsible for preparing, implementing and operating projects financed by the Bank and for
+fulfilling the Bank’s environmental and social requirements.
+In their procurement activities, promoters are encouraged to contribute to protecting the environment, human
+well-being, human rights and gender equality, combating climate change and promoting sustainable
+development, while ensuring that they comply with the core policy principles as set out in this guide. Tenderers
+and (sub)contractors are required to comply with applicable labour laws and national and international standards
+of health and safety, including those contained in any relevant International Labour Organization (ILO)
+conventions and international standards and agreements on environmental protection. The Bank’s
+environmental and social policies are available on the Bank’s website.7
+
+
+### 1.8 Procurement complaints ###
+
+Procurement complaints may be either (i) against a promoter’s action; or (ii) against Bank’s action.
+1.8.1 Complaints against promoter’s action
+The Bank requires that promoters review, take the necessary actions to address and respond in a timely manner
+to complaints addressed to them that are related to the procurement process of an EIB-financed contract and
+that originate from any person or entity having or having had an interest in obtaining the contract.
+Moreover, the EIB generally requires that review procedures for remedies acceptable to the Bank are available
+to any person or entity having or having had an interest in obtaining the contract and (at risk of being) harmed
+by an alleged infringement of applicable procurement rules. In the case of public procurement, such review
+procedures are normally provided through the competent national remedy mechanisms.8
+1.8.2 Complaints against Bank’s action
+Any member of the public may refer a complaint about an instance of maladministration in the Bank’s
+procurement due diligence to the EIB. The Bank’s Procurement Complaints Committee reviews the Bank’s
+position relative to complaints arising from tendering of EIB-financed contracts for goods, works and consultant
+services in case a complaint against Bank’s action has been received.
+If the complainant is not satisfied with the Bank’s outcome, or response, the complainant is entitled to refer the
+complaint about alleged maladministration by the Bank to the European Ombudsman.
+Further details about the process tenderers should follow to submit a procurement complaint are provided in
+Annex 7.
+6
+http://www.eib.org/en/infocentre/publications/all/eib-group-transparency-policy.htm.
+7
+https://www.eib.org/publications/eib-environmental-and-social-standards
+8
+This should be distinguished from the Bank’s own due diligence of procurement decisions for projects located outside the European
+Union, described in this guide.

@@ -1,0 +1,515 @@
+{
+  "id": "c473665e-e8ea-4995-815d-8945c89b39d8",
+  "name": "Citizen Complaint Management System",
+  "description": "This workflow processes citizen complaints by validating citizen data from multiple sources, classifying and prioritizing complaints, searching for existing solutions in a knowledge base, and assigning unresolved cases to appropriate departments with available staff for resolution and follow-up until closure.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "5445e106-5c48-42b2-8d39-451631ced2a0": {
+      "id": "5445e106-5c48-42b2-8d39-451631ced2a0",
+      "data": {
+        "type": "Start",
+        "name": "Start",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "83d746d5-5630-465d-b6bb-617c00e5f61c": {
+      "id": "83d746d5-5630-465d-b6bb-617c00e5f61c",
+      "data": {
+        "type": "General",
+        "name": "/Citizen Data/",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3fa5c435-55b2-46da-94fb-35934b014016": {
+      "id": "3fa5c435-55b2-46da-94fb-35934b014016",
+      "data": {
+        "type": "Decision",
+        "name": "From Social Solidarity?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"N\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"746b7190-828d-4acf-bc69-9e378000991f\", \"BranchName\": \"N\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2fcc35f7-dffd-47e7-8623-6a1a83264fce\", \"BranchName\": \"Y\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "10639a78-c34c-4f96-913a-b920873ed225": {
+      "id": "10639a78-c34c-4f96-913a-b920873ed225",
+      "data": {
+        "type": "Decision",
+        "name": "From Civil registry?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"N\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"4937b3e0-dc4f-47af-b641-35fbe9ee4009\", \"BranchName\": \"N\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"088eb4ed-7ce3-446b-8a10-fd1ac81b4c4e\", \"BranchName\": \"Y\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "db1bbeb2-39b0-4580-87ac-4a69a3b6a280": {
+      "id": "db1bbeb2-39b0-4580-87ac-4a69a3b6a280",
+      "data": {
+        "type": "General",
+        "name": "Ignor",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7a4c3e8f-cf2d-4330-b94d-297704788846": {
+      "id": "7a4c3e8f-cf2d-4330-b94d-297704788846",
+      "data": {
+        "type": "General",
+        "name": "Get SSN & Name",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0d3d205e-b485-4a64-bd33-0ad0a9f74cf4": {
+      "id": "0d3d205e-b485-4a64-bd33-0ad0a9f74cf4",
+      "data": {
+        "type": "General",
+        "name": "Get ID & Name",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f": {
+      "id": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f",
+      "data": {
+        "type": "General",
+        "name": "Create Complaint",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4c42165c-d21a-4b74-aaac-789cfc2d72eb": {
+      "id": "4c42165c-d21a-4b74-aaac-789cfc2d72eb",
+      "data": {
+        "type": "General",
+        "name": "Classify Complaint Give Priority",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4841baf5-000e-4830-b4b7-291565669d0f": {
+      "id": "4841baf5-000e-4830-b4b7-291565669d0f",
+      "data": {
+        "type": "General",
+        "name": "Search for solution in KB",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cda557a1-dd3c-4f2e-a16f-f8cda302e388": {
+      "id": "cda557a1-dd3c-4f2e-a16f-f8cda302e388",
+      "data": {
+        "type": "Decision",
+        "name": "Solution found?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"N\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"21242ee8-248c-438d-a565-f675d440264d\", \"BranchName\": \"N\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"dde14629-3af9-451a-a63f-31c589416321\", \"BranchName\": \"Y\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "50db9a08-c8b1-4013-bc6a-168152d5fbe9": {
+      "id": "50db9a08-c8b1-4013-bc6a-168152d5fbe9",
+      "data": {
+        "type": "General",
+        "name": "Assign to Dept",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "443dfe45-e965-40e7-82c1-1586adb1d96d": {
+      "id": "443dfe45-e965-40e7-82c1-1586adb1d96d",
+      "data": {
+        "type": "Decision",
+        "name": "Staff available?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"N\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"c34f5df1-855c-44ac-9b66-4f4026922bb5\", \"BranchName\": \"N\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"6b6b109f-7329-4054-b499-e208e96df8dc\", \"BranchName\": \"Y\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7b4e7b5f-6471-4e1e-b85a-06078824a1c9": {
+      "id": "7b4e7b5f-6471-4e1e-b85a-06078824a1c9",
+      "data": {
+        "type": "General",
+        "name": "Check Staff DB",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8dec7a8e-5bb4-4d0e-832b-c66b50233abc": {
+      "id": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc",
+      "data": {
+        "type": "General",
+        "name": "Follow up",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8329604a-12f7-4f16-85ba-3230c94a18a6": {
+      "id": "8329604a-12f7-4f16-85ba-3230c94a18a6",
+      "data": {
+        "type": "Decision",
+        "name": "Complaint solved?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Y\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"89e67426-0562-499b-b122-e08a99adae16\", \"BranchName\": \"Y\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"596c5caf-645e-4985-a9fc-7679b8dd1380\", \"BranchName\": \"N\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f863d99a-8ddc-495a-88cf-29c7bf8cf645": {
+      "id": "f863d99a-8ddc-495a-88cf-29c7bf8cf645",
+      "data": {
+        "type": "General",
+        "name": "Solve Complaint/ Close Complaint",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2925b5db-1b97-4e9d-a9be-05bdc6816729": {
+      "id": "2925b5db-1b97-4e9d-a9be-05bdc6816729",
+      "data": {
+        "type": "General",
+        "name": "END",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "942604ba-2568-437b-a2ea-58860ab295ff": {
+      "id": "942604ba-2568-437b-a2ea-58860ab295ff",
+      "data": {
+        "type": "General",
+        "name": "Hold on Complaint",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "5445e106-5c48-42b2-8d39-451631ced2a0",
+        "branchType": "output",
+        "branchId": "5445e106-5c48-42b2-8d39-451631ced2a0-output"
+      },
+      "target": {
+        "taskId": "83d746d5-5630-465d-b6bb-617c00e5f61c",
+        "branchType": "input",
+        "branchId": "83d746d5-5630-465d-b6bb-617c00e5f61c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "83d746d5-5630-465d-b6bb-617c00e5f61c",
+        "branchType": "output",
+        "branchId": "83d746d5-5630-465d-b6bb-617c00e5f61c-output"
+      },
+      "target": {
+        "taskId": "3fa5c435-55b2-46da-94fb-35934b014016",
+        "branchType": "input",
+        "branchId": "3fa5c435-55b2-46da-94fb-35934b014016-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "746b7190-828d-4acf-bc69-9e378000991f",
+        "branchType": "output",
+        "branchId": "746b7190-828d-4acf-bc69-9e378000991f-output"
+      },
+      "target": {
+        "taskId": "10639a78-c34c-4f96-913a-b920873ed225",
+        "branchType": "input",
+        "branchId": "10639a78-c34c-4f96-913a-b920873ed225-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2fcc35f7-dffd-47e7-8623-6a1a83264fce",
+        "branchType": "output",
+        "branchId": "2fcc35f7-dffd-47e7-8623-6a1a83264fce-output"
+      },
+      "target": {
+        "taskId": "0d3d205e-b485-4a64-bd33-0ad0a9f74cf4",
+        "branchType": "input",
+        "branchId": "0d3d205e-b485-4a64-bd33-0ad0a9f74cf4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "4937b3e0-dc4f-47af-b641-35fbe9ee4009",
+        "branchType": "output",
+        "branchId": "4937b3e0-dc4f-47af-b641-35fbe9ee4009-output"
+      },
+      "target": {
+        "taskId": "db1bbeb2-39b0-4580-87ac-4a69a3b6a280",
+        "branchType": "input",
+        "branchId": "db1bbeb2-39b0-4580-87ac-4a69a3b6a280-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "088eb4ed-7ce3-446b-8a10-fd1ac81b4c4e",
+        "branchType": "output",
+        "branchId": "088eb4ed-7ce3-446b-8a10-fd1ac81b4c4e-output"
+      },
+      "target": {
+        "taskId": "7a4c3e8f-cf2d-4330-b94d-297704788846",
+        "branchType": "input",
+        "branchId": "7a4c3e8f-cf2d-4330-b94d-297704788846-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "7a4c3e8f-cf2d-4330-b94d-297704788846",
+        "branchType": "output",
+        "branchId": "7a4c3e8f-cf2d-4330-b94d-297704788846-output"
+      },
+      "target": {
+        "taskId": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f",
+        "branchType": "input",
+        "branchId": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0d3d205e-b485-4a64-bd33-0ad0a9f74cf4",
+        "branchType": "output",
+        "branchId": "0d3d205e-b485-4a64-bd33-0ad0a9f74cf4-output"
+      },
+      "target": {
+        "taskId": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f",
+        "branchType": "input",
+        "branchId": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f",
+        "branchType": "output",
+        "branchId": "bf587a78-2353-4bd6-b9f6-5e98aec4ad2f-output"
+      },
+      "target": {
+        "taskId": "4c42165c-d21a-4b74-aaac-789cfc2d72eb",
+        "branchType": "input",
+        "branchId": "4c42165c-d21a-4b74-aaac-789cfc2d72eb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "4c42165c-d21a-4b74-aaac-789cfc2d72eb",
+        "branchType": "output",
+        "branchId": "4c42165c-d21a-4b74-aaac-789cfc2d72eb-output"
+      },
+      "target": {
+        "taskId": "4841baf5-000e-4830-b4b7-291565669d0f",
+        "branchType": "input",
+        "branchId": "4841baf5-000e-4830-b4b7-291565669d0f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "4841baf5-000e-4830-b4b7-291565669d0f",
+        "branchType": "output",
+        "branchId": "4841baf5-000e-4830-b4b7-291565669d0f-output"
+      },
+      "target": {
+        "taskId": "cda557a1-dd3c-4f2e-a16f-f8cda302e388",
+        "branchType": "input",
+        "branchId": "cda557a1-dd3c-4f2e-a16f-f8cda302e388-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "21242ee8-248c-438d-a565-f675d440264d",
+        "branchType": "output",
+        "branchId": "21242ee8-248c-438d-a565-f675d440264d-output"
+      },
+      "target": {
+        "taskId": "50db9a08-c8b1-4013-bc6a-168152d5fbe9",
+        "branchType": "input",
+        "branchId": "50db9a08-c8b1-4013-bc6a-168152d5fbe9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "dde14629-3af9-451a-a63f-31c589416321",
+        "branchType": "output",
+        "branchId": "dde14629-3af9-451a-a63f-31c589416321-output"
+      },
+      "target": {
+        "taskId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc",
+        "branchType": "input",
+        "branchId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "50db9a08-c8b1-4013-bc6a-168152d5fbe9",
+        "branchType": "output",
+        "branchId": "50db9a08-c8b1-4013-bc6a-168152d5fbe9-output"
+      },
+      "target": {
+        "taskId": "443dfe45-e965-40e7-82c1-1586adb1d96d",
+        "branchType": "input",
+        "branchId": "443dfe45-e965-40e7-82c1-1586adb1d96d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c34f5df1-855c-44ac-9b66-4f4026922bb5",
+        "branchType": "output",
+        "branchId": "c34f5df1-855c-44ac-9b66-4f4026922bb5-output"
+      },
+      "target": {
+        "taskId": "7b4e7b5f-6471-4e1e-b85a-06078824a1c9",
+        "branchType": "input",
+        "branchId": "7b4e7b5f-6471-4e1e-b85a-06078824a1c9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6b6b109f-7329-4054-b499-e208e96df8dc",
+        "branchType": "output",
+        "branchId": "6b6b109f-7329-4054-b499-e208e96df8dc-output"
+      },
+      "target": {
+        "taskId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc",
+        "branchType": "input",
+        "branchId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc",
+        "branchType": "output",
+        "branchId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc-output"
+      },
+      "target": {
+        "taskId": "8329604a-12f7-4f16-85ba-3230c94a18a6",
+        "branchType": "input",
+        "branchId": "8329604a-12f7-4f16-85ba-3230c94a18a6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "89e67426-0562-499b-b122-e08a99adae16",
+        "branchType": "output",
+        "branchId": "89e67426-0562-499b-b122-e08a99adae16-output"
+      },
+      "target": {
+        "taskId": "f863d99a-8ddc-495a-88cf-29c7bf8cf645",
+        "branchType": "input",
+        "branchId": "f863d99a-8ddc-495a-88cf-29c7bf8cf645-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "596c5caf-645e-4985-a9fc-7679b8dd1380",
+        "branchType": "output",
+        "branchId": "596c5caf-645e-4985-a9fc-7679b8dd1380-output"
+      },
+      "target": {
+        "taskId": "942604ba-2568-437b-a2ea-58860ab295ff",
+        "branchType": "input",
+        "branchId": "942604ba-2568-437b-a2ea-58860ab295ff-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f863d99a-8ddc-495a-88cf-29c7bf8cf645",
+        "branchType": "output",
+        "branchId": "f863d99a-8ddc-495a-88cf-29c7bf8cf645-output"
+      },
+      "target": {
+        "taskId": "2925b5db-1b97-4e9d-a9be-05bdc6816729",
+        "branchType": "input",
+        "branchId": "2925b5db-1b97-4e9d-a9be-05bdc6816729-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "7b4e7b5f-6471-4e1e-b85a-06078824a1c9",
+        "branchType": "output",
+        "branchId": "7b4e7b5f-6471-4e1e-b85a-06078824a1c9-output"
+      },
+      "target": {
+        "taskId": "50db9a08-c8b1-4013-bc6a-168152d5fbe9",
+        "branchType": "input",
+        "branchId": "50db9a08-c8b1-4013-bc6a-168152d5fbe9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "942604ba-2568-437b-a2ea-58860ab295ff",
+        "branchType": "output",
+        "branchId": "942604ba-2568-437b-a2ea-58860ab295ff-output"
+      },
+      "target": {
+        "taskId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc",
+        "branchType": "input",
+        "branchId": "8dec7a8e-5bb4-4d0e-832b-c66b50233abc-input"
+      }
+    }
+  ]
+}

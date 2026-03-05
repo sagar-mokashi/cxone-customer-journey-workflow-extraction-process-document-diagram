@@ -1,0 +1,247 @@
+{
+  "id": "5d10d752-eaf8-4c01-a68a-b6cb0dbe6896",
+  "name": "Appointment Scheduling Process",
+  "description": "This workflow manages the scheduling of appointments between clients and agents by selecting duration, date, time, and client details, with confirmation checkpoints. Upon successful agreement and submission, the system confirms the appointment and sends email notifications to both the agent and client.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "6f92d6ab-6e35-4bcf-96e0-67c2c5560048": {
+      "id": "6f92d6ab-6e35-4bcf-96e0-67c2c5560048",
+      "data": {
+        "type": "Start",
+        "name": "Select Appointment Duration",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "0467a13f-6db9-467c-9bcf-e8d55565f4e3": {
+      "id": "0467a13f-6db9-467c-9bcf-e8d55565f4e3",
+      "data": {
+        "type": "General",
+        "name": "Select Date",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bc29c5b9-7328-45c0-8942-10b9bb216e51": {
+      "id": "bc29c5b9-7328-45c0-8942-10b9bb216e51",
+      "data": {
+        "type": "Decision",
+        "name": "Is Client agree with the schedule?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"NO\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"453f3b9e-f6b9-449a-b20c-2780d98839a8\", \"BranchName\": \"NO\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"78ebae6c-af66-419b-8b71-9086f479ec40\", \"BranchName\": \"YES\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "777075cf-036f-4e58-9ff1-06e3c393ddaf": {
+      "id": "777075cf-036f-4e58-9ff1-06e3c393ddaf",
+      "data": {
+        "type": "General",
+        "name": "Re-select Date",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5050cffa-f940-4e9d-988e-2a68c6b954e4": {
+      "id": "5050cffa-f940-4e9d-988e-2a68c6b954e4",
+      "data": {
+        "type": "General",
+        "name": "Select Time",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8a4ca844-2f7f-4856-86f9-e0528f163bb9": {
+      "id": "8a4ca844-2f7f-4856-86f9-e0528f163bb9",
+      "data": {
+        "type": "General",
+        "name": "Select Client",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "433912f7-4053-44b9-82da-cca1442a2bd4": {
+      "id": "433912f7-4053-44b9-82da-cca1442a2bd4",
+      "data": {
+        "type": "General",
+        "name": "ClickSubmit",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8faa296b-467b-480e-be05-1644e1c684fb": {
+      "id": "8faa296b-467b-480e-be05-1644e1c684fb",
+      "data": {
+        "type": "Decision",
+        "name": "Is Client agree with the schedule?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"d9586f4b-8c86-44b5-9ce7-106a77bb39b3\", \"BranchName\": \"YES\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "fdd38903-b7d1-41d4-94a8-d2299b770c36": {
+      "id": "fdd38903-b7d1-41d4-94a8-d2299b770c36",
+      "data": {
+        "type": "General",
+        "name": "Appointment is confirmed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0a55cac1-b7f1-4cd1-abf2-20a6da047545": {
+      "id": "0a55cac1-b7f1-4cd1-abf2-20a6da047545",
+      "data": {
+        "type": "General",
+        "name": "Send email to agent and client",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "6f92d6ab-6e35-4bcf-96e0-67c2c5560048",
+        "branchType": "output",
+        "branchId": "6f92d6ab-6e35-4bcf-96e0-67c2c5560048-output"
+      },
+      "target": {
+        "taskId": "0467a13f-6db9-467c-9bcf-e8d55565f4e3",
+        "branchType": "input",
+        "branchId": "0467a13f-6db9-467c-9bcf-e8d55565f4e3-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0467a13f-6db9-467c-9bcf-e8d55565f4e3",
+        "branchType": "output",
+        "branchId": "0467a13f-6db9-467c-9bcf-e8d55565f4e3-output"
+      },
+      "target": {
+        "taskId": "bc29c5b9-7328-45c0-8942-10b9bb216e51",
+        "branchType": "input",
+        "branchId": "bc29c5b9-7328-45c0-8942-10b9bb216e51-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "453f3b9e-f6b9-449a-b20c-2780d98839a8",
+        "branchType": "output",
+        "branchId": "453f3b9e-f6b9-449a-b20c-2780d98839a8-output"
+      },
+      "target": {
+        "taskId": "777075cf-036f-4e58-9ff1-06e3c393ddaf",
+        "branchType": "input",
+        "branchId": "777075cf-036f-4e58-9ff1-06e3c393ddaf-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "78ebae6c-af66-419b-8b71-9086f479ec40",
+        "branchType": "output",
+        "branchId": "78ebae6c-af66-419b-8b71-9086f479ec40-output"
+      },
+      "target": {
+        "taskId": "5050cffa-f940-4e9d-988e-2a68c6b954e4",
+        "branchType": "input",
+        "branchId": "5050cffa-f940-4e9d-988e-2a68c6b954e4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5050cffa-f940-4e9d-988e-2a68c6b954e4",
+        "branchType": "output",
+        "branchId": "5050cffa-f940-4e9d-988e-2a68c6b954e4-output"
+      },
+      "target": {
+        "taskId": "8a4ca844-2f7f-4856-86f9-e0528f163bb9",
+        "branchType": "input",
+        "branchId": "8a4ca844-2f7f-4856-86f9-e0528f163bb9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8a4ca844-2f7f-4856-86f9-e0528f163bb9",
+        "branchType": "output",
+        "branchId": "8a4ca844-2f7f-4856-86f9-e0528f163bb9-output"
+      },
+      "target": {
+        "taskId": "433912f7-4053-44b9-82da-cca1442a2bd4",
+        "branchType": "input",
+        "branchId": "433912f7-4053-44b9-82da-cca1442a2bd4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "433912f7-4053-44b9-82da-cca1442a2bd4",
+        "branchType": "output",
+        "branchId": "433912f7-4053-44b9-82da-cca1442a2bd4-output"
+      },
+      "target": {
+        "taskId": "8faa296b-467b-480e-be05-1644e1c684fb",
+        "branchType": "input",
+        "branchId": "8faa296b-467b-480e-be05-1644e1c684fb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d9586f4b-8c86-44b5-9ce7-106a77bb39b3",
+        "branchType": "output",
+        "branchId": "d9586f4b-8c86-44b5-9ce7-106a77bb39b3-output"
+      },
+      "target": {
+        "taskId": "fdd38903-b7d1-41d4-94a8-d2299b770c36",
+        "branchType": "input",
+        "branchId": "fdd38903-b7d1-41d4-94a8-d2299b770c36-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fdd38903-b7d1-41d4-94a8-d2299b770c36",
+        "branchType": "output",
+        "branchId": "fdd38903-b7d1-41d4-94a8-d2299b770c36-output"
+      },
+      "target": {
+        "taskId": "0a55cac1-b7f1-4cd1-abf2-20a6da047545",
+        "branchType": "input",
+        "branchId": "0a55cac1-b7f1-4cd1-abf2-20a6da047545-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "777075cf-036f-4e58-9ff1-06e3c393ddaf",
+        "branchType": "output",
+        "branchId": "777075cf-036f-4e58-9ff1-06e3c393ddaf-output"
+      },
+      "target": {
+        "taskId": "0467a13f-6db9-467c-9bcf-e8d55565f4e3",
+        "branchType": "input",
+        "branchId": "0467a13f-6db9-467c-9bcf-e8d55565f4e3-input"
+      }
+    }
+  ]
+}

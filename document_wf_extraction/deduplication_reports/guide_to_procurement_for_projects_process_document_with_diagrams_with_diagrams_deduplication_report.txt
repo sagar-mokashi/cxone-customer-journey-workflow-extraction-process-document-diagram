@@ -1,0 +1,112 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-02-20 19:27:02
+PDF: guide_to_procurement_for_projects_process_document_with_diagrams_with_diagrams
+Method: llm_batch
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 3
+Final workflows: 3
+Duplicates removed: 0
+Duplicate groups: 1
+LLM Summary: Workflow #0 is identified as a unique detailed text-based description of a procurement complaints procedure. Workflows #1 and #2, being diagram-based and describing different procurement processes, are considered unique.
+
+Tokens used: 838 input, 161 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 1 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: Workflow #0 is a detailed text-based description of a procurement complaints procedure, which is unique compared to other workflows.
+
+✓ KEPT - Workflow #0
+  Name: Procurement Complaints Procedure
+  Source: text
+  Pages: 35-42
+  Steps: 11
+  Description: This workflow outlines the procedure for handling procurement complaints against both the promoter and the Bank, including who can complain, what can ...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✓ KEPT - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Procurement Complaints Procedure
+Source: text
+Pages: 35-42
+Steps: 11
+Description: This workflow outlines the procedure for handling procurement complaints against both the promoter and the Bank, including who can complain, what can be complained about, how to complain, when to complain, and the process for reviewing complaints.
+
+First 3 steps:
+  1. Complaints against promoter’s action
+  2. Requirements for complaints against the Bank’s action
+  3. Who can complain
+  ... and 8 more steps
+
+
+✓ KEPT - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Purchase Order Process
+Source: diagram
+Pages: N/A
+Steps: 0
+Description: This workflow manages the complete procurement cycle from submitting a purchase request through vendor selection, quote collection, approval processes, to final payment submission. It includes feedback loops for denied requests and ensures adequate vendor quotes are obtained before proceeding with purchases.
+
+
+✓ KEPT - Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Purchase Requisition Process
+Source: diagram
+Pages: N/A
+Steps: 0
+Description: This workflow manages the purchase requisition and approval process, routing requests through different payment methods (credit card or cash) and handling special cases for independent contractors. All purchases require controller approval with appropriate documentation based on the payment type selected.
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Procurement Complaints Procedure
+Source: text
+Pages: 35-42
+Steps: 11
+Description: This workflow outlines the procedure for handling procurement complaints against both the promoter and the Bank, including who can complain, what can be complained about, how to complain, when to complain, and the process for reviewing complaints.
+
+
+Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Purchase Order Process
+Source: diagram
+Pages: N/A
+Steps: 0
+Description: This workflow manages the complete procurement cycle from submitting a purchase request through vendor selection, quote collection, approval processes, to final payment submission. It includes feedback loops for denied requests and ensures adequate vendor quotes are obtained before proceeding with purchases.
+
+
+Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Purchase Requisition Process
+Source: diagram
+Pages: N/A
+Steps: 0
+Description: This workflow manages the purchase requisition and approval process, routing requests through different payment methods (credit card or cash) and handling special cases for independent contractors. All purchases require controller approval with appropriate documentation based on the payment type selected.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

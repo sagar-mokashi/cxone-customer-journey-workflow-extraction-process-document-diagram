@@ -1,0 +1,217 @@
+{
+  "id": "e56ef0e4-31b0-4c89-8bf8-bb43576a8d1c",
+  "name": "Purchase Requisition Approval",
+  "description": "This workflow manages the approval process for purchase requisitions, requiring manager approval for all requests and additional VP approval for amounts exceeding $10,000 before proceeding to finance review and invoice issuance.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "6a5f81ad-0e05-4635-956b-0d4337c06bc9": {
+      "id": "6a5f81ad-0e05-4635-956b-0d4337c06bc9",
+      "data": {
+        "type": "Start",
+        "name": "Create Requisition",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "8fab80cb-3bcc-4e46-b803-a24ea7b531bc": {
+      "id": "8fab80cb-3bcc-4e46-b803-a24ea7b531bc",
+      "data": {
+        "type": "General",
+        "name": "Manager Approval",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "12290fa9-d606-4fa4-bdc1-7a15722778f8": {
+      "id": "12290fa9-d606-4fa4-bdc1-7a15722778f8",
+      "data": {
+        "type": "Decision",
+        "name": "Approve?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"a7afdff6-a048-4342-89c6-1bb051df756c\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0e34c2ee-a554-421e-851d-5d0fdbc08f62": {
+      "id": "0e34c2ee-a554-421e-851d-5d0fdbc08f62",
+      "data": {
+        "type": "Decision",
+        "name": "Amount exceeds $10,000",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"26f3f5bf-d041-4d3b-9652-f72ba26d385b\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c5ead5e7-a2b0-4121-917a-c637f119816d": {
+      "id": "c5ead5e7-a2b0-4121-917a-c637f119816d",
+      "data": {
+        "type": "General",
+        "name": "VP Approval",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0efd3961-9609-4e35-9da2-39d551be1427": {
+      "id": "0efd3961-9609-4e35-9da2-39d551be1427",
+      "data": {
+        "type": "Decision",
+        "name": "Approve?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"e8942788-c7aa-4f2c-a38e-5ca41586672b\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0317877c-5da5-4ed5-a071-204da42faec7": {
+      "id": "0317877c-5da5-4ed5-a071-204da42faec7",
+      "data": {
+        "type": "General",
+        "name": "Finance Review",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9b28b943-52a1-4902-b9c4-2401d9c68766": {
+      "id": "9b28b943-52a1-4902-b9c4-2401d9c68766",
+      "data": {
+        "type": "General",
+        "name": "Issue Invoice",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "6a5f81ad-0e05-4635-956b-0d4337c06bc9",
+        "branchType": "output",
+        "branchId": "6a5f81ad-0e05-4635-956b-0d4337c06bc9-output"
+      },
+      "target": {
+        "taskId": "8fab80cb-3bcc-4e46-b803-a24ea7b531bc",
+        "branchType": "input",
+        "branchId": "8fab80cb-3bcc-4e46-b803-a24ea7b531bc-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8fab80cb-3bcc-4e46-b803-a24ea7b531bc",
+        "branchType": "output",
+        "branchId": "8fab80cb-3bcc-4e46-b803-a24ea7b531bc-output"
+      },
+      "target": {
+        "taskId": "12290fa9-d606-4fa4-bdc1-7a15722778f8",
+        "branchType": "input",
+        "branchId": "12290fa9-d606-4fa4-bdc1-7a15722778f8-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a7afdff6-a048-4342-89c6-1bb051df756c",
+        "branchType": "output",
+        "branchId": "a7afdff6-a048-4342-89c6-1bb051df756c-output"
+      },
+      "target": {
+        "taskId": "6a5f81ad-0e05-4635-956b-0d4337c06bc9",
+        "branchType": "input",
+        "branchId": "6a5f81ad-0e05-4635-956b-0d4337c06bc9-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a7afdff6-a048-4342-89c6-1bb051df756c",
+        "branchType": "output",
+        "branchId": "a7afdff6-a048-4342-89c6-1bb051df756c-output"
+      },
+      "target": {
+        "taskId": "0e34c2ee-a554-421e-851d-5d0fdbc08f62",
+        "branchType": "input",
+        "branchId": "0e34c2ee-a554-421e-851d-5d0fdbc08f62-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "26f3f5bf-d041-4d3b-9652-f72ba26d385b",
+        "branchType": "output",
+        "branchId": "26f3f5bf-d041-4d3b-9652-f72ba26d385b-output"
+      },
+      "target": {
+        "taskId": "c5ead5e7-a2b0-4121-917a-c637f119816d",
+        "branchType": "input",
+        "branchId": "c5ead5e7-a2b0-4121-917a-c637f119816d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c5ead5e7-a2b0-4121-917a-c637f119816d",
+        "branchType": "output",
+        "branchId": "c5ead5e7-a2b0-4121-917a-c637f119816d-output"
+      },
+      "target": {
+        "taskId": "0efd3961-9609-4e35-9da2-39d551be1427",
+        "branchType": "input",
+        "branchId": "0efd3961-9609-4e35-9da2-39d551be1427-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e8942788-c7aa-4f2c-a38e-5ca41586672b",
+        "branchType": "output",
+        "branchId": "e8942788-c7aa-4f2c-a38e-5ca41586672b-output"
+      },
+      "target": {
+        "taskId": "0317877c-5da5-4ed5-a071-204da42faec7",
+        "branchType": "input",
+        "branchId": "0317877c-5da5-4ed5-a071-204da42faec7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "26f3f5bf-d041-4d3b-9652-f72ba26d385b",
+        "branchType": "output",
+        "branchId": "26f3f5bf-d041-4d3b-9652-f72ba26d385b-output"
+      },
+      "target": {
+        "taskId": "0317877c-5da5-4ed5-a071-204da42faec7",
+        "branchType": "input",
+        "branchId": "0317877c-5da5-4ed5-a071-204da42faec7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0317877c-5da5-4ed5-a071-204da42faec7",
+        "branchType": "output",
+        "branchId": "0317877c-5da5-4ed5-a071-204da42faec7-output"
+      },
+      "target": {
+        "taskId": "9b28b943-52a1-4902-b9c4-2401d9c68766",
+        "branchType": "input",
+        "branchId": "9b28b943-52a1-4902-b9c4-2401d9c68766-input"
+      }
+    }
+  ]
+}

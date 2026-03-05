@@ -1,0 +1,207 @@
+{
+  "id": "7d3ea131-cf87-4570-a216-e630545963ba",
+  "name": "Enrollment Application Processing",
+  "description": "This workflow manages the complete enrollment process from initial application through analysis and decision-making, culminating in either acceptance with e-signature capture and Salesforce record update, or rejection with appropriate notifications sent to applicants.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "5cd4aeaa-f19e-48ee-bb0f-d74c4116a083": {
+      "id": "5cd4aeaa-f19e-48ee-bb0f-d74c4116a083",
+      "data": {
+        "type": "Start",
+        "name": "API Call - Enter a name",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "a7178f77-e4e6-4f67-a6b1-fbf835d2c50d": {
+      "id": "a7178f77-e4e6-4f67-a6b1-fbf835d2c50d",
+      "data": {
+        "type": "General",
+        "name": "General task - Enrollment Initiated",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f07ed5bf-e036-4757-b078-c3fff42ee844": {
+      "id": "f07ed5bf-e036-4757-b078-c3fff42ee844",
+      "data": {
+        "type": "Decision",
+        "name": "Decision - Enrollment complete?",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5db77add-6c34-403c-8f28-3e857d73a599": {
+      "id": "5db77add-6c34-403c-8f28-3e857d73a599",
+      "data": {
+        "type": "General",
+        "name": "No",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f234d097-bbbd-4148-b180-dfd30c41aa94": {
+      "id": "f234d097-bbbd-4148-b180-dfd30c41aa94",
+      "data": {
+        "type": "General",
+        "name": "Yes",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "af34aa4f-1579-46b7-b4a9-bee4840a23d4": {
+      "id": "af34aa4f-1579-46b7-b4a9-bee4840a23d4",
+      "data": {
+        "type": "Decision",
+        "name": "Decision - Notify of Analysis Results",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7e37ab12-ad36-4f74-85a6-e8e322e243b4": {
+      "id": "7e37ab12-ad36-4f74-85a6-e8e322e243b4",
+      "data": {
+        "type": "General",
+        "name": "Reject",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4fb8f34f-e344-4f40-a844-89d005c7b8b9": {
+      "id": "4fb8f34f-e344-4f40-a844-89d005c7b8b9",
+      "data": {
+        "type": "General",
+        "name": "Accept",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5edadd78-33ff-4c7c-919f-a8bc5ca5af1c": {
+      "id": "5edadd78-33ff-4c7c-919f-a8bc5ca5af1c",
+      "data": {
+        "type": "Decision",
+        "name": "Decision - Notify of decline",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "eb9379eb-ec7b-4e9a-b7ea-04c818fa2808": {
+      "id": "eb9379eb-ec7b-4e9a-b7ea-04c818fa2808",
+      "data": {
+        "type": "Decision",
+        "name": "Decision - Notify of acceptance",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1d7eb480-5707-4538-874a-5b92619d3705": {
+      "id": "1d7eb480-5707-4538-874a-5b92619d3705",
+      "data": {
+        "type": "General",
+        "name": "DocuSign - Capture eSignature",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0f98ef71-4aa4-490a-b0f9-f85d8dfec5a0": {
+      "id": "0f98ef71-4aa4-490a-b0f9-f85d8dfec5a0",
+      "data": {
+        "type": "General",
+        "name": "Salesforce - Update record",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "5cd4aeaa-f19e-48ee-bb0f-d74c4116a083",
+        "branchType": "output",
+        "branchId": "5cd4aeaa-f19e-48ee-bb0f-d74c4116a083-output"
+      },
+      "target": {
+        "taskId": "a7178f77-e4e6-4f67-a6b1-fbf835d2c50d",
+        "branchType": "input",
+        "branchId": "a7178f77-e4e6-4f67-a6b1-fbf835d2c50d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a7178f77-e4e6-4f67-a6b1-fbf835d2c50d",
+        "branchType": "output",
+        "branchId": "a7178f77-e4e6-4f67-a6b1-fbf835d2c50d-output"
+      },
+      "target": {
+        "taskId": "f07ed5bf-e036-4757-b078-c3fff42ee844",
+        "branchType": "input",
+        "branchId": "f07ed5bf-e036-4757-b078-c3fff42ee844-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f234d097-bbbd-4148-b180-dfd30c41aa94",
+        "branchType": "output",
+        "branchId": "f234d097-bbbd-4148-b180-dfd30c41aa94-output"
+      },
+      "target": {
+        "taskId": "af34aa4f-1579-46b7-b4a9-bee4840a23d4",
+        "branchType": "input",
+        "branchId": "af34aa4f-1579-46b7-b4a9-bee4840a23d4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "7e37ab12-ad36-4f74-85a6-e8e322e243b4",
+        "branchType": "output",
+        "branchId": "7e37ab12-ad36-4f74-85a6-e8e322e243b4-output"
+      },
+      "target": {
+        "taskId": "5edadd78-33ff-4c7c-919f-a8bc5ca5af1c",
+        "branchType": "input",
+        "branchId": "5edadd78-33ff-4c7c-919f-a8bc5ca5af1c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "4fb8f34f-e344-4f40-a844-89d005c7b8b9",
+        "branchType": "output",
+        "branchId": "4fb8f34f-e344-4f40-a844-89d005c7b8b9-output"
+      },
+      "target": {
+        "taskId": "eb9379eb-ec7b-4e9a-b7ea-04c818fa2808",
+        "branchType": "input",
+        "branchId": "eb9379eb-ec7b-4e9a-b7ea-04c818fa2808-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1d7eb480-5707-4538-874a-5b92619d3705",
+        "branchType": "output",
+        "branchId": "1d7eb480-5707-4538-874a-5b92619d3705-output"
+      },
+      "target": {
+        "taskId": "0f98ef71-4aa4-490a-b0f9-f85d8dfec5a0",
+        "branchType": "input",
+        "branchId": "0f98ef71-4aa4-490a-b0f9-f85d8dfec5a0-input"
+      }
+    }
+  ]
+}

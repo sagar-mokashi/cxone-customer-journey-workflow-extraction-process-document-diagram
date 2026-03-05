@@ -1,0 +1,28 @@
+# Workflow Inference from PDF Diagrams - Requirements
+# Python 3.8+
+
+# AWS Services
+boto3
+botocore
+
+# PDF Processing
+PyMuPDF
+fitz
+
+# Image Processing
+Pillow
+opencv-python
+numpy
+
+# Data Processing & Utilities
+uuid
+
+# Optional: For converting images to PDF
+img2pdf
+
+# Notes:
+# - boto3: AWS SDK for Python (Bedrock API access)
+# - PyMuPDF (fitz): PDF extraction and page rendering
+# - Pillow: Image processing and enhancement
+# - opencv-python: Advanced image processing for workflow diagrams
+# - numpy: Numerical operations for image analysis

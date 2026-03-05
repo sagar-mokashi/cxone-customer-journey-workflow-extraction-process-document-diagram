@@ -1,0 +1,579 @@
+====================================================================================================
+WORKFLOW DEDUPLICATION REPORT
+====================================================================================================
+
+Generated: 2026-02-23 12:32:22
+PDF: real_business_process
+Method: llm_batch_with_filter
+Model: us.amazon.nova-lite-v1:0
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+Original workflows: 22
+Final workflows: 12
+Duplicates removed: 10
+Duplicate groups: 3
+LLM Summary: Three groups of duplicate workflows were identified and the best version was selected based on completeness, clarity, and source type. The remaining workflows are unique.
+
+Tokens used: 4384 input, 381 output
+
+====================================================================================================
+DUPLICATE GROUPS ANALYSIS
+====================================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 1: 3 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: All three describe the International Procurement Procedures workflow. Workflows #0 and #3 from overlapping pages, #5 is same but from different batch.
+
+✗ REMOVED - Workflow #0
+  Name: Issue Resolution and Ticket Management
+  Source: text
+  Pages: 13-17
+  Steps: 10
+  Description: This workflow manages the process of handling issues from initial receipt through resolution, including ticket creation, escalation, and closure....
+
+✓ KEPT - Workflow #3
+  Name: Pizza Order and Delivery
+  Source: diagram
+  Pages: N/A
+  Steps: 20
+  Description: This workflow manages the complete pizza ordering process from customer selection through preparation, delivery, and payment. It coordinates activitie...
+
+✗ REMOVED - Workflow #5
+  Name: Stock Maintenance Process
+  Source: diagram
+  Pages: N/A
+  Steps: 13
+  Description: This workflow manages inventory replenishment by monitoring stock levels and triggering procurement when items fall below minimum thresholds. It inclu...
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 2: 4 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: All four describe the Customer Support Escalation Process workflow. Workflows #7, #8, #9, and #10 are variations of the same process with slight differences in detail and naming.
+
+✓ KEPT - Workflow #7
+  Name: Customer Support Escalation Process
+  Source: diagram
+  Pages: N/A
+  Steps: 25
+  Description: This workflow manages customer problem resolution through a multi-tiered support system, starting with a key account manager and escalating through fi...
+
+✗ REMOVED - Workflow #8
+  Name: VIP Customer Support Escalation
+  Source: diagram
+  Pages: N/A
+  Steps: 20
+  Description: This workflow manages problem resolution for VIP customers through a multi-tiered support system. Issues are escalated from Key Account Manager throug...
+
+✗ REMOVED - Workflow #9
+  Name: Customer Support Ticket Management
+  Source: diagram
+  Pages: N/A
+  Steps: 29
+  Description: This workflow manages customer problem resolution through a multi-tiered support system. When VIP customers report issues, key account managers either...
+
+✗ REMOVED - Workflow #10
+  Name: VIP Customer Support
+  Source: diagram
+  Pages: N/A
+  Steps: 11
+  Description: This workflow manages problem resolution for VIP customers through a key account manager who either handles issues directly or escalates them to a tro...
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+GROUP 3: 5 workflows identified as duplicates
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Confidence: 0.95
+Reason: All five describe the Order Approval Process workflow. Workflows #12, #13, #14, #15, and #16 are variations of the same process with slight differences in detail and naming.
+
+✓ KEPT - Workflow #12
+  Name: Order Approval Process
+  Source: diagram
+  Pages: N/A
+  Steps: 7
+  Description: This workflow manages the complete order lifecycle from quotation through approval, handling, shipping, and final review. It includes a conditional ap...
+
+✗ REMOVED - Workflow #13
+  Name: Order Processing Workflow
+  Source: diagram
+  Pages: N/A
+  Steps: 10
+  Description: This workflow manages the complete order lifecycle from quotation through approval, order handling, shipping, and final review. It includes conditiona...
+
+✗ REMOVED - Workflow #14
+  Name: Order Approval Process
+  Source: diagram
+  Pages: N/A
+  Steps: 7
+  Description: This workflow manages the complete order lifecycle from initial quotation through approval, parallel processing of order and shipping tasks, and final...
+
+✗ REMOVED - Workflow #15
+  Name: Order Approval Process
+  Source: diagram
+  Pages: N/A
+  Steps: 16
+  Description: This workflow manages the complete order lifecycle from quotation through customer and product approval, followed by order handling, review, and shipp...
+
+✗ REMOVED - Workflow #16
+  Name: Customer Product Approval
+  Source: diagram
+  Pages: N/A
+  Steps: 2
+  Description: A sequential approval workflow that first validates the customer and then approves the associated product. Both approval steps must be completed in or...
+
+
+====================================================================================================
+ALL WORKFLOWS - BEFORE DEDUPLICATION
+====================================================================================================
+
+
+✗ REMOVED - Workflow #0
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Issue Resolution and Ticket Management
+Source: text
+Pages: 13-17
+Steps: 10
+Description: This workflow manages the process of handling issues from initial receipt through resolution, including ticket creation, escalation, and closure.
+
+First 3 steps:
+  1. Receive Issue Notification
+  2. Create First-Level Ticket
+  3. Edit First-Level Ticket
+  ... and 7 more steps
+
+
+✓ KEPT - Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Issue List Management and Voting Process
+Source: text
+Pages: 42-46
+Steps: 15
+Description: This workflow manages the process of reviewing, discussing, and voting on issues through email communication, ensuring resolution through structured cycles and participant engagement.
+
+First 3 steps:
+  1. Review and Determine Issue Readiness
+  2. Send Email to Announce Open Issues
+  3. Moderate Email Discussion
+  ... and 12 more steps
+
+
+✓ KEPT - Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Goods Shipment Processing
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow manages the complete process of preparing and shipping goods, including determining the delivery method (normal post or special carrier), handling insurance requirements, packaging, and preparing items for pickup. The process branches based on shipment type and insurance needs before converging at the final pickup stage.
+
+First 3 steps:
+  1. Goods to ship
+  2. Decide if normal post or special shipment
+  3. Mode of delivery
+  ... and 9 more steps
+
+
+✓ KEPT - Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Pizza Order and Delivery
+Source: diagram
+Pages: N/A
+Steps: 20
+Description: This workflow manages the complete pizza ordering process from customer selection through preparation, delivery, and payment. It coordinates activities across customer, clerk, chef, and delivery roles, including handling customer inquiries about delayed orders.
+
+First 3 steps:
+  1. Hungry for pizza
+  2. Select a pizza
+  3. Order a pizza
+  ... and 17 more steps
+
+
+✓ KEPT - Workflow #4
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Fulfillment Process
+Source: diagram
+Pages: N/A
+Steps: 13
+Description: This workflow manages the complete order processing cycle from receipt through delivery, including availability checks, procurement when needed, shipping, payment settlement, and customer communication for delays or unavailable items.
+
+First 3 steps:
+  1. Order received
+  2. Check availability
+  3. Article available
+  ... and 10 more steps
+
+
+✗ REMOVED - Workflow #5
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Stock Maintenance Process
+Source: diagram
+Pages: N/A
+Steps: 13
+Description: This workflow manages inventory replenishment by monitoring stock levels and triggering procurement when items fall below minimum thresholds. It includes supplier availability checks, order placement based on delivery timeframes, and removal of undeliverable articles from the catalogue.
+
+First 3 steps:
+  1. Stock level below minimum
+  2. Procurement
+  3. Article procured
+  ... and 10 more steps
+
+
+✓ KEPT - Workflow #6
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Customer Question Handling
+Source: diagram
+Pages: N/A
+Steps: 10
+Description: This workflow manages the process of receiving and resolving customer questions through multiple support levels. Account managers assess questions, escalate through first and second level support as needed, consult development when necessary, and provide solutions back to customers.
+
+First 3 steps:
+  1. question received
+  2. handle question
+  3. can handle myself?
+  ... and 7 more steps
+
+
+✓ KEPT - Workflow #7
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Customer Support Escalation Process
+Source: diagram
+Pages: N/A
+Steps: 25
+Description: This workflow manages customer problem resolution through a multi-tiered support system, starting with a key account manager and escalating through first-level support, second-level support, and software developers as needed until the issue is resolved. The process includes decision points at each level to determine if escalation is necessary and provides feedback loops to communicate solutions back through the support chain.
+
+First 3 steps:
+  1. Customer has a problem
+  2. Get problem description
+  3. Can handle it myself?
+  ... and 22 more steps
+
+
+✗ REMOVED - Workflow #8
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: VIP Customer Support Escalation
+Source: diagram
+Pages: N/A
+Steps: 20
+Description: This workflow manages problem resolution for VIP customers through a multi-tiered support system. Issues are escalated from Key Account Manager through 1st level support, 2nd level support, and potentially to software developers until resolved, with feedback provided at each level.
+
+First 3 steps:
+  1. VIP customer
+  1. st level support agent
+  2. Customer Has a Problem
+  ... and 17 more steps
+
+
+✗ REMOVED - Workflow #9
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Customer Support Ticket Management
+Source: diagram
+Pages: N/A
+Steps: 29
+Description: This workflow manages customer problem resolution through a multi-tiered support system. When VIP customers report issues, key account managers either resolve them directly or escalate to 1st/2nd level support agents, with complex issues potentially involving software developers before resolution is communicated back to the customer.
+
+First 3 steps:
+  1. 
+  2. Customer has a problem
+  3. Get problem description
+  ... and 26 more steps
+
+
+✗ REMOVED - Workflow #10
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: VIP Customer Support
+Source: diagram
+Pages: N/A
+Steps: 11
+Description: This workflow manages problem resolution for VIP customers through a key account manager who either handles issues directly or escalates them to a trouble ticket system. The process ensures VIP customers receive personalized support with solutions communicated back through their dedicated account manager.
+
+First 3 steps:
+  1. Customer has a problem
+  2. Get problem description
+  3. Can handle myself?
+  ... and 8 more steps
+
+
+✓ KEPT - Workflow #11
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: IT Support Ticket Management
+Source: diagram
+Pages: N/A
+Steps: 11
+Description: This workflow manages the resolution of IT support issues through a two-tier support system. Issues are initially handled by first-level support, and if unresolved, escalated to second-level support for further investigation, potential product backlog insertion, or scheduling for the next release before notifying the account manager and closing the ticket.
+
+First 3 steps:
+  1. Issue received
+  2. Open ticket
+  3. edit 1st level ticket
+  ... and 8 more steps
+
+
+✓ KEPT - Workflow #12
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Approval Process
+Source: diagram
+Pages: N/A
+Steps: 7
+Description: This workflow manages the complete order lifecycle from quotation through approval, handling, shipping, and final review. It includes a conditional approval gateway that routes orders to either standard order handling or direct shipping before converging for final review.
+
+First 3 steps:
+  1. Quotation Handling
+  2. Approve Order
+  3. 
+  ... and 4 more steps
+
+
+✗ REMOVED - Workflow #13
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Processing Workflow
+Source: diagram
+Pages: N/A
+Steps: 10
+Description: This workflow manages the complete order lifecycle from quotation through approval, order handling, shipping, and final review. It includes conditional approval routing and parallel processing of shipping and order tasks before final review.
+
+First 3 steps:
+  1. 
+  2. Quotation Handling
+  3. Approve Order
+  ... and 7 more steps
+
+
+✗ REMOVED - Workflow #14
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Approval Process
+Source: diagram
+Pages: N/A
+Steps: 7
+Description: This workflow manages the complete order lifecycle from initial quotation through approval, parallel processing of order and shipping tasks, and final review before completion. It includes decision gating after approval and synchronized handling of order fulfillment and shipping activities.
+
+First 3 steps:
+  1. Quotation Handling
+  2. Approve Order
+  3. Gateway after Approve Order
+  ... and 4 more steps
+
+
+✗ REMOVED - Workflow #15
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Approval Process
+Source: diagram
+Pages: N/A
+Steps: 16
+Description: This workflow manages the complete order lifecycle from quotation through customer and product approval, followed by order handling, review, and shipping. The process includes parallel approval steps and conditional routing based on approval status.
+
+First 3 steps:
+  1. Quotation Handling
+  2. Gateway
+  3. Approve Customer
+  ... and 13 more steps
+
+
+✗ REMOVED - Workflow #16
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Customer Product Approval
+Source: diagram
+Pages: N/A
+Steps: 2
+Description: A sequential approval workflow that first validates the customer and then approves the associated product. Both approval steps must be completed in order before the process concludes.
+
+First 2 steps:
+  1. Approve Customer
+  2. Approve Product
+
+
+✗ REMOVED - Workflow #17
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Approval Process
+Source: diagram
+Pages: N/A
+Steps: 10
+Description: This workflow manages the complete order lifecycle from quotation through approval, order handling, and shipping, culminating in a final order review. It includes parallel approval of both customer and product before proceeding to fulfillment activities.
+
+First 3 steps:
+  1. Quotation Handling
+  2. Approve Order
+  3. Intermediate Event
+  ... and 7 more steps
+
+
+✓ KEPT - Workflow #18
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Nobel Prize Selection Process
+Source: diagram
+Pages: N/A
+Steps: 21
+Description: This workflow manages the annual Nobel Prize in Medicine selection process, from sending nomination invitations and collecting candidate assessments to final laureate selection and award ceremony. It coordinates activities across multiple stakeholders including the Nobel Committee, nominators, expert reviewers, and the Nobel Assembly over a multi-month evaluation period.
+
+First 3 steps:
+  1. September Year n-1
+  2. Send Nomination Form
+  3. Collect Completed Forms
+  ... and 18 more steps
+
+
+✓ KEPT - Workflow #19
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: BPMN Sub-Process Examples
+Source: diagram
+Pages: N/A
+Steps: 15
+Description: This workflow demonstrates various BPMN sub-process modeling techniques including expanded sub-processes, collapsed sub-processes, and multi-lane organizational structures. It serves as a reference guide for different ways to represent hierarchical process decomposition and swimlane configurations.
+
+First 3 steps:
+  1. StartEvent
+  2. SubProcessStart
+  3. Activity
+  ... and 12 more steps
+
+
+✓ KEPT - Workflow #20
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: BPMN Collaboration Patterns
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow demonstrates three different BPMN collaboration modeling approaches: vertical collaboration showing message flow between sending and receiving pools, conversation diagrams illustrating multi-participant interactions, and choreography patterns depicting sequential participant task exchanges from start to end.
+
+First 3 steps:
+  1. Sending
+  2. Receiving
+  3. Participant 1
+  ... and 9 more steps
+
+
+✓ KEPT - Workflow #21
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Voting Discussion Management Process
+Source: diagram
+Pages: N/A
+Steps: 60
+Description: This workflow manages a formal discussion and voting process, including moderator-led discussions, conference calls, vote tallying, and dispute resolution. It handles the complete lifecycle from initial discussion receipt through vote counting, recounts if needed, and final disposition assignment.
+
+First 3 steps:
+  1. Discussion Cycle
+  2. Receive Discussions
+  3. Warning
+  ... and 57 more steps
+
+
+====================================================================================================
+FINAL WORKFLOWS - AFTER DEDUPLICATION
+====================================================================================================
+
+
+Workflow #1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Issue List Management and Voting Process
+Source: text
+Pages: 42-46
+Steps: 15
+Description: This workflow manages the process of reviewing, discussing, and voting on issues through email communication, ensuring resolution through structured cycles and participant engagement.
+
+
+Workflow #2
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Goods Shipment Processing
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow manages the complete process of preparing and shipping goods, including determining the delivery method (normal post or special carrier), handling insurance requirements, packaging, and preparing items for pickup. The process branches based on shipment type and insurance needs before converging at the final pickup stage.
+
+
+Workflow #3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Pizza Order and Delivery
+Source: diagram
+Pages: N/A
+Steps: 20
+Description: This workflow manages the complete pizza ordering process from customer selection through preparation, delivery, and payment. It coordinates activities across customer, clerk, chef, and delivery roles, including handling customer inquiries about delayed orders.
+
+
+Workflow #4
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Fulfillment Process
+Source: diagram
+Pages: N/A
+Steps: 13
+Description: This workflow manages the complete order processing cycle from receipt through delivery, including availability checks, procurement when needed, shipping, payment settlement, and customer communication for delays or unavailable items.
+
+
+Workflow #5
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Customer Question Handling
+Source: diagram
+Pages: N/A
+Steps: 10
+Description: This workflow manages the process of receiving and resolving customer questions through multiple support levels. Account managers assess questions, escalate through first and second level support as needed, consult development when necessary, and provide solutions back to customers.
+
+
+Workflow #6
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Customer Support Escalation Process
+Source: diagram
+Pages: N/A
+Steps: 25
+Description: This workflow manages customer problem resolution through a multi-tiered support system, starting with a key account manager and escalating through first-level support, second-level support, and software developers as needed until the issue is resolved. The process includes decision points at each level to determine if escalation is necessary and provides feedback loops to communicate solutions back through the support chain.
+
+
+Workflow #7
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: IT Support Ticket Management
+Source: diagram
+Pages: N/A
+Steps: 11
+Description: This workflow manages the resolution of IT support issues through a two-tier support system. Issues are initially handled by first-level support, and if unresolved, escalated to second-level support for further investigation, potential product backlog insertion, or scheduling for the next release before notifying the account manager and closing the ticket.
+
+
+Workflow #8
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Order Approval Process
+Source: diagram
+Pages: N/A
+Steps: 7
+Description: This workflow manages the complete order lifecycle from quotation through approval, handling, shipping, and final review. It includes a conditional approval gateway that routes orders to either standard order handling or direct shipping before converging for final review.
+
+
+Workflow #9
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Nobel Prize Selection Process
+Source: diagram
+Pages: N/A
+Steps: 21
+Description: This workflow manages the annual Nobel Prize in Medicine selection process, from sending nomination invitations and collecting candidate assessments to final laureate selection and award ceremony. It coordinates activities across multiple stakeholders including the Nobel Committee, nominators, expert reviewers, and the Nobel Assembly over a multi-month evaluation period.
+
+
+Workflow #10
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: BPMN Sub-Process Examples
+Source: diagram
+Pages: N/A
+Steps: 15
+Description: This workflow demonstrates various BPMN sub-process modeling techniques including expanded sub-processes, collapsed sub-processes, and multi-lane organizational structures. It serves as a reference guide for different ways to represent hierarchical process decomposition and swimlane configurations.
+
+
+Workflow #11
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: BPMN Collaboration Patterns
+Source: diagram
+Pages: N/A
+Steps: 12
+Description: This workflow demonstrates three different BPMN collaboration modeling approaches: vertical collaboration showing message flow between sending and receiving pools, conversation diagrams illustrating multi-participant interactions, and choreography patterns depicting sequential participant task exchanges from start to end.
+
+
+Workflow #12
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Name: Voting Discussion Management Process
+Source: diagram
+Pages: N/A
+Steps: 60
+Description: This workflow manages a formal discussion and voting process, including moderator-led discussions, conference calls, vote tallying, and dispute resolution. It handles the complete lifecycle from initial discussion receipt through vote counting, recounts if needed, and final disposition assignment.
+
+
+====================================================================================================
+END OF REPORT
+====================================================================================================

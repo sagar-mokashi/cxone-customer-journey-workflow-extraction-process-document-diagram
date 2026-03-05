@@ -1,0 +1,263 @@
+{
+  "id": "7b4b04eb-ef2c-4d83-822c-5cb0ecfeca23",
+  "name": "Lost and Found Management",
+  "description": "This workflow manages the process of handling lost and found items reported by guests. It includes searching for items, verifying ownership, coordinating returns, and documenting resolutions for all cases.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "9f979420-fc98-4e2c-9cab-d1cb5d71256b": {
+      "id": "9f979420-fc98-4e2c-9cab-d1cb5d71256b",
+      "data": {
+        "type": "Start",
+        "name": "Lost and Found Management",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "9263fb7e-48f7-47a7-a802-6eff1d5332e0": {
+      "id": "9263fb7e-48f7-47a7-a802-6eff1d5332e0",
+      "data": {
+        "type": "General",
+        "name": "Start",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1f820217-116d-4679-a8d8-1749301e94c1": {
+      "id": "1f820217-116d-4679-a8d8-1749301e94c1",
+      "data": {
+        "type": "General",
+        "name": "Report lost or found item",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a0798a23-ad62-4fb7-9e79-045424b62cae": {
+      "id": "a0798a23-ad62-4fb7-9e79-045424b62cae",
+      "data": {
+        "type": "Decision",
+        "name": "Item located?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"71449d89-0e43-432a-b662-c8c95d5ee6ef\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b2b4cdd9-9a0d-41be-b505-3815e2776497\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "91e9c229-f5d2-4c8a-bfb4-b241c4058fe0": {
+      "id": "91e9c229-f5d2-4c8a-bfb4-b241c4058fe0",
+      "data": {
+        "type": "General",
+        "name": "Search inventory and coordinate",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f1127a4e-59ad-479c-8dda-5fc6c80384ca": {
+      "id": "f1127a4e-59ad-479c-8dda-5fc6c80384ca",
+      "data": {
+        "type": "General",
+        "name": "Escalate if not located",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e21a6d9a-936b-494d-96ab-28aca675a70d": {
+      "id": "e21a6d9a-936b-494d-96ab-28aca675a70d",
+      "data": {
+        "type": "General",
+        "name": "Verify ownership",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c3911b34-1032-4838-a6e6-b1511e085dcf": {
+      "id": "c3911b34-1032-4838-a6e6-b1511e085dcf",
+      "data": {
+        "type": "General",
+        "name": "Arrange return to guest",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe": {
+      "id": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe",
+      "data": {
+        "type": "General",
+        "name": "Close ticket",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a2b8a6ca-d129-4f5b-ac05-ea3cbdfc1676": {
+      "id": "a2b8a6ca-d129-4f5b-ac05-ea3cbdfc1676",
+      "data": {
+        "type": "General",
+        "name": "Document item and resolution",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "386a995e-03fe-4d4a-9a8c-bec37a3c5486": {
+      "id": "386a995e-03fe-4d4a-9a8c-bec37a3c5486",
+      "data": {
+        "type": "General",
+        "name": "End",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "9f979420-fc98-4e2c-9cab-d1cb5d71256b",
+        "branchType": "output",
+        "branchId": "9f979420-fc98-4e2c-9cab-d1cb5d71256b-output"
+      },
+      "target": {
+        "taskId": "9263fb7e-48f7-47a7-a802-6eff1d5332e0",
+        "branchType": "input",
+        "branchId": "9263fb7e-48f7-47a7-a802-6eff1d5332e0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9263fb7e-48f7-47a7-a802-6eff1d5332e0",
+        "branchType": "output",
+        "branchId": "9263fb7e-48f7-47a7-a802-6eff1d5332e0-output"
+      },
+      "target": {
+        "taskId": "1f820217-116d-4679-a8d8-1749301e94c1",
+        "branchType": "input",
+        "branchId": "1f820217-116d-4679-a8d8-1749301e94c1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1f820217-116d-4679-a8d8-1749301e94c1",
+        "branchType": "output",
+        "branchId": "1f820217-116d-4679-a8d8-1749301e94c1-output"
+      },
+      "target": {
+        "taskId": "a0798a23-ad62-4fb7-9e79-045424b62cae",
+        "branchType": "input",
+        "branchId": "a0798a23-ad62-4fb7-9e79-045424b62cae-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "71449d89-0e43-432a-b662-c8c95d5ee6ef",
+        "branchType": "output",
+        "branchId": "71449d89-0e43-432a-b662-c8c95d5ee6ef-output"
+      },
+      "target": {
+        "taskId": "91e9c229-f5d2-4c8a-bfb4-b241c4058fe0",
+        "branchType": "input",
+        "branchId": "91e9c229-f5d2-4c8a-bfb4-b241c4058fe0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b2b4cdd9-9a0d-41be-b505-3815e2776497",
+        "branchType": "output",
+        "branchId": "b2b4cdd9-9a0d-41be-b505-3815e2776497-output"
+      },
+      "target": {
+        "taskId": "e21a6d9a-936b-494d-96ab-28aca675a70d",
+        "branchType": "input",
+        "branchId": "e21a6d9a-936b-494d-96ab-28aca675a70d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "91e9c229-f5d2-4c8a-bfb4-b241c4058fe0",
+        "branchType": "output",
+        "branchId": "91e9c229-f5d2-4c8a-bfb4-b241c4058fe0-output"
+      },
+      "target": {
+        "taskId": "f1127a4e-59ad-479c-8dda-5fc6c80384ca",
+        "branchType": "input",
+        "branchId": "f1127a4e-59ad-479c-8dda-5fc6c80384ca-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e21a6d9a-936b-494d-96ab-28aca675a70d",
+        "branchType": "output",
+        "branchId": "e21a6d9a-936b-494d-96ab-28aca675a70d-output"
+      },
+      "target": {
+        "taskId": "c3911b34-1032-4838-a6e6-b1511e085dcf",
+        "branchType": "input",
+        "branchId": "c3911b34-1032-4838-a6e6-b1511e085dcf-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f1127a4e-59ad-479c-8dda-5fc6c80384ca",
+        "branchType": "output",
+        "branchId": "f1127a4e-59ad-479c-8dda-5fc6c80384ca-output"
+      },
+      "target": {
+        "taskId": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe",
+        "branchType": "input",
+        "branchId": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c3911b34-1032-4838-a6e6-b1511e085dcf",
+        "branchType": "output",
+        "branchId": "c3911b34-1032-4838-a6e6-b1511e085dcf-output"
+      },
+      "target": {
+        "taskId": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe",
+        "branchType": "input",
+        "branchId": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe",
+        "branchType": "output",
+        "branchId": "ee1db502-ea03-4b9e-978a-6fb1e82a7bbe-output"
+      },
+      "target": {
+        "taskId": "a2b8a6ca-d129-4f5b-ac05-ea3cbdfc1676",
+        "branchType": "input",
+        "branchId": "a2b8a6ca-d129-4f5b-ac05-ea3cbdfc1676-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a2b8a6ca-d129-4f5b-ac05-ea3cbdfc1676",
+        "branchType": "output",
+        "branchId": "a2b8a6ca-d129-4f5b-ac05-ea3cbdfc1676-output"
+      },
+      "target": {
+        "taskId": "386a995e-03fe-4d4a-9a8c-bec37a3c5486",
+        "branchType": "input",
+        "branchId": "386a995e-03fe-4d4a-9a8c-bec37a3c5486-input"
+      }
+    }
+  ]
+}

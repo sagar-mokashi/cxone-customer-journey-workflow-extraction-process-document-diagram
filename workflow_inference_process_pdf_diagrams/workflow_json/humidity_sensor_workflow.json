@@ -1,0 +1,187 @@
+{
+  "id": "eeb792e7-3ab6-4f23-a0ba-1465687d4bfb",
+  "name": "Sensor Data Acquisition",
+  "description": "This workflow continuously reads and validates 40-bit temperature and humidity data from sensors at fixed intervals. It initializes sensors, reads data, validates correctness, updates measurements, and repeats the cycle at predetermined acquisition intervals.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "0c0b506b-4f48-4002-81c3-10c472847d12": {
+      "id": "0c0b506b-4f48-4002-81c3-10c472847d12",
+      "data": {
+        "type": "Start",
+        "name": "Sensors initialization",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "d66e022f-13ba-4a9c-ac88-17bd2945238d": {
+      "id": "d66e022f-13ba-4a9c-ac88-17bd2945238d",
+      "data": {
+        "type": "General",
+        "name": "Read the device and send the start signal",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6918a28f-1f58-449b-8b6b-0975d5f96254": {
+      "id": "6918a28f-1f58-449b-8b6b-0975d5f96254",
+      "data": {
+        "type": "General",
+        "name": "Read 40 bit data continuously",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e2522230-3b66-46b1-a9ea-df41357d83b5": {
+      "id": "e2522230-3b66-46b1-a9ea-df41357d83b5",
+      "data": {
+        "type": "Decision",
+        "name": "Data validation?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Correct\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"6571f59a-5151-40c9-b7ec-a440eb2ce6f5\", \"BranchName\": \"Correct\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"ba17f72f-9d7e-4e22-b67e-8708bab24323\", \"BranchName\": \"Error\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "709e5aeb-eff7-46fb-9ed6-063471dd9cdb": {
+      "id": "709e5aeb-eff7-46fb-9ed6-063471dd9cdb",
+      "data": {
+        "type": "General",
+        "name": "Update the temperature and humidity",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "24269819-254f-4812-9a3e-e20605a4daa0": {
+      "id": "24269819-254f-4812-9a3e-e20605a4daa0",
+      "data": {
+        "type": "General",
+        "name": "Wait(fixed acquisition cycle)",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bbc6dec6-c2c6-4b5e-852d-985610ea918f": {
+      "id": "bbc6dec6-c2c6-4b5e-852d-985610ea918f",
+      "data": {
+        "type": "General",
+        "name": "Fixed acquisition time up?",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "d66e022f-13ba-4a9c-ac88-17bd2945238d",
+        "branchType": "output",
+        "branchId": "d66e022f-13ba-4a9c-ac88-17bd2945238d-output"
+      },
+      "target": {
+        "taskId": "6918a28f-1f58-449b-8b6b-0975d5f96254",
+        "branchType": "input",
+        "branchId": "6918a28f-1f58-449b-8b6b-0975d5f96254-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6918a28f-1f58-449b-8b6b-0975d5f96254",
+        "branchType": "output",
+        "branchId": "6918a28f-1f58-449b-8b6b-0975d5f96254-output"
+      },
+      "target": {
+        "taskId": "e2522230-3b66-46b1-a9ea-df41357d83b5",
+        "branchType": "input",
+        "branchId": "e2522230-3b66-46b1-a9ea-df41357d83b5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6571f59a-5151-40c9-b7ec-a440eb2ce6f5",
+        "branchType": "output",
+        "branchId": "6571f59a-5151-40c9-b7ec-a440eb2ce6f5-output"
+      },
+      "target": {
+        "taskId": "709e5aeb-eff7-46fb-9ed6-063471dd9cdb",
+        "branchType": "input",
+        "branchId": "709e5aeb-eff7-46fb-9ed6-063471dd9cdb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ba17f72f-9d7e-4e22-b67e-8708bab24323",
+        "branchType": "output",
+        "branchId": "ba17f72f-9d7e-4e22-b67e-8708bab24323-output"
+      },
+      "target": {
+        "taskId": "24269819-254f-4812-9a3e-e20605a4daa0",
+        "branchType": "input",
+        "branchId": "24269819-254f-4812-9a3e-e20605a4daa0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "709e5aeb-eff7-46fb-9ed6-063471dd9cdb",
+        "branchType": "output",
+        "branchId": "709e5aeb-eff7-46fb-9ed6-063471dd9cdb-output"
+      },
+      "target": {
+        "taskId": "24269819-254f-4812-9a3e-e20605a4daa0",
+        "branchType": "input",
+        "branchId": "24269819-254f-4812-9a3e-e20605a4daa0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "24269819-254f-4812-9a3e-e20605a4daa0",
+        "branchType": "output",
+        "branchId": "24269819-254f-4812-9a3e-e20605a4daa0-output"
+      },
+      "target": {
+        "taskId": "bbc6dec6-c2c6-4b5e-852d-985610ea918f",
+        "branchType": "input",
+        "branchId": "bbc6dec6-c2c6-4b5e-852d-985610ea918f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bbc6dec6-c2c6-4b5e-852d-985610ea918f",
+        "branchType": "output",
+        "branchId": "bbc6dec6-c2c6-4b5e-852d-985610ea918f-output"
+      },
+      "target": {
+        "taskId": "24269819-254f-4812-9a3e-e20605a4daa0",
+        "branchType": "input",
+        "branchId": "24269819-254f-4812-9a3e-e20605a4daa0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bbc6dec6-c2c6-4b5e-852d-985610ea918f",
+        "branchType": "output",
+        "branchId": "bbc6dec6-c2c6-4b5e-852d-985610ea918f-output"
+      },
+      "target": {
+        "taskId": "d66e022f-13ba-4a9c-ac88-17bd2945238d",
+        "branchType": "input",
+        "branchId": "d66e022f-13ba-4a9c-ac88-17bd2945238d-input"
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-03-02 11:51:41",
+    "pdf_path": "guide_to_procurement_for_projects_process_document.pdf",
+    "total_pages": 44,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 3,
+        "batches_processed": 3,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.0239067,
+        "tokens": {
+          "input": 64764,
+          "output": 1791
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 0,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 3,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 0,
+      "duplicates_removed": 0,
+      "final_count": 3,
+      "duplicate_groups": 0,
+      "llm_summary": "All workflows are unique based on their distinct names, steps, and purposes.",
+      "filter_stats": {
+        "original_count": 3,
+        "filtered_out": 0,
+        "final_count": 3,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 1143,
+        "output": 72
+      },
+      "duplicate_groups_detail": [],
+      "llm_raw_response": {
+        "duplicate_groups": [],
+        "unique_workflows": [
+          0,
+          1,
+          2
+        ],
+        "total_original": 3,
+        "total_after_dedup": 3,
+        "summary": "All workflows are unique based on their distinct names, steps, and purposes.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 1143,
+          "output_tokens": 72
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "International procurement process for Bank-financed projects",
+        "description": "A complete operational process for awarding public contracts following open or restricted procedures with publication of procurement notices, evaluation of tenders, and contract implementation under Bank oversight.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.95,
+        "section_indicator": "3.7 International procurement procedures",
+        "pdf_page_range": "21-25",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Publish procurement notice",
+            "step_type": "start",
+            "description": "The promoter publishes a procurement notice in the OJEU and/or on the EIB's website, inviting tenders or pre-qualifying candidates.",
+            "page_reference": "Page 21",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Dispatch tender documents",
+            "step_type": "general",
+            "description": "Tender documents are dispatched to potential tenderers, including evaluation criteria and submission deadlines.",
+            "page_reference": "Page 21",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Evaluate tenders",
+            "step_type": "general",
+            "description": "Tenders are scrutinized for compliance, corrected for arithmetic errors, and assessed against predefined criteria.",
+            "page_reference": "Page 24",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Award contract",
+            "step_type": "general",
+            "description": "The promoter informs all tenderers of the award decision, including reasons, and waits for the standstill period before signing.",
+            "page_reference": "Page 24",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Publish award notice",
+            "step_type": "general",
+            "description": "An award notice is published in the OJEU and/or on the EIB's website, detailing the contract value and successful tenderer.",
+            "page_reference": "Page 25",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Implement contract",
+            "step_type": "end",
+            "description": "The awarded contract is executed, with the promoter responsible for managing the contractor's performance.",
+            "page_reference": "Page 21",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Consultant selection process for Bank-funded projects",
+        "description": "A structured procedure for selecting consultants through open, restricted, or negotiated procedures, including proposal evaluation and contract management.",
+        "source": "text",
+        "workflow_type": "sequential",
+        "confidence_score": 0.9,
+        "section_indicator": "4.2 Consultancy Services Financed by the Bank",
+        "pdf_page_range": "26-28",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Determine procurement procedure",
+            "step_type": "start",
+            "description": "Select between open, restricted, or negotiated procedures based on contract value and project requirements.",
+            "page_reference": "Page 26",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Issue request for proposals",
+            "step_type": "general",
+            "description": "Distribute the request for proposals to eligible consultants, specifying evaluation criteria and submission guidelines.",
+            "page_reference": "Page 27",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Evaluate proposals",
+            "step_type": "general",
+            "description": "Assess proposals based on experience, methodology, qualifications, and other predefined factors.",
+            "page_reference": "Page 27",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Submit evaluation report",
+            "step_type": "general",
+            "description": "The promoter submits an evaluation report to the Bank for non-objection before finalizing the award.",
+            "page_reference": "Page 27",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Manage contract",
+            "step_type": "end",
+            "description": "The promoter oversees the consultant's work, ensuring compliance with project terms and Bank requirements.",
+            "page_reference": "Page 28",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Procurement Complaints Resolution Process",
+        "description": "The end-to-end process for handling procurement complaints submitted to the Bank, including acknowledgment, review, decision-making, and communication of outcomes to stakeholders.",
+        "source": "text",
+        "workflow_type": "hybrid",
+        "confidence_score": 0.85,
+        "section_indicator": "Annex 7",
+        "pdf_page_range": "35-42",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Receive Complaint Submission",
+            "step_type": "start",
+            "description": "The Bank receives a complaint submitted by post or email to the Procurement Complaints Committee.",
+            "page_reference": "Page 35",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Acknowledge Receipt",
+            "step_type": "general",
+            "description": "The Bank acknowledges receipt of the complaint and informs the promoter without discussing details with tenderers.",
+            "page_reference": "Page 35",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Determine Complaint Timing",
+            "step_type": "decision",
+            "description": "Evaluate whether the complaint was submitted before or after the Bank issued non-objection to contract award and during/after the standstill period.",
+            "page_reference": "Pages 35-42",
+            "next_steps": {
+              "Before Non-Objection": 4,
+              "During Standstill Period": 5,
+              "After Standstill Period": 6
+            }
+          },
+          {
+            "step_number": 4,
+            "step_name": "Due Diligence Review",
+            "step_type": "general",
+            "description": "Complaints submitted before non-objection are reviewed by Bank services as part of standard due diligence.",
+            "page_reference": "Page 35",
+            "next_steps": 7
+          },
+          {
+            "step_number": 5,
+            "step_name": "PCC Review",
+            "step_type": "general",
+            "description": "Complaints during standstill period are reviewed by the Procurement Complaints Committee to confirm or withdraw non-objection.",
+            "page_reference": "Page 35",
+            "next_steps": 7
+          },
+          {
+            "step_number": 6,
+            "step_name": "Post-Standstill Examination",
+            "step_type": "general",
+            "description": "Complaints after standstill period are examined by PCC to decide on confirming or withdrawing contract financing.",
+            "page_reference": "Page 42",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Final Decision and Communication",
+            "step_type": "end",
+            "description": "The Bank informs the promoter of the final decision and sends a substantiated response to the complainant.",
+            "page_reference": "Pages 35, 42",
+            "next_steps": null
+          }
+        ]
+      }
+    ],
+    "diagram_based": []
+  },
+  "summary": {
+    "total_workflows": 3,
+    "text_workflows": 3,
+    "diagram_workflows": 0,
+    "total_cost": 0.0239067
+  }
+}

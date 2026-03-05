@@ -1,0 +1,265 @@
+{
+  "id": "85eda90c-0307-420b-9aa2-4c7c3b1d3c8e",
+  "name": "New Account Enrollment",
+  "description": "This workflow manages the customer account enrollment process from initial name entry through analysis completion decision. It handles both acceptance and rejection paths, including notifications, signature capture, account setup, and record updates.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "8b08f70d-5ae8-4977-8636-33cd4a7f5898": {
+      "id": "8b08f70d-5ae8-4977-8636-33cd4a7f5898",
+      "data": {
+        "type": "Start",
+        "name": "Enter a name",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "c13ecfbd-c8c5-497f-b4f6-fd143fd68165": {
+      "id": "c13ecfbd-c8c5-497f-b4f6-fd143fd68165",
+      "data": {
+        "type": "General",
+        "name": "Enrollment Initiated",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e9654989-725c-47a9-8d7b-949f3975ce03": {
+      "id": "e9654989-725c-47a9-8d7b-949f3975ce03",
+      "data": {
+        "type": "Decision",
+        "name": "Enrollment Complete?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"3fc9aeec-0e46-4f18-ace9-c957ba3603cf\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"e2507b5d-815e-46a7-bc2b-e9c153d92832\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b5d5b672-7183-48be-86e5-9d2915a5c6cd": {
+      "id": "b5d5b672-7183-48be-86e5-9d2915a5c6cd",
+      "data": {
+        "type": "General",
+        "name": "Notify of analysis result",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9b48c461-9835-4b13-ba98-18157b78a3fa": {
+      "id": "9b48c461-9835-4b13-ba98-18157b78a3fa",
+      "data": {
+        "type": "General",
+        "name": "Notify of decline",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a9c729b6-25ff-4b12-b21c-e72bec45aa22": {
+      "id": "a9c729b6-25ff-4b12-b21c-e72bec45aa22",
+      "data": {
+        "type": "General",
+        "name": "Notify of acceptance",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "60c5a846-5078-4a88-ac69-e2f6aee3464f": {
+      "id": "60c5a846-5078-4a88-ac69-e2f6aee3464f",
+      "data": {
+        "type": "General",
+        "name": "Capture eSignature",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b96c4dde-1800-40f7-92fa-29037afd439e": {
+      "id": "b96c4dde-1800-40f7-92fa-29037afd439e",
+      "data": {
+        "type": "General",
+        "name": "Notify Account Setup",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2cd1535d-0518-4a1d-8db9-0b831ff9da74": {
+      "id": "2cd1535d-0518-4a1d-8db9-0b831ff9da74",
+      "data": {
+        "type": "General",
+        "name": "Update Record",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "be48d5a0-e367-41f6-bed1-87c21a8d72de": {
+      "id": "be48d5a0-e367-41f6-bed1-87c21a8d72de",
+      "data": {
+        "type": "General",
+        "name": "Update Record",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "8b08f70d-5ae8-4977-8636-33cd4a7f5898",
+        "branchType": "output",
+        "branchId": "8b08f70d-5ae8-4977-8636-33cd4a7f5898-output"
+      },
+      "target": {
+        "taskId": "c13ecfbd-c8c5-497f-b4f6-fd143fd68165",
+        "branchType": "input",
+        "branchId": "c13ecfbd-c8c5-497f-b4f6-fd143fd68165-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c13ecfbd-c8c5-497f-b4f6-fd143fd68165",
+        "branchType": "output",
+        "branchId": "c13ecfbd-c8c5-497f-b4f6-fd143fd68165-output"
+      },
+      "target": {
+        "taskId": "e9654989-725c-47a9-8d7b-949f3975ce03",
+        "branchType": "input",
+        "branchId": "e9654989-725c-47a9-8d7b-949f3975ce03-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e2507b5d-815e-46a7-bc2b-e9c153d92832",
+        "branchType": "output",
+        "branchId": "e2507b5d-815e-46a7-bc2b-e9c153d92832-output"
+      },
+      "target": {
+        "taskId": "9b48c461-9835-4b13-ba98-18157b78a3fa",
+        "branchType": "input",
+        "branchId": "9b48c461-9835-4b13-ba98-18157b78a3fa-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3fc9aeec-0e46-4f18-ace9-c957ba3603cf",
+        "branchType": "output",
+        "branchId": "3fc9aeec-0e46-4f18-ace9-c957ba3603cf-output"
+      },
+      "target": {
+        "taskId": "b5d5b672-7183-48be-86e5-9d2915a5c6cd",
+        "branchType": "input",
+        "branchId": "b5d5b672-7183-48be-86e5-9d2915a5c6cd-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b5d5b672-7183-48be-86e5-9d2915a5c6cd",
+        "branchType": "output",
+        "branchId": "b5d5b672-7183-48be-86e5-9d2915a5c6cd-output"
+      },
+      "target": {
+        "taskId": "9b48c461-9835-4b13-ba98-18157b78a3fa",
+        "branchType": "input",
+        "branchId": "9b48c461-9835-4b13-ba98-18157b78a3fa-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b5d5b672-7183-48be-86e5-9d2915a5c6cd",
+        "branchType": "output",
+        "branchId": "b5d5b672-7183-48be-86e5-9d2915a5c6cd-output"
+      },
+      "target": {
+        "taskId": "a9c729b6-25ff-4b12-b21c-e72bec45aa22",
+        "branchType": "input",
+        "branchId": "a9c729b6-25ff-4b12-b21c-e72bec45aa22-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a9c729b6-25ff-4b12-b21c-e72bec45aa22",
+        "branchType": "output",
+        "branchId": "a9c729b6-25ff-4b12-b21c-e72bec45aa22-output"
+      },
+      "target": {
+        "taskId": "60c5a846-5078-4a88-ac69-e2f6aee3464f",
+        "branchType": "input",
+        "branchId": "60c5a846-5078-4a88-ac69-e2f6aee3464f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "60c5a846-5078-4a88-ac69-e2f6aee3464f",
+        "branchType": "output",
+        "branchId": "60c5a846-5078-4a88-ac69-e2f6aee3464f-output"
+      },
+      "target": {
+        "taskId": "b96c4dde-1800-40f7-92fa-29037afd439e",
+        "branchType": "input",
+        "branchId": "b96c4dde-1800-40f7-92fa-29037afd439e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b96c4dde-1800-40f7-92fa-29037afd439e",
+        "branchType": "output",
+        "branchId": "b96c4dde-1800-40f7-92fa-29037afd439e-output"
+      },
+      "target": {
+        "taskId": "be48d5a0-e367-41f6-bed1-87c21a8d72de",
+        "branchType": "input",
+        "branchId": "be48d5a0-e367-41f6-bed1-87c21a8d72de-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9b48c461-9835-4b13-ba98-18157b78a3fa",
+        "branchType": "output",
+        "branchId": "9b48c461-9835-4b13-ba98-18157b78a3fa-output"
+      },
+      "target": {
+        "taskId": "2cd1535d-0518-4a1d-8db9-0b831ff9da74",
+        "branchType": "input",
+        "branchId": "2cd1535d-0518-4a1d-8db9-0b831ff9da74-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2cd1535d-0518-4a1d-8db9-0b831ff9da74",
+        "branchType": "output",
+        "branchId": "2cd1535d-0518-4a1d-8db9-0b831ff9da74-output"
+      },
+      "target": {
+        "taskId": "e9654989-725c-47a9-8d7b-949f3975ce03",
+        "branchType": "input",
+        "branchId": "e9654989-725c-47a9-8d7b-949f3975ce03-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "be48d5a0-e367-41f6-bed1-87c21a8d72de",
+        "branchType": "output",
+        "branchId": "be48d5a0-e367-41f6-bed1-87c21a8d72de-output"
+      },
+      "target": {
+        "taskId": "e9654989-725c-47a9-8d7b-949f3975ce03",
+        "branchType": "input",
+        "branchId": "e9654989-725c-47a9-8d7b-949f3975ce03-input"
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-03-02 12:04:42",
+    "pdf_path": "BP_SO_08.7_Manage_Unit_Outage_Requests.pdf",
+    "total_pages": 9,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 1,
+        "batches_processed": 1,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.009742599999999999,
+        "tokens": {
+          "input": 24567,
+          "output": 949
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 0,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 2,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 1,
+      "duplicates_removed": 1,
+      "final_count": 1,
+      "duplicate_groups": 1,
+      "llm_summary": "Workflows #0 and #1 are duplicates of each other, describing the same process with the same number of steps. Workflow #0 is selected as the best version due to text priority.",
+      "filter_stats": {
+        "original_count": 2,
+        "filtered_out": 0,
+        "final_count": 2,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 1148,
+        "output": 201
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            1
+          ],
+          "reason": "Both workflows describe the Manage Unit Outage Requests process. Workflow #0 is text-based (10 steps), Workflow #1 is diagram-based (10 steps). There is no step count difference, so both are considered equally valid. Since both are equally detailed and complete, selecting the text-based workflow #0 due to text priority.",
+          "best_version_index": 0,
+          "confidence": 0.95
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              1
+            ],
+            "reason": "Both workflows describe the Manage Unit Outage Requests process. Workflow #0 is text-based (10 steps), Workflow #1 is diagram-based (10 steps). There is no step count difference, so both are considered equally valid. Since both are equally detailed and complete, selecting the text-based workflow #0 due to text priority.",
+            "best_version_index": 0,
+            "confidence": 0.95
+          }
+        ],
+        "unique_workflows": [],
+        "total_original": 2,
+        "total_after_dedup": 1,
+        "summary": "Workflows #0 and #1 are duplicates of each other, describing the same process with the same number of steps. Workflow #0 is selected as the best version due to text priority.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 1148,
+          "output_tokens": 201
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "Manage Unit Outage Requests",
+        "description": "This workflow handles the submission, review, assessment, and approval or rejection of generator outage requests by Transmission System Operators, ensuring compliance with grid codes and system reliability.",
+        "source": "text",
+        "workflow_type": "hybrid",
+        "confidence_score": 0.95,
+        "section_indicator": "BP_SO 8.7",
+        "pdf_page_range": "6-8",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Submit outage request form",
+            "step_type": "start",
+            "description": "The unit owner submits an outage request to the TSO Near Time department via email or online forms, providing all required details.",
+            "page_reference": "Page 6",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Review form for completeness",
+            "step_type": "general",
+            "description": "The Near Time department checks the outage request form for completeness and liaises with the unit for clarifications or further information as required.",
+            "page_reference": "Page 7",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Form complete to enable processing?",
+            "step_type": "decision",
+            "description": "Determines if the form contains all required information and can proceed to processing.",
+            "page_reference": "Page 7",
+            "next_steps": {
+              "Yes": 6,
+              "No": 4
+            }
+          },
+          {
+            "step_number": 4,
+            "step_name": "Contact unit requesting missing information",
+            "step_type": "general",
+            "description": "The Near Time department contacts the unit to request any missing information needed to process the outage request.",
+            "page_reference": "Page 7",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Provide all necessary information",
+            "step_type": "general",
+            "description": "The unit owner submits all necessary information requested to allow processing of the outage request.",
+            "page_reference": "Page 7",
+            "next_steps": 2
+          },
+          {
+            "step_number": 6,
+            "step_name": "Assess feasibility of outage request",
+            "step_type": "general",
+            "description": "The Near Time department assesses the feasibility of the outage request against generation capacity margin and transmission system impact.",
+            "page_reference": "Page 7",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Outage Feasible?",
+            "step_type": "decision",
+            "description": "Determines if the outage is feasible based on system constraints and grid code requirements.",
+            "page_reference": "Page 7",
+            "next_steps": {
+              "Yes": 9,
+              "No": 8
+            }
+          },
+          {
+            "step_number": 8,
+            "step_name": "Email unit to reject outage & provide reasons",
+            "step_type": "general",
+            "description": "If the outage is not feasible, the Near Time department emails the unit to reject the outage and provides reasons for the rejection.",
+            "page_reference": "Page 7",
+            "next_steps": null
+          },
+          {
+            "step_number": 9,
+            "step_name": "Email unit informing them that the outage can proceed",
+            "step_type": "general",
+            "description": "The Near Time department emails the unit to inform them that the outage can proceed, confirming approval.",
+            "page_reference": "Page 7",
+            "next_steps": 10
+          },
+          {
+            "step_number": 10,
+            "step_name": "Update REMIT",
+            "step_type": "end",
+            "description": "The Near Time department updates the outage information in the REMIT system to reflect the approved outage.",
+            "page_reference": "Page 7",
+            "next_steps": null
+          }
+        ]
+      }
+    ],
+    "diagram_based": []
+  },
+  "summary": {
+    "total_workflows": 1,
+    "text_workflows": 1,
+    "diagram_workflows": 0,
+    "total_cost": 0.009742599999999999
+  }
+}

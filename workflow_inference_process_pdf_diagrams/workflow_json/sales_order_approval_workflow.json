@@ -1,0 +1,373 @@
+{
+  "id": "d68bbea3-f0dc-49e9-bed9-7a7bb6b178db",
+  "name": "Work Order Approval Process",
+  "description": "This workflow manages the approval of work orders through multiple approvers, routing tasks sequentially until all approvals are obtained or a rejection occurs. Upon full approval, the work order becomes available for scheduling; if rejected, the submitter is notified and the process terminates.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "9b4d787b-d5f0-44ce-b5d5-337fa5fc39bb": {
+      "id": "9b4d787b-d5f0-44ce-b5d5-337fa5fc39bb",
+      "data": {
+        "type": "Start",
+        "name": "Submit Work Order",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22": {
+      "id": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22",
+      "data": {
+        "type": "General",
+        "name": "Start Approval Workflow Process",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c667f3ec-4630-4bae-9005-4d1d171307b1": {
+      "id": "c667f3ec-4630-4bae-9005-4d1d171307b1",
+      "data": {
+        "type": "General",
+        "name": "Route Task to Approver(s)",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "eaecfc12-30dd-4130-8a21-2c3a59a5e380": {
+      "id": "eaecfc12-30dd-4130-8a21-2c3a59a5e380",
+      "data": {
+        "type": "Decision",
+        "name": "Decision",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"no more approvers\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"670bed20-4a0a-443c-886a-877af4a393f8\", \"BranchName\": \"no more approvers\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"cbbb8b5a-dd53-4a17-8013-4a5dc56a5831\", \"BranchName\": \"has more approvers\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "05320615-11b5-40d5-900d-d900112878da": {
+      "id": "05320615-11b5-40d5-900d-d900112878da",
+      "data": {
+        "type": "General",
+        "name": "Complete Approval Process",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0a0933e8-e0f5-42e2-b4ad-bf166af14413": {
+      "id": "0a0933e8-e0f5-42e2-b4ad-bf166af14413",
+      "data": {
+        "type": "General",
+        "name": "Update Status to Approved",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d8eeec18-d5af-43b4-b9b3-fe05c84830f4": {
+      "id": "d8eeec18-d5af-43b4-b9b3-fe05c84830f4",
+      "data": {
+        "type": "General",
+        "name": "Available for Scheduling",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9e02e2d4-08d8-4171-b5bc-6aca4572a70c": {
+      "id": "9e02e2d4-08d8-4171-b5bc-6aca4572a70c",
+      "data": {
+        "type": "General",
+        "name": " ",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9eb0bf6d-2db7-4420-bfd8-f0cf10a36624": {
+      "id": "9eb0bf6d-2db7-4420-bfd8-f0cf10a36624",
+      "data": {
+        "type": "General",
+        "name": "Notified by worklist/email",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "44c361b7-1327-458a-98bc-4f6eb0998769": {
+      "id": "44c361b7-1327-458a-98bc-4f6eb0998769",
+      "data": {
+        "type": "General",
+        "name": "Approve/Reject",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cd8fa2a5-83cf-4f4b-9334-e0eeaedfd9d4": {
+      "id": "cd8fa2a5-83cf-4f4b-9334-e0eeaedfd9d4",
+      "data": {
+        "type": "Decision",
+        "name": "Decision",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Rejected\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"b7437231-f37b-40d1-b8d5-de218118fe33\", \"BranchName\": \"Rejected\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"578f695d-d433-4345-abfa-3ff57d4f28a5\", \"BranchName\": \"Approved\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "06511d46-6637-4e73-891f-789989922f73": {
+      "id": "06511d46-6637-4e73-891f-789989922f73",
+      "data": {
+        "type": "General",
+        "name": "Terminate Approval Process",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4865daa4-fac5-4f3f-8ad0-e6cbb8c901b5": {
+      "id": "4865daa4-fac5-4f3f-8ad0-e6cbb8c901b5",
+      "data": {
+        "type": "General",
+        "name": "Update Status to Rejected",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1789d817-b5db-4760-abc6-fe4c860d7ce7": {
+      "id": "1789d817-b5db-4760-abc6-fe4c860d7ce7",
+      "data": {
+        "type": "General",
+        "name": "Notify Submitter",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c6ecb921-f776-40fc-a723-3f20a2a21c38": {
+      "id": "c6ecb921-f776-40fc-a723-3f20a2a21c38",
+      "data": {
+        "type": "General",
+        "name": " ",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "9b4d787b-d5f0-44ce-b5d5-337fa5fc39bb",
+        "branchType": "output",
+        "branchId": "9b4d787b-d5f0-44ce-b5d5-337fa5fc39bb-output"
+      },
+      "target": {
+        "taskId": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22",
+        "branchType": "input",
+        "branchId": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22",
+        "branchType": "output",
+        "branchId": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22-output"
+      },
+      "target": {
+        "taskId": "c667f3ec-4630-4bae-9005-4d1d171307b1",
+        "branchType": "input",
+        "branchId": "c667f3ec-4630-4bae-9005-4d1d171307b1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c667f3ec-4630-4bae-9005-4d1d171307b1",
+        "branchType": "output",
+        "branchId": "c667f3ec-4630-4bae-9005-4d1d171307b1-output"
+      },
+      "target": {
+        "taskId": "eaecfc12-30dd-4130-8a21-2c3a59a5e380",
+        "branchType": "input",
+        "branchId": "eaecfc12-30dd-4130-8a21-2c3a59a5e380-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "670bed20-4a0a-443c-886a-877af4a393f8",
+        "branchType": "output",
+        "branchId": "670bed20-4a0a-443c-886a-877af4a393f8-output"
+      },
+      "target": {
+        "taskId": "05320615-11b5-40d5-900d-d900112878da",
+        "branchType": "input",
+        "branchId": "05320615-11b5-40d5-900d-d900112878da-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "05320615-11b5-40d5-900d-d900112878da",
+        "branchType": "output",
+        "branchId": "05320615-11b5-40d5-900d-d900112878da-output"
+      },
+      "target": {
+        "taskId": "0a0933e8-e0f5-42e2-b4ad-bf166af14413",
+        "branchType": "input",
+        "branchId": "0a0933e8-e0f5-42e2-b4ad-bf166af14413-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0a0933e8-e0f5-42e2-b4ad-bf166af14413",
+        "branchType": "output",
+        "branchId": "0a0933e8-e0f5-42e2-b4ad-bf166af14413-output"
+      },
+      "target": {
+        "taskId": "d8eeec18-d5af-43b4-b9b3-fe05c84830f4",
+        "branchType": "input",
+        "branchId": "d8eeec18-d5af-43b4-b9b3-fe05c84830f4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d8eeec18-d5af-43b4-b9b3-fe05c84830f4",
+        "branchType": "output",
+        "branchId": "d8eeec18-d5af-43b4-b9b3-fe05c84830f4-output"
+      },
+      "target": {
+        "taskId": "9e02e2d4-08d8-4171-b5bc-6aca4572a70c",
+        "branchType": "input",
+        "branchId": "9e02e2d4-08d8-4171-b5bc-6aca4572a70c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22",
+        "branchType": "output",
+        "branchId": "3641d9a8-4d1e-4e62-a7f3-26ac7229ac22-output"
+      },
+      "target": {
+        "taskId": "9eb0bf6d-2db7-4420-bfd8-f0cf10a36624",
+        "branchType": "input",
+        "branchId": "9eb0bf6d-2db7-4420-bfd8-f0cf10a36624-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9eb0bf6d-2db7-4420-bfd8-f0cf10a36624",
+        "branchType": "output",
+        "branchId": "9eb0bf6d-2db7-4420-bfd8-f0cf10a36624-output"
+      },
+      "target": {
+        "taskId": "44c361b7-1327-458a-98bc-4f6eb0998769",
+        "branchType": "input",
+        "branchId": "44c361b7-1327-458a-98bc-4f6eb0998769-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "44c361b7-1327-458a-98bc-4f6eb0998769",
+        "branchType": "output",
+        "branchId": "44c361b7-1327-458a-98bc-4f6eb0998769-output"
+      },
+      "target": {
+        "taskId": "cd8fa2a5-83cf-4f4b-9334-e0eeaedfd9d4",
+        "branchType": "input",
+        "branchId": "cd8fa2a5-83cf-4f4b-9334-e0eeaedfd9d4-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b7437231-f37b-40d1-b8d5-de218118fe33",
+        "branchType": "output",
+        "branchId": "b7437231-f37b-40d1-b8d5-de218118fe33-output"
+      },
+      "target": {
+        "taskId": "06511d46-6637-4e73-891f-789989922f73",
+        "branchType": "input",
+        "branchId": "06511d46-6637-4e73-891f-789989922f73-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "06511d46-6637-4e73-891f-789989922f73",
+        "branchType": "output",
+        "branchId": "06511d46-6637-4e73-891f-789989922f73-output"
+      },
+      "target": {
+        "taskId": "4865daa4-fac5-4f3f-8ad0-e6cbb8c901b5",
+        "branchType": "input",
+        "branchId": "4865daa4-fac5-4f3f-8ad0-e6cbb8c901b5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "4865daa4-fac5-4f3f-8ad0-e6cbb8c901b5",
+        "branchType": "output",
+        "branchId": "4865daa4-fac5-4f3f-8ad0-e6cbb8c901b5-output"
+      },
+      "target": {
+        "taskId": "1789d817-b5db-4760-abc6-fe4c860d7ce7",
+        "branchType": "input",
+        "branchId": "1789d817-b5db-4760-abc6-fe4c860d7ce7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1789d817-b5db-4760-abc6-fe4c860d7ce7",
+        "branchType": "output",
+        "branchId": "1789d817-b5db-4760-abc6-fe4c860d7ce7-output"
+      },
+      "target": {
+        "taskId": "c6ecb921-f776-40fc-a723-3f20a2a21c38",
+        "branchType": "input",
+        "branchId": "c6ecb921-f776-40fc-a723-3f20a2a21c38-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cbbb8b5a-dd53-4a17-8013-4a5dc56a5831",
+        "branchType": "output",
+        "branchId": "cbbb8b5a-dd53-4a17-8013-4a5dc56a5831-output"
+      },
+      "target": {
+        "taskId": "c667f3ec-4630-4bae-9005-4d1d171307b1",
+        "branchType": "input",
+        "branchId": "c667f3ec-4630-4bae-9005-4d1d171307b1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "578f695d-d433-4345-abfa-3ff57d4f28a5",
+        "branchType": "output",
+        "branchId": "578f695d-d433-4345-abfa-3ff57d4f28a5-output"
+      },
+      "target": {
+        "taskId": "eaecfc12-30dd-4130-8a21-2c3a59a5e380",
+        "branchType": "input",
+        "branchId": "eaecfc12-30dd-4130-8a21-2c3a59a5e380-input"
+      }
+    }
+  ]
+}

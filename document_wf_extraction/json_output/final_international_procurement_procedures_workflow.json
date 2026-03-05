@@ -1,0 +1,131 @@
+{
+  "id": "cd72721e-7130-44be-b757-1252c86729ea",
+  "name": "International Procurement Procedures",
+  "description": "Procedures for conducting international procurement processes including tendering, evaluation, and award steps for operations outside the European Union",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "70cb3dee-3f57-413b-9006-cd1975e43d08": {
+      "id": "70cb3dee-3f57-413b-9006-cd1975e43d08",
+      "data": {
+        "type": "Start",
+        "name": "Publication of procurement notice",
+        "description": "Publish procurement notice inviting tenders in OJEU and/or EIB website"
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "b0a6f4f8-f0f7-43cb-8999-0d40ee665d91": {
+      "id": "b0a6f4f8-f0f7-43cb-8999-0d40ee665d91",
+      "data": {
+        "type": "General",
+        "name": "Pre-qualification decision",
+        "description": "Decision on list of pre-qualified tenderers and notification to candidates"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "aee8da92-e0c1-4458-a654-74a44125c258": {
+      "id": "aee8da92-e0c1-4458-a654-74a44125c258",
+      "data": {
+        "type": "General",
+        "name": "Dispatch tender documents",
+        "description": "Dispatch tender documents to potential tenderers"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b78af3d3-b67b-4aa6-b5a4-7219c682ea84": {
+      "id": "b78af3d3-b67b-4aa6-b5a4-7219c682ea84",
+      "data": {
+        "type": "General",
+        "name": "Receipt and opening of tenders",
+        "description": "Receipt, public opening and evaluation of tenders"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c1c0dd39-8dca-451b-b713-a432497f1245": {
+      "id": "c1c0dd39-8dca-451b-b713-a432497f1245",
+      "data": {
+        "type": "General",
+        "name": "Award of contract",
+        "description": "Award contract, notify all bidders, publish award notice in OJEU"
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6b3a08b0-fa63-4e49-b2b6-d25d3d231015": {
+      "id": "6b3a08b0-fa63-4e49-b2b6-d25d3d231015",
+      "data": {
+        "type": "General",
+        "name": "Implementation of contract",
+        "description": "Implementation of the contract"
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "70cb3dee-3f57-413b-9006-cd1975e43d08",
+        "branchType": "output",
+        "branchId": "70cb3dee-3f57-413b-9006-cd1975e43d08-output"
+      },
+      "target": {
+        "taskId": "b0a6f4f8-f0f7-43cb-8999-0d40ee665d91",
+        "branchType": "input",
+        "branchId": "b0a6f4f8-f0f7-43cb-8999-0d40ee665d91-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b0a6f4f8-f0f7-43cb-8999-0d40ee665d91",
+        "branchType": "output",
+        "branchId": "b0a6f4f8-f0f7-43cb-8999-0d40ee665d91-output"
+      },
+      "target": {
+        "taskId": "aee8da92-e0c1-4458-a654-74a44125c258",
+        "branchType": "input",
+        "branchId": "aee8da92-e0c1-4458-a654-74a44125c258-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "aee8da92-e0c1-4458-a654-74a44125c258",
+        "branchType": "output",
+        "branchId": "aee8da92-e0c1-4458-a654-74a44125c258-output"
+      },
+      "target": {
+        "taskId": "b78af3d3-b67b-4aa6-b5a4-7219c682ea84",
+        "branchType": "input",
+        "branchId": "b78af3d3-b67b-4aa6-b5a4-7219c682ea84-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b78af3d3-b67b-4aa6-b5a4-7219c682ea84",
+        "branchType": "output",
+        "branchId": "b78af3d3-b67b-4aa6-b5a4-7219c682ea84-output"
+      },
+      "target": {
+        "taskId": "c1c0dd39-8dca-451b-b713-a432497f1245",
+        "branchType": "input",
+        "branchId": "c1c0dd39-8dca-451b-b713-a432497f1245-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c1c0dd39-8dca-451b-b713-a432497f1245",
+        "branchType": "output",
+        "branchId": "c1c0dd39-8dca-451b-b713-a432497f1245-output"
+      },
+      "target": {
+        "taskId": "6b3a08b0-fa63-4e49-b2b6-d25d3d231015",
+        "branchType": "input",
+        "branchId": "6b3a08b0-fa63-4e49-b2b6-d25d3d231015-input"
+      }
+    }
+  ]
+}

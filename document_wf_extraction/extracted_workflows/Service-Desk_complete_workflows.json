@@ -1,0 +1,196 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-02-26 11:23:26",
+    "pdf_path": "Service-Desk.pdf",
+    "total_pages": 18,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 1,
+        "batches_processed": 1,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.0175344,
+        "tokens": {
+          "input": 48523,
+          "output": 1191
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 0,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 2,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 1,
+      "duplicates_removed": 1,
+      "final_count": 1,
+      "duplicate_groups": 1,
+      "llm_summary": "Workflows #0 and #1 are duplicates describing the same Service Desk Request Resolution Process. The text-based workflow #0 is selected as the best version due to a minor step count difference.",
+      "filter_stats": {
+        "original_count": 2,
+        "filtered_out": 0,
+        "final_count": 2,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 1173,
+        "output": 210
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            1
+          ],
+          "reason": "Both workflows describe the Service Desk Request Resolution Process. Workflow #0 is text-based (11 steps), Workflow #1 is diagram-based (12 steps). The step difference is ((12-11)/11) * 100 = 9%. Since the difference is <20%, selecting TEXT version #0 (more detailed text).",
+          "best_version_index": 0,
+          "confidence": 0.95
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              1
+            ],
+            "reason": "Both workflows describe the Service Desk Request Resolution Process. Workflow #0 is text-based (11 steps), Workflow #1 is diagram-based (12 steps). The step difference is ((12-11)/11) * 100 = 9%. Since the difference is <20%, selecting TEXT version #0 (more detailed text).",
+            "best_version_index": 0,
+            "confidence": 0.95
+          }
+        ],
+        "unique_workflows": [],
+        "total_original": 2,
+        "total_after_dedup": 1,
+        "summary": "Workflows #0 and #1 are duplicates describing the same Service Desk Request Resolution Process. The text-based workflow #0 is selected as the best version due to a minor step count difference.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 1173,
+          "output_tokens": 210
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "Service Desk Request Resolution Process",
+        "description": "This workflow outlines the end-to-end process for handling user support requests through multiple support levels, including triage, resolution, escalation, and closure, ensuring timely communication and resolution.",
+        "source": "text",
+        "confidence_score": 0.95,
+        "section_indicator": "Service Desk",
+        "pdf_page_range": "1-18",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Receive initial user support request",
+            "step_type": "start",
+            "description": "This is the start point of the Service Desk process. It is triggered when a user manually initiates a support request, typically by submitting a ticket through the service portal, sending an email, calling the helpdesk, or starting a chat session.",
+            "page_reference": "Page 5",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Submit request through available channels",
+            "step_type": "general",
+            "description": "In this task, a service request or incident is submitted by the user through one of the available channels (e.g., self-service portal, email, phone call, or live chat). The request includes critical information such as user identity or department, type of request, description of the issue or need, desired outcome or urgency, and optional attachments.",
+            "page_reference": "Page 6",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Analyze and resolve request at Level One",
+            "step_type": "general",
+            "description": "The technician analyzes all the information provided by the user and looks for possible solutions in the knowledge base. Activities include verification of request details, analysis of the reported issue, resolution application, documentation, and status update.",
+            "page_reference": "Page 7",
+            "next_steps": {
+              "Yes": 4,
+              "No": 5
+            }
+          },
+          {
+            "step_number": 4,
+            "step_name": "Confirm resolution and inform user",
+            "step_type": "general",
+            "description": "This task is executed by a higher-level support technician who reviews the ticket, performs diagnostics, implements a resolution, logs steps taken, and sends confirmation to the user.",
+            "page_reference": "Page 10",
+            "next_steps": 6
+          },
+          {
+            "step_number": 5,
+            "step_name": "Escalate to Support Level Two",
+            "step_type": "decision",
+            "description": "If the issue cannot be resolved at Level One, the request is escalated to Support Level Two for more advanced troubleshooting. The escalated ticket includes context and previous actions logged in the original task.",
+            "page_reference": "Page 8",
+            "next_steps": 7
+          },
+          {
+            "step_number": 6,
+            "step_name": "Send final resolution notice",
+            "step_type": "general",
+            "description": "This message event represents sending a final notification to the user, confirming resolution and ticket closure. The message may include a summary, ticket reference, and optional reopen option.",
+            "page_reference": "Page 11",
+            "next_steps": 8
+          },
+          {
+            "step_number": 7,
+            "step_name": "Analyze and resolve after escalation",
+            "step_type": "general",
+            "description": "Support Level Two reviews the escalated ticket, conducts deeper analysis, applies advanced troubleshooting, resolves the issue, and documents the resolution thoroughly.",
+            "page_reference": "Page 9",
+            "next_steps": 9
+          },
+          {
+            "step_number": 8,
+            "step_name": "Finalize and close ticket",
+            "step_type": "general",
+            "description": "This task marks the formal end of the support process. The ticket is updated with final resolution details, closed in the system, and archived for future reference.",
+            "page_reference": "Page 12",
+            "next_steps": 10
+          },
+          {
+            "step_number": 9,
+            "step_name": "Check if issue is resolved",
+            "step_type": "decision",
+            "description": "This decision gateway evaluates whether the user has confirmed resolution. Feedback may be received via email, portal, or direct contact.",
+            "page_reference": "Page 10",
+            "next_steps": {
+              "Yes": 8,
+              "No": 11
+            }
+          },
+          {
+            "step_number": 10,
+            "step_name": "Resolution finalized",
+            "step_type": "end",
+            "description": "This is the final event in the support process, triggered when the issue is successfully resolved and the user has been notified. It marks the completion of the ticket resolution cycle.",
+            "page_reference": "Page 13",
+            "next_steps": null
+          },
+          {
+            "step_number": 11,
+            "step_name": "Auto-escalation trigger",
+            "step_type": "decision",
+            "description": "This boundary timer monitors the duration of the \"Analyze and Resolve Request\" task. If unresolved beyond the allowed resolution time, it triggers an escalation flow.",
+            "page_reference": "Page 14",
+            "next_steps": 7
+          }
+        ]
+      }
+    ],
+    "diagram_based": []
+  },
+  "summary": {
+    "total_workflows": 1,
+    "text_workflows": 1,
+    "diagram_workflows": 0,
+    "total_cost": 0.0175344
+  }
+}

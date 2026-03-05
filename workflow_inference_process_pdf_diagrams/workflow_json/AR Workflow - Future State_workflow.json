@@ -1,0 +1,1906 @@
+{
+  "id": "19144ce4-d0ae-4d4b-b169-1e69a4f24017",
+  "name": "Payment Collection Workflow",
+  "description": "This workflow automates the process of tracking and collecting payments for travel reservations, including balance due and minimum deposit requirements. It handles payment verification, sends automated notifications for overdue payments, applies late fees when necessary, and automatically cancels reservations based on brand-specific policies and departure timelines.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "a81a9b0b-f55c-4cdd-9d48-7fa7ac76f607": {
+      "id": "a81a9b0b-f55c-4cdd-9d48-7fa7ac76f607",
+      "data": {
+        "type": "Start",
+        "name": "2 Types of Tickets - Balance Due or Minimum Deposit Due",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "e8a8eb6e-ff41-4f28-9f80-40c3e40baaa0": {
+      "id": "e8a8eb6e-ff41-4f28-9f80-40c3e40baaa0",
+      "data": {
+        "type": "General",
+        "name": "General",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2a3595bb-3de2-407a-a78b-d95f6aaa6256": {
+      "id": "2a3595bb-3de2-407a-a78b-d95f6aaa6256",
+      "data": {
+        "type": "General",
+        "name": "Special",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ebfe7365-e9e2-4500-804e-c67b094bbc93": {
+      "id": "ebfe7365-e9e2-4500-804e-c67b094bbc93",
+      "data": {
+        "type": "General",
+        "name": "Agency X",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c0d9abe0-7671-4f85-a11d-8e077f346a13": {
+      "id": "c0d9abe0-7671-4f85-a11d-8e077f346a13",
+      "data": {
+        "type": "General",
+        "name": "Agency Exception",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2846aa57-734c-4a80-ad9f-02b4b96e470b": {
+      "id": "2846aa57-734c-4a80-ad9f-02b4b96e470b",
+      "data": {
+        "type": "General",
+        "name": "Negative Commission",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5149b804-8b0d-4bff-8b01-d01d336a8fc1": {
+      "id": "5149b804-8b0d-4bff-8b01-d01d336a8fc1",
+      "data": {
+        "type": "Decision",
+        "name": "36-44 Days to Departure?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2abb2f1a-2c1e-4871-b0dd-e1d93eb9b9e8\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4485e1e5-6e9b-49e2-8cad-83ff89628faa": {
+      "id": "4485e1e5-6e9b-49e2-8cad-83ff89628faa",
+      "data": {
+        "type": "Decision",
+        "name": "10-35 Days to Departure?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"f547f10c-cff5-4ee4-9a9e-bd3b3f5c4c9c\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"15d602c1-3407-4a80-a3e8-1bbf41b71c5d\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e9631e4b-4152-4ec0-8d45-d0b762b364ba": {
+      "id": "e9631e4b-4152-4ec0-8d45-d0b762b364ba",
+      "data": {
+        "type": "General",
+        "name": "Each refresh checks for payment and Days to Departure",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5afe5d0a-5ca8-4c09-9f2c-65635b987e4f": {
+      "id": "5afe5d0a-5ca8-4c09-9f2c-65635b987e4f",
+      "data": {
+        "type": "General",
+        "name": "Auto Email to Notify Customer of Potential Late Fee",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0f5ac74f-8628-470b-bd19-b9e6eb821ea6": {
+      "id": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6",
+      "data": {
+        "type": "General",
+        "name": "Each refresh checks for payment and days from email",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1241b4e4-f796-4eaf-9f0c-88c947b99a5c": {
+      "id": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "48eb3804-27a1-438d-9a38-864232dd603e": {
+      "id": "48eb3804-27a1-438d-9a38-864232dd603e",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"eb1648a5-fcaf-47d2-95ea-e7a2c9bf26b9\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a5a0df5b-6570-4e99-be6e-b8f3bac5b0de": {
+      "id": "a5a0df5b-6570-4e99-be6e-b8f3bac5b0de",
+      "data": {
+        "type": "Decision",
+        "name": "25 Days to Departure and Balance Due?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"bef3dd2d-f9ad-41b4-abd2-1f9eaa1c2058\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f72f6f3b-38ca-4440-9091-1513d9cf0dac": {
+      "id": "f72f6f3b-38ca-4440-9091-1513d9cf0dac",
+      "data": {
+        "type": "General",
+        "name": "Auto Email to Notify Customer of Potential Late Fee",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "92403359-36bf-4b4b-8710-76f83d8d09ea": {
+      "id": "92403359-36bf-4b4b-8710-76f83d8d09ea",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "ad1d75e4-a96e-40e4-ad50-725fca039c48": {
+      "id": "ad1d75e4-a96e-40e4-ad50-725fca039c48",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2bfd21d9-da7c-481b-aeb6-d786fbe7fb97\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "07765472-c51e-4bf1-8b29-c2c0f7188eef": {
+      "id": "07765472-c51e-4bf1-8b29-c2c0f7188eef",
+      "data": {
+        "type": "Decision",
+        "name": "5 Days Since Email Notification and Balance Due?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"1fd2e208-68ad-4ac1-80dc-212c9d2c2ccf\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6e2059a1-18cb-4267-aa1a-6dc4e0296278": {
+      "id": "6e2059a1-18cb-4267-aa1a-6dc4e0296278",
+      "data": {
+        "type": "General",
+        "name": "Late Fee - But Agency's $25 Late Fee Charge",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "778edfaa-f0c5-465e-b9ca-b0995220bb83": {
+      "id": "778edfaa-f0c5-465e-b9ca-b0995220bb83",
+      "data": {
+        "type": "General",
+        "name": "Auto Email to Notify Customer that a Late Fee was Applied",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b45b3d00-bf43-4eca-baa4-0a83bb9c4889": {
+      "id": "b45b3d00-bf43-4eca-baa4-0a83bb9c4889",
+      "data": {
+        "type": "Decision",
+        "name": "No change to Other Info, but Balance Due?",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6279c033-3570-4528-baed-db2f00f78b9d": {
+      "id": "6279c033-3570-4528-baed-db2f00f78b9d",
+      "data": {
+        "type": "Decision",
+        "name": "Work Tickets Manually?",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "31cf4c9c-4b8f-4a20-a273-cf36b17ddd4c": {
+      "id": "31cf4c9c-4b8f-4a20-a273-cf36b17ddd4c",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "83aa3475-9728-4ae8-8724-518950faef9f": {
+      "id": "83aa3475-9728-4ae8-8724-518950faef9f",
+      "data": {
+        "type": "Decision",
+        "name": "Has it been 8 days since the Check Guarantee applied date?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"570a9b76-18e4-4ed4-ab0b-77f911e16c89\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1343bf74-b625-4cc7-b3bc-9f85507f3e62": {
+      "id": "1343bf74-b625-4cc7-b3bc-9f85507f3e62",
+      "data": {
+        "type": "Decision",
+        "name": "Full Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"dd4db015-d0f3-427b-8051-b9169ac739e4\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"e0f0a5f9-d5e5-46a4-b2f8-4db6b6a286dd\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "366c7a00-1046-4e83-987b-9611cf5d79ad": {
+      "id": "366c7a00-1046-4e83-987b-9611cf5d79ad",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4597563d-be6a-40e6-a15d-c951786e74cd": {
+      "id": "4597563d-be6a-40e6-a15d-c951786e74cd",
+      "data": {
+        "type": "Decision",
+        "name": "Work Tickets Manually?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"d25c13f3-3672-483d-a68e-c4b06018ae9d\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "84ab260d-4a69-4bd7-ac02-26602937fd66": {
+      "id": "84ab260d-4a69-4bd7-ac02-26602937fd66",
+      "data": {
+        "type": "General",
+        "name": "Data Ingestion",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "92534cbe-d780-4ac6-ad0b-01d51268122e": {
+      "id": "92534cbe-d780-4ac6-ad0b-01d51268122e",
+      "data": {
+        "type": "Decision",
+        "name": "Data Refresh Checks for Payment",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "28bab7bf-c3bd-4e70-b7e3-731b2427dc44": {
+      "id": "28bab7bf-c3bd-4e70-b7e3-731b2427dc44",
+      "data": {
+        "type": "Decision",
+        "name": "Balance Paid?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"2238d831-ba7a-4e42-be4d-37dcae28e2c8\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2d368848-69cf-4fec-9a98-aa7b21c0be9d\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cb25ed8c-b924-4fa0-be4e-beaf0803b5cb": {
+      "id": "cb25ed8c-b924-4fa0-be4e-beaf0803b5cb",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9397b2b6-d06f-4400-b969-a4cea05bc38a": {
+      "id": "9397b2b6-d06f-4400-b969-a4cea05bc38a",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed - Rez Auto Cancel",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "65a17ce7-112c-453d-af6c-9ddc0eb7c202": {
+      "id": "65a17ce7-112c-453d-af6c-9ddc0eb7c202",
+      "data": {
+        "type": "Decision",
+        "name": "Escalation Required",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"226ab928-2a06-4d59-a729-030a322e17c8\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"86015e9b-acbf-452d-9cdc-0370d734361a\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "16ee844c-bc4a-44fb-b874-22d5d07e9d4d": {
+      "id": "16ee844c-bc4a-44fb-b874-22d5d07e9d4d",
+      "data": {
+        "type": "Decision",
+        "name": "Send Back to Queue?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"21a8fc97-dffd-4956-85d8-2436a9718f0f\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b0396356-4194-4905-92f6-d9d5dbf9819d\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bdb85b5c-fd1b-4a17-830a-18a5bc38d4f6": {
+      "id": "bdb85b5c-fd1b-4a17-830a-18a5bc38d4f6",
+      "data": {
+        "type": "General",
+        "name": "Escalation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5d8fff8c-8947-4539-9a7e-08d4a99ba0d7": {
+      "id": "5d8fff8c-8947-4539-9a7e-08d4a99ba0d7",
+      "data": {
+        "type": "General",
+        "name": "This would be a manual ticket move",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e70bf4f5-ccc0-455c-a54d-293f4162ce79": {
+      "id": "e70bf4f5-ccc0-455c-a54d-293f4162ce79",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"9ecf7d6c-b10b-4506-8280-ad7f75a13845\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"27ee1fac-2a33-42bb-8cea-d17476d60577\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bdb5530d-a618-42ce-9e33-83caab221a1f": {
+      "id": "bdb5530d-a618-42ce-9e33-83caab221a1f",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "e5c6b826-1b23-49b9-befd-d9f5f9aaf94f": {
+      "id": "e5c6b826-1b23-49b9-befd-d9f5f9aaf94f",
+      "data": {
+        "type": "General",
+        "name": "Cancellation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cc3d1396-b7a9-48ba-929e-18eb16f45ac2": {
+      "id": "cc3d1396-b7a9-48ba-929e-18eb16f45ac2",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"e086c5ea-6e1e-4827-bf12-f1cc9aa9da00\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6b615840-40e2-4599-9d75-321989470255": {
+      "id": "6b615840-40e2-4599-9d75-321989470255",
+      "data": {
+        "type": "General",
+        "name": "Ticket Cancelled",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8d59eaaa-95f3-4bea-be76-123b5bc8afe7": {
+      "id": "8d59eaaa-95f3-4bea-be76-123b5bc8afe7",
+      "data": {
+        "type": "General",
+        "name": "Min. Due",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9284e3cf-30f3-4564-acd2-0ee08a61aa93": {
+      "id": "9284e3cf-30f3-4564-acd2-0ee08a61aa93",
+      "data": {
+        "type": "Decision",
+        "name": "Has it been 7 days since the Check Guarantee applied date?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"9d529f7d-98f4-45bf-938e-e14887dedc2a\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "9a87e9ed-39e7-456a-82ce-f08bab814bcb": {
+      "id": "9a87e9ed-39e7-456a-82ce-f08bab814bcb",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f57be93d-a65c-46a4-a6b7-713304a6c6ac": {
+      "id": "f57be93d-a65c-46a4-a6b7-713304a6c6ac",
+      "data": {
+        "type": "Decision",
+        "name": "Full Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"86095fae-2bbc-4be3-a644-2bf4a1754626\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "84af50a0-e2ec-449c-a33d-654f9aab825c": {
+      "id": "84af50a0-e2ec-449c-a33d-654f9aab825c",
+      "data": {
+        "type": "General",
+        "name": "Auto Email to Customer of Potential Cancellation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "85ff9a72-7a82-42f7-a1de-8b78a3ba5b48": {
+      "id": "85ff9a72-7a82-42f7-a1de-8b78a3ba5b48",
+      "data": {
+        "type": "Decision",
+        "name": "Agency X",
+        "description": "",
+        "inputs": [
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"e990c6ec-0a65-48b4-945a-ba4cb8217da7\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6446a35b-e329-4756-86c2-a7f89bc26481": {
+      "id": "6446a35b-e329-4756-86c2-a7f89bc26481",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed - Rez Auto Cancel",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "479404bb-bb35-4720-abdf-9b218b44116e": {
+      "id": "479404bb-bb35-4720-abdf-9b218b44116e",
+      "data": {
+        "type": "Decision",
+        "name": "No change to Other Info, but Balance Due?",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "cc16bdcc-f0e9-40cf-bb38-1c57df85c7db": {
+      "id": "cc16bdcc-f0e9-40cf-bb38-1c57df85c7db",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Received?",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b4e86342-d655-4e18-8723-168ed033c91d": {
+      "id": "b4e86342-d655-4e18-8723-168ed033c91d",
+      "data": {
+        "type": "General",
+        "name": "SQL",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6e29cfc1-dd91-4445-ad0c-33f7881678f6": {
+      "id": "6e29cfc1-dd91-4445-ad0c-33f7881678f6",
+      "data": {
+        "type": "General",
+        "name": "2 Stored Procedures: Balance Due and Minimum Due",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d0cf2de1-68f1-4536-8675-6d8b74335a60": {
+      "id": "d0cf2de1-68f1-4536-8675-6d8b74335a60",
+      "data": {
+        "type": "Decision",
+        "name": "Balance Due Flag?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"49fcec5b-f32f-4dcf-8ad3-8e08157fb930\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"3784e718-5d0a-48f3-9a10-e92723ca4e1b\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"65386338-19bd-4647-96c7-18b530623961\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6cce22b6-3710-4429-a6ce-a3a60ed4e4b6": {
+      "id": "6cce22b6-3710-4429-a6ce-a3a60ed4e4b6",
+      "data": {
+        "type": "Decision",
+        "name": "Min. Due Flag?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"0ed5b7d7-8b45-4953-8746-b049fe4916a9\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"1834aa0e-2fde-4e87-acd4-4b0b1defe788\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"de44ddc0-e41a-4121-b80d-ec5401ddd186\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"fc7d1177-3575-466d-8b16-45261b9ddcf5\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"5df4e191-572e-4cb0-8a57-1a105d5ea1dd\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c33ae3b7-0bee-4c56-b651-075f850b6c29": {
+      "id": "c33ae3b7-0bee-4c56-b651-075f850b6c29",
+      "data": {
+        "type": "General",
+        "name": "Agency = 'Agency X' and Check Guarantee = 'Yes'",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4fec13af-92de-4fd0-a8d6-7398e0441520": {
+      "id": "4fec13af-92de-4fd0-a8d6-7398e0441520",
+      "data": {
+        "type": "Decision",
+        "name": "Payment Received?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"e59a6517-d546-454f-9561-31af095926af\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"d9a0e22b-3888-4a3b-b922-6f6c851e72c9\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba": {
+      "id": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f3437229-7ca1-450e-ab03-b53ace558d4f": {
+      "id": "f3437229-7ca1-450e-ab03-b53ace558d4f",
+      "data": {
+        "type": "General",
+        "name": "11 Total Brands: Brands 1 and 2 have different payment policies than brands 3 - 11.",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "c924423e-ea89-43f7-9f07-bf10d28029ed": {
+      "id": "c924423e-ea89-43f7-9f07-bf10d28029ed",
+      "data": {
+        "type": "Decision",
+        "name": "Brands 1 or 2 and Days to Departure greater than 22 Days?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"7dd307d1-018f-47c9-9e3f-16bb3e5b6675\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"b2abfb1e-de7b-4c35-b202-d00ae37164ca\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "17fff240-2a48-435a-894d-c14483d6cd5b": {
+      "id": "17fff240-2a48-435a-894d-c14483d6cd5b",
+      "data": {
+        "type": "General",
+        "name": "Holding",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "4c23b7f2-5a25-4b37-af55-750d835534b3": {
+      "id": "4c23b7f2-5a25-4b37-af55-750d835534b3",
+      "data": {
+        "type": "Decision",
+        "name": "Brands 3 - 11 and Days to Departure less greater than 60 days?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"2128358f-7260-48a0-9634-bd6fa1aee59a\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"f97055e1-2a24-4679-8d1b-6dbdc96a6bb1\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"98c233f3-b635-4273-a971-29199937d4cc\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1dddc9f0-6776-44b8-beb4-2554de9b7f8c": {
+      "id": "1dddc9f0-6776-44b8-beb4-2554de9b7f8c",
+      "data": {
+        "type": "Decision",
+        "name": "Agency is not 'Agency X' and blank guarantee = Yes",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"95574434-e49f-476e-8d92-784523fb07e8\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"19961369-7ef1-467a-9c32-8183f9a6cd96\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "2d856de9-402c-4694-bf09-8c546dda65ab": {
+      "id": "2d856de9-402c-4694-bf09-8c546dda65ab",
+      "data": {
+        "type": "Decision",
+        "name": "Has it been 8 days since the Check Guarantee applied date?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"b75f8754-c67f-427b-980a-7d83fc93128f\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"c32a4b7a-2690-45ae-86a8-5492c050a643\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b267afa3-4072-4039-9596-989e99677ca5": {
+      "id": "b267afa3-4072-4039-9596-989e99677ca5",
+      "data": {
+        "type": "General",
+        "name": "Ticket Closed - Rez Auto Cancel",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "1b7633e2-a137-455b-b3d2-0fda5091a03b": {
+      "id": "1b7633e2-a137-455b-b3d2-0fda5091a03b",
+      "data": {
+        "type": "Decision",
+        "name": "Balance Due Less than $5?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"6ff07e54-ca3f-4bdf-bafc-137e30ea7f7a\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"77263ee9-ee90-4376-a0b6-d3e0b666ece8\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"847ab311-d954-48e1-a5ea-710a2bf1afcd\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2731dadd-ccc1-4aad-be04-c8c89cf9a9c7\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "520a5a30-eb78-49e8-9a25-daf4f30c4e2d": {
+      "id": "520a5a30-eb78-49e8-9a25-daf4f30c4e2d",
+      "data": {
+        "type": "General",
+        "name": "Ticket Auto Closed",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "7eaa65ed-a77d-4923-96c5-b44c56af247f": {
+      "id": "7eaa65ed-a77d-4923-96c5-b44c56af247f",
+      "data": {
+        "type": "Decision",
+        "name": "Less than 16 Days to Departure?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"85065722-273b-438e-985f-94a81ef6651c\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"193599db-874e-439e-aa4e-0db3280c4902\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"46a7f3f5-26d4-43e3-ad4c-42b1e0e02f23\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "f79b6716-98ee-4e8a-9e42-cd925dfc7096": {
+      "id": "f79b6716-98ee-4e8a-9e42-cd925dfc7096",
+      "data": {
+        "type": "General",
+        "name": "Notification",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "45015042-713c-49e8-b90a-3ef6fc598a17": {
+      "id": "45015042-713c-49e8-b90a-3ef6fc598a17",
+      "data": {
+        "type": "Decision",
+        "name": "Queue Exception?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"cccd5eb5-3c96-4aa8-8866-d775945fdf09\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"19973eac-88d1-4a57-a5fb-3693826a8291\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "0e1fb5f9-2747-4b63-9ce5-a144664013d3": {
+      "id": "0e1fb5f9-2747-4b63-9ce5-a144664013d3",
+      "data": {
+        "type": "Decision",
+        "name": "PNR Exists in Other Workflows?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"284d830b-9f3c-4055-bfd5-bf7fb34f0699\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"697c5cf4-953a-4b06-b5e1-2e3a1bb9f89f\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "20e51b8b-430e-48e6-a9a0-bd95afb5dd6e": {
+      "id": "20e51b8b-430e-48e6-a9a0-bd95afb5dd6e",
+      "data": {
+        "type": "Decision",
+        "name": "Agency = 'Agency X' and Check Guarantee = Yes",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"e596befe-a805-4040-a56c-b284dfe1da96\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"e653ddf5-7f55-4262-957c-dee9dc21733c\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"60eb6d92-a787-4820-8ee1-0f78b71e84eb\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b034e399-782f-45f0-ab21-1b19adbf5d80": {
+      "id": "b034e399-782f-45f0-ab21-1b19adbf5d80",
+      "data": {
+        "type": "Decision",
+        "name": "Agency = PROMO, EXAIRTV, Training, etc.",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"243f520b-e642-4cad-a8db-dd542a51c92e\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"0f2f22fd-ba90-45e8-a218-e4542b4fdb4c\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Yes\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"fa32a457-fb11-42cd-894b-48c6a50aef17\", \"BranchName\": \"Yes\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"c8e1e000-1c0c-4ea8-993d-6080100179cf\", \"BranchName\": \"No\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "45043cc1-2598-4104-b1b9-89dea126df97": {
+      "id": "45043cc1-2598-4104-b1b9-89dea126df97",
+      "data": {
+        "type": "Decision",
+        "name": "Commission Balance less than $5",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"No\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"b1521be8-bc7c-420e-b817-897340244d7a\", \"BranchName\": \"No\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"2c348b3e-265b-4f2c-843d-2da50d0a0e58\", \"BranchName\": \"Yes\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "3e7c9eed-b377-4999-ae37-a18bd8244e69": {
+      "id": "3e7c9eed-b377-4999-ae37-a18bd8244e69",
+      "data": {
+        "type": "General",
+        "name": "Negative Commission",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "a81a9b0b-f55c-4cdd-9d48-7fa7ac76f607",
+        "branchType": "output",
+        "branchId": "a81a9b0b-f55c-4cdd-9d48-7fa7ac76f607-output"
+      },
+      "target": {
+        "taskId": "e8a8eb6e-ff41-4f28-9f80-40c3e40baaa0",
+        "branchType": "input",
+        "branchId": "e8a8eb6e-ff41-4f28-9f80-40c3e40baaa0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e8a8eb6e-ff41-4f28-9f80-40c3e40baaa0",
+        "branchType": "output",
+        "branchId": "e8a8eb6e-ff41-4f28-9f80-40c3e40baaa0-output"
+      },
+      "target": {
+        "taskId": "2a3595bb-3de2-407a-a78b-d95f6aaa6256",
+        "branchType": "input",
+        "branchId": "2a3595bb-3de2-407a-a78b-d95f6aaa6256-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2a3595bb-3de2-407a-a78b-d95f6aaa6256",
+        "branchType": "output",
+        "branchId": "2a3595bb-3de2-407a-a78b-d95f6aaa6256-output"
+      },
+      "target": {
+        "taskId": "ebfe7365-e9e2-4500-804e-c67b094bbc93",
+        "branchType": "input",
+        "branchId": "ebfe7365-e9e2-4500-804e-c67b094bbc93-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "ebfe7365-e9e2-4500-804e-c67b094bbc93",
+        "branchType": "output",
+        "branchId": "ebfe7365-e9e2-4500-804e-c67b094bbc93-output"
+      },
+      "target": {
+        "taskId": "c0d9abe0-7671-4f85-a11d-8e077f346a13",
+        "branchType": "input",
+        "branchId": "c0d9abe0-7671-4f85-a11d-8e077f346a13-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2846aa57-734c-4a80-ad9f-02b4b96e470b",
+        "branchType": "output",
+        "branchId": "2846aa57-734c-4a80-ad9f-02b4b96e470b-output"
+      },
+      "target": {
+        "taskId": "5149b804-8b0d-4bff-8b01-d01d336a8fc1",
+        "branchType": "input",
+        "branchId": "5149b804-8b0d-4bff-8b01-d01d336a8fc1-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2846aa57-734c-4a80-ad9f-02b4b96e470b",
+        "branchType": "output",
+        "branchId": "2846aa57-734c-4a80-ad9f-02b4b96e470b-output"
+      },
+      "target": {
+        "taskId": "c0d9abe0-7671-4f85-a11d-8e077f346a13",
+        "branchType": "input",
+        "branchId": "c0d9abe0-7671-4f85-a11d-8e077f346a13-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "c0d9abe0-7671-4f85-a11d-8e077f346a13",
+        "branchType": "output",
+        "branchId": "c0d9abe0-7671-4f85-a11d-8e077f346a13-output"
+      },
+      "target": {
+        "taskId": "4485e1e5-6e9b-49e2-8cad-83ff89628faa",
+        "branchType": "input",
+        "branchId": "4485e1e5-6e9b-49e2-8cad-83ff89628faa-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "15d602c1-3407-4a80-a3e8-1bbf41b71c5d",
+        "branchType": "output",
+        "branchId": "15d602c1-3407-4a80-a3e8-1bbf41b71c5d-output"
+      },
+      "target": {
+        "taskId": "e9631e4b-4152-4ec0-8d45-d0b762b364ba",
+        "branchType": "input",
+        "branchId": "e9631e4b-4152-4ec0-8d45-d0b762b364ba-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f547f10c-cff5-4ee4-9a9e-bd3b3f5c4c9c",
+        "branchType": "output",
+        "branchId": "f547f10c-cff5-4ee4-9a9e-bd3b3f5c4c9c-output"
+      },
+      "target": {
+        "taskId": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6",
+        "branchType": "input",
+        "branchId": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6",
+        "branchType": "output",
+        "branchId": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6-output"
+      },
+      "target": {
+        "taskId": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c",
+        "branchType": "input",
+        "branchId": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6",
+        "branchType": "output",
+        "branchId": "0f5ac74f-8628-470b-bd19-b9e6eb821ea6-output"
+      },
+      "target": {
+        "taskId": "48eb3804-27a1-438d-9a38-864232dd603e",
+        "branchType": "input",
+        "branchId": "48eb3804-27a1-438d-9a38-864232dd603e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "eb1648a5-fcaf-47d2-95ea-e7a2c9bf26b9",
+        "branchType": "output",
+        "branchId": "eb1648a5-fcaf-47d2-95ea-e7a2c9bf26b9-output"
+      },
+      "target": {
+        "taskId": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c",
+        "branchType": "input",
+        "branchId": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "eb1648a5-fcaf-47d2-95ea-e7a2c9bf26b9",
+        "branchType": "output",
+        "branchId": "eb1648a5-fcaf-47d2-95ea-e7a2c9bf26b9-output"
+      },
+      "target": {
+        "taskId": "a5a0df5b-6570-4e99-be6e-b8f3bac5b0de",
+        "branchType": "input",
+        "branchId": "a5a0df5b-6570-4e99-be6e-b8f3bac5b0de-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bef3dd2d-f9ad-41b4-abd2-1f9eaa1c2058",
+        "branchType": "output",
+        "branchId": "bef3dd2d-f9ad-41b4-abd2-1f9eaa1c2058-output"
+      },
+      "target": {
+        "taskId": "f72f6f3b-38ca-4440-9091-1513d9cf0dac",
+        "branchType": "input",
+        "branchId": "f72f6f3b-38ca-4440-9091-1513d9cf0dac-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f72f6f3b-38ca-4440-9091-1513d9cf0dac",
+        "branchType": "output",
+        "branchId": "f72f6f3b-38ca-4440-9091-1513d9cf0dac-output"
+      },
+      "target": {
+        "taskId": "92403359-36bf-4b4b-8710-76f83d8d09ea",
+        "branchType": "input",
+        "branchId": "92403359-36bf-4b4b-8710-76f83d8d09ea-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bef3dd2d-f9ad-41b4-abd2-1f9eaa1c2058",
+        "branchType": "output",
+        "branchId": "bef3dd2d-f9ad-41b4-abd2-1f9eaa1c2058-output"
+      },
+      "target": {
+        "taskId": "ad1d75e4-a96e-40e4-ad50-725fca039c48",
+        "branchType": "input",
+        "branchId": "ad1d75e4-a96e-40e4-ad50-725fca039c48-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2bfd21d9-da7c-481b-aeb6-d786fbe7fb97",
+        "branchType": "output",
+        "branchId": "2bfd21d9-da7c-481b-aeb6-d786fbe7fb97-output"
+      },
+      "target": {
+        "taskId": "07765472-c51e-4bf1-8b29-c2c0f7188eef",
+        "branchType": "input",
+        "branchId": "07765472-c51e-4bf1-8b29-c2c0f7188eef-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2bfd21d9-da7c-481b-aeb6-d786fbe7fb97",
+        "branchType": "output",
+        "branchId": "2bfd21d9-da7c-481b-aeb6-d786fbe7fb97-output"
+      },
+      "target": {
+        "taskId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278",
+        "branchType": "input",
+        "branchId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278",
+        "branchType": "output",
+        "branchId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278-output"
+      },
+      "target": {
+        "taskId": "778edfaa-f0c5-465e-b9ca-b0995220bb83",
+        "branchType": "input",
+        "branchId": "778edfaa-f0c5-465e-b9ca-b0995220bb83-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278",
+        "branchType": "output",
+        "branchId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278-output"
+      },
+      "target": {
+        "taskId": "b45b3d00-bf43-4eca-baa4-0a83bb9c4889",
+        "branchType": "input",
+        "branchId": "b45b3d00-bf43-4eca-baa4-0a83bb9c4889-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "31cf4c9c-4b8f-4a20-a273-cf36b17ddd4c",
+        "branchType": "output",
+        "branchId": "31cf4c9c-4b8f-4a20-a273-cf36b17ddd4c-output"
+      },
+      "target": {
+        "taskId": "83aa3475-9728-4ae8-8724-518950faef9f",
+        "branchType": "input",
+        "branchId": "83aa3475-9728-4ae8-8724-518950faef9f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "570a9b76-18e4-4ed4-ab0b-77f911e16c89",
+        "branchType": "output",
+        "branchId": "570a9b76-18e4-4ed4-ab0b-77f911e16c89-output"
+      },
+      "target": {
+        "taskId": "1343bf74-b625-4cc7-b3bc-9f85507f3e62",
+        "branchType": "input",
+        "branchId": "1343bf74-b625-4cc7-b3bc-9f85507f3e62-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e0f0a5f9-d5e5-46a4-b2f8-4db6b6a286dd",
+        "branchType": "output",
+        "branchId": "e0f0a5f9-d5e5-46a4-b2f8-4db6b6a286dd-output"
+      },
+      "target": {
+        "taskId": "366c7a00-1046-4e83-987b-9611cf5d79ad",
+        "branchType": "input",
+        "branchId": "366c7a00-1046-4e83-987b-9611cf5d79ad-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "778edfaa-f0c5-465e-b9ca-b0995220bb83",
+        "branchType": "output",
+        "branchId": "778edfaa-f0c5-465e-b9ca-b0995220bb83-output"
+      },
+      "target": {
+        "taskId": "4597563d-be6a-40e6-a15d-c951786e74cd",
+        "branchType": "input",
+        "branchId": "4597563d-be6a-40e6-a15d-c951786e74cd-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "31cf4c9c-4b8f-4a20-a273-cf36b17ddd4c",
+        "branchType": "output",
+        "branchId": "31cf4c9c-4b8f-4a20-a273-cf36b17ddd4c-output"
+      },
+      "target": {
+        "taskId": "92534cbe-d780-4ac6-ad0b-01d51268122e",
+        "branchType": "input",
+        "branchId": "92534cbe-d780-4ac6-ad0b-01d51268122e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "570a9b76-18e4-4ed4-ab0b-77f911e16c89",
+        "branchType": "output",
+        "branchId": "570a9b76-18e4-4ed4-ab0b-77f911e16c89-output"
+      },
+      "target": {
+        "taskId": "28bab7bf-c3bd-4e70-b7e3-731b2427dc44",
+        "branchType": "input",
+        "branchId": "28bab7bf-c3bd-4e70-b7e3-731b2427dc44-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "dd4db015-d0f3-427b-8051-b9169ac739e4",
+        "branchType": "output",
+        "branchId": "dd4db015-d0f3-427b-8051-b9169ac739e4-output"
+      },
+      "target": {
+        "taskId": "cb25ed8c-b924-4fa0-be4e-beaf0803b5cb",
+        "branchType": "input",
+        "branchId": "cb25ed8c-b924-4fa0-be4e-beaf0803b5cb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d25c13f3-3672-483d-a68e-c4b06018ae9d",
+        "branchType": "output",
+        "branchId": "d25c13f3-3672-483d-a68e-c4b06018ae9d-output"
+      },
+      "target": {
+        "taskId": "9397b2b6-d06f-4400-b969-a4cea05bc38a",
+        "branchType": "input",
+        "branchId": "9397b2b6-d06f-4400-b969-a4cea05bc38a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d25c13f3-3672-483d-a68e-c4b06018ae9d",
+        "branchType": "output",
+        "branchId": "d25c13f3-3672-483d-a68e-c4b06018ae9d-output"
+      },
+      "target": {
+        "taskId": "65a17ce7-112c-453d-af6c-9ddc0eb7c202",
+        "branchType": "input",
+        "branchId": "65a17ce7-112c-453d-af6c-9ddc0eb7c202-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9397b2b6-d06f-4400-b969-a4cea05bc38a",
+        "branchType": "output",
+        "branchId": "9397b2b6-d06f-4400-b969-a4cea05bc38a-output"
+      },
+      "target": {
+        "taskId": "16ee844c-bc4a-44fb-b874-22d5d07e9d4d",
+        "branchType": "input",
+        "branchId": "16ee844c-bc4a-44fb-b874-22d5d07e9d4d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "86015e9b-acbf-452d-9cdc-0370d734361a",
+        "branchType": "output",
+        "branchId": "86015e9b-acbf-452d-9cdc-0370d734361a-output"
+      },
+      "target": {
+        "taskId": "5d8fff8c-8947-4539-9a7e-08d4a99ba0d7",
+        "branchType": "input",
+        "branchId": "5d8fff8c-8947-4539-9a7e-08d4a99ba0d7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "86015e9b-acbf-452d-9cdc-0370d734361a",
+        "branchType": "output",
+        "branchId": "86015e9b-acbf-452d-9cdc-0370d734361a-output"
+      },
+      "target": {
+        "taskId": "bdb85b5c-fd1b-4a17-830a-18a5bc38d4f6",
+        "branchType": "input",
+        "branchId": "bdb85b5c-fd1b-4a17-830a-18a5bc38d4f6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "21a8fc97-dffd-4956-85d8-2436a9718f0f",
+        "branchType": "output",
+        "branchId": "21a8fc97-dffd-4956-85d8-2436a9718f0f-output"
+      },
+      "target": {
+        "taskId": "e70bf4f5-ccc0-455c-a54d-293f4162ce79",
+        "branchType": "input",
+        "branchId": "e70bf4f5-ccc0-455c-a54d-293f4162ce79-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9ecf7d6c-b10b-4506-8280-ad7f75a13845",
+        "branchType": "output",
+        "branchId": "9ecf7d6c-b10b-4506-8280-ad7f75a13845-output"
+      },
+      "target": {
+        "taskId": "bdb5530d-a618-42ce-9e33-83caab221a1f",
+        "branchType": "input",
+        "branchId": "bdb5530d-a618-42ce-9e33-83caab221a1f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "bdb5530d-a618-42ce-9e33-83caab221a1f",
+        "branchType": "output",
+        "branchId": "bdb5530d-a618-42ce-9e33-83caab221a1f-output"
+      },
+      "target": {
+        "taskId": "e5c6b826-1b23-49b9-befd-d9f5f9aaf94f",
+        "branchType": "input",
+        "branchId": "e5c6b826-1b23-49b9-befd-d9f5f9aaf94f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e5c6b826-1b23-49b9-befd-d9f5f9aaf94f",
+        "branchType": "output",
+        "branchId": "e5c6b826-1b23-49b9-befd-d9f5f9aaf94f-output"
+      },
+      "target": {
+        "taskId": "cc3d1396-b7a9-48ba-929e-18eb16f45ac2",
+        "branchType": "input",
+        "branchId": "cc3d1396-b7a9-48ba-929e-18eb16f45ac2-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e086c5ea-6e1e-4827-bf12-f1cc9aa9da00",
+        "branchType": "output",
+        "branchId": "e086c5ea-6e1e-4827-bf12-f1cc9aa9da00-output"
+      },
+      "target": {
+        "taskId": "6b615840-40e2-4599-9d75-321989470255",
+        "branchType": "input",
+        "branchId": "6b615840-40e2-4599-9d75-321989470255-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6b615840-40e2-4599-9d75-321989470255",
+        "branchType": "output",
+        "branchId": "6b615840-40e2-4599-9d75-321989470255-output"
+      },
+      "target": {
+        "taskId": "8d59eaaa-95f3-4bea-be76-123b5bc8afe7",
+        "branchType": "input",
+        "branchId": "8d59eaaa-95f3-4bea-be76-123b5bc8afe7-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8d59eaaa-95f3-4bea-be76-123b5bc8afe7",
+        "branchType": "output",
+        "branchId": "8d59eaaa-95f3-4bea-be76-123b5bc8afe7-output"
+      },
+      "target": {
+        "taskId": "9284e3cf-30f3-4564-acd2-0ee08a61aa93",
+        "branchType": "input",
+        "branchId": "9284e3cf-30f3-4564-acd2-0ee08a61aa93-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9d529f7d-98f4-45bf-938e-e14887dedc2a",
+        "branchType": "output",
+        "branchId": "9d529f7d-98f4-45bf-938e-e14887dedc2a-output"
+      },
+      "target": {
+        "taskId": "9a87e9ed-39e7-456a-82ce-f08bab814bcb",
+        "branchType": "input",
+        "branchId": "9a87e9ed-39e7-456a-82ce-f08bab814bcb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "9a87e9ed-39e7-456a-82ce-f08bab814bcb",
+        "branchType": "output",
+        "branchId": "9a87e9ed-39e7-456a-82ce-f08bab814bcb-output"
+      },
+      "target": {
+        "taskId": "f57be93d-a65c-46a4-a6b7-713304a6c6ac",
+        "branchType": "input",
+        "branchId": "f57be93d-a65c-46a4-a6b7-713304a6c6ac-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "84ab260d-4a69-4bd7-ac02-26602937fd66",
+        "branchType": "output",
+        "branchId": "84ab260d-4a69-4bd7-ac02-26602937fd66-output"
+      },
+      "target": {
+        "taskId": "84af50a0-e2ec-449c-a33d-654f9aab825c",
+        "branchType": "input",
+        "branchId": "84af50a0-e2ec-449c-a33d-654f9aab825c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "84af50a0-e2ec-449c-a33d-654f9aab825c",
+        "branchType": "output",
+        "branchId": "84af50a0-e2ec-449c-a33d-654f9aab825c-output"
+      },
+      "target": {
+        "taskId": "85ff9a72-7a82-42f7-a1de-8b78a3ba5b48",
+        "branchType": "input",
+        "branchId": "85ff9a72-7a82-42f7-a1de-8b78a3ba5b48-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e990c6ec-0a65-48b4-945a-ba4cb8217da7",
+        "branchType": "output",
+        "branchId": "e990c6ec-0a65-48b4-945a-ba4cb8217da7-output"
+      },
+      "target": {
+        "taskId": "6446a35b-e329-4756-86c2-a7f89bc26481",
+        "branchType": "input",
+        "branchId": "6446a35b-e329-4756-86c2-a7f89bc26481-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6e29cfc1-dd91-4445-ad0c-33f7881678f6",
+        "branchType": "output",
+        "branchId": "6e29cfc1-dd91-4445-ad0c-33f7881678f6-output"
+      },
+      "target": {
+        "taskId": "d0cf2de1-68f1-4536-8675-6d8b74335a60",
+        "branchType": "input",
+        "branchId": "d0cf2de1-68f1-4536-8675-6d8b74335a60-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "49fcec5b-f32f-4dcf-8ad3-8e08157fb930",
+        "branchType": "output",
+        "branchId": "49fcec5b-f32f-4dcf-8ad3-8e08157fb930-output"
+      },
+      "target": {
+        "taskId": "6cce22b6-3710-4429-a6ce-a3a60ed4e4b6",
+        "branchType": "input",
+        "branchId": "6cce22b6-3710-4429-a6ce-a3a60ed4e4b6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5df4e191-572e-4cb0-8a57-1a105d5ea1dd",
+        "branchType": "output",
+        "branchId": "5df4e191-572e-4cb0-8a57-1a105d5ea1dd-output"
+      },
+      "target": {
+        "taskId": "c33ae3b7-0bee-4c56-b651-075f850b6c29",
+        "branchType": "input",
+        "branchId": "c33ae3b7-0bee-4c56-b651-075f850b6c29-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fc7d1177-3575-466d-8b16-45261b9ddcf5",
+        "branchType": "output",
+        "branchId": "fc7d1177-3575-466d-8b16-45261b9ddcf5-output"
+      },
+      "target": {
+        "taskId": "4fec13af-92de-4fd0-a8d6-7398e0441520",
+        "branchType": "input",
+        "branchId": "4fec13af-92de-4fd0-a8d6-7398e0441520-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e59a6517-d546-454f-9561-31af095926af",
+        "branchType": "output",
+        "branchId": "e59a6517-d546-454f-9561-31af095926af-output"
+      },
+      "target": {
+        "taskId": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba",
+        "branchType": "input",
+        "branchId": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba",
+        "branchType": "output",
+        "branchId": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba-output"
+      },
+      "target": {
+        "taskId": "f3437229-7ca1-450e-ab03-b53ace558d4f",
+        "branchType": "input",
+        "branchId": "f3437229-7ca1-450e-ab03-b53ace558d4f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f3437229-7ca1-450e-ab03-b53ace558d4f",
+        "branchType": "output",
+        "branchId": "f3437229-7ca1-450e-ab03-b53ace558d4f-output"
+      },
+      "target": {
+        "taskId": "c924423e-ea89-43f7-9f07-bf10d28029ed",
+        "branchType": "input",
+        "branchId": "c924423e-ea89-43f7-9f07-bf10d28029ed-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba",
+        "branchType": "output",
+        "branchId": "b764cc3a-cb19-41b1-bdcc-dee93bbee9ba-output"
+      },
+      "target": {
+        "taskId": "17fff240-2a48-435a-894d-c14483d6cd5b",
+        "branchType": "input",
+        "branchId": "17fff240-2a48-435a-894d-c14483d6cd5b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f3437229-7ca1-450e-ab03-b53ace558d4f",
+        "branchType": "output",
+        "branchId": "f3437229-7ca1-450e-ab03-b53ace558d4f-output"
+      },
+      "target": {
+        "taskId": "4c23b7f2-5a25-4b37-af55-750d835534b3",
+        "branchType": "input",
+        "branchId": "4c23b7f2-5a25-4b37-af55-750d835534b3-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "98c233f3-b635-4273-a971-29199937d4cc",
+        "branchType": "output",
+        "branchId": "98c233f3-b635-4273-a971-29199937d4cc-output"
+      },
+      "target": {
+        "taskId": "1dddc9f0-6776-44b8-beb4-2554de9b7f8c",
+        "branchType": "input",
+        "branchId": "1dddc9f0-6776-44b8-beb4-2554de9b7f8c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f97055e1-2a24-4679-8d1b-6dbdc96a6bb1",
+        "branchType": "output",
+        "branchId": "f97055e1-2a24-4679-8d1b-6dbdc96a6bb1-output"
+      },
+      "target": {
+        "taskId": "2d856de9-402c-4694-bf09-8c546dda65ab",
+        "branchType": "input",
+        "branchId": "2d856de9-402c-4694-bf09-8c546dda65ab-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b75f8754-c67f-427b-980a-7d83fc93128f",
+        "branchType": "output",
+        "branchId": "b75f8754-c67f-427b-980a-7d83fc93128f-output"
+      },
+      "target": {
+        "taskId": "b267afa3-4072-4039-9596-989e99677ca5",
+        "branchType": "input",
+        "branchId": "b267afa3-4072-4039-9596-989e99677ca5-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b267afa3-4072-4039-9596-989e99677ca5",
+        "branchType": "output",
+        "branchId": "b267afa3-4072-4039-9596-989e99677ca5-output"
+      },
+      "target": {
+        "taskId": "1b7633e2-a137-455b-b3d2-0fda5091a03b",
+        "branchType": "input",
+        "branchId": "1b7633e2-a137-455b-b3d2-0fda5091a03b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "86095fae-2bbc-4be3-a644-2bf4a1754626",
+        "branchType": "output",
+        "branchId": "86095fae-2bbc-4be3-a644-2bf4a1754626-output"
+      },
+      "target": {
+        "taskId": "3e7c9eed-b377-4999-ae37-a18bd8244e69",
+        "branchType": "input",
+        "branchId": "3e7c9eed-b377-4999-ae37-a18bd8244e69-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c",
+        "branchType": "output",
+        "branchId": "1241b4e4-f796-4eaf-9f0c-88c947b99a5c-output"
+      },
+      "target": {
+        "taskId": "c0d9abe0-7671-4f85-a11d-8e077f346a13",
+        "branchType": "input",
+        "branchId": "c0d9abe0-7671-4f85-a11d-8e077f346a13-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "85065722-273b-438e-985f-94a81ef6651c",
+        "branchType": "output",
+        "branchId": "85065722-273b-438e-985f-94a81ef6651c-output"
+      },
+      "target": {
+        "taskId": "520a5a30-eb78-49e8-9a25-daf4f30c4e2d",
+        "branchType": "input",
+        "branchId": "520a5a30-eb78-49e8-9a25-daf4f30c4e2d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "2abb2f1a-2c1e-4871-b0dd-e1d93eb9b9e8",
+        "branchType": "output",
+        "branchId": "2abb2f1a-2c1e-4871-b0dd-e1d93eb9b9e8-output"
+      },
+      "target": {
+        "taskId": "2846aa57-734c-4a80-ad9f-02b4b96e470b",
+        "branchType": "input",
+        "branchId": "2846aa57-734c-4a80-ad9f-02b4b96e470b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "778edfaa-f0c5-465e-b9ca-b0995220bb83",
+        "branchType": "output",
+        "branchId": "778edfaa-f0c5-465e-b9ca-b0995220bb83-output"
+      },
+      "target": {
+        "taskId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278",
+        "branchType": "input",
+        "branchId": "6e2059a1-18cb-4267-aa1a-6dc4e0296278-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d25c13f3-3672-483d-a68e-c4b06018ae9d",
+        "branchType": "output",
+        "branchId": "d25c13f3-3672-483d-a68e-c4b06018ae9d-output"
+      },
+      "target": {
+        "taskId": "778edfaa-f0c5-465e-b9ca-b0995220bb83",
+        "branchType": "input",
+        "branchId": "778edfaa-f0c5-465e-b9ca-b0995220bb83-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "f79b6716-98ee-4e8a-9e42-cd925dfc7096",
+        "branchType": "output",
+        "branchId": "f79b6716-98ee-4e8a-9e42-cd925dfc7096-output"
+      },
+      "target": {
+        "taskId": "45015042-713c-49e8-b90a-3ef6fc598a17",
+        "branchType": "input",
+        "branchId": "45015042-713c-49e8-b90a-3ef6fc598a17-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cccd5eb5-3c96-4aa8-8866-d775945fdf09",
+        "branchType": "output",
+        "branchId": "cccd5eb5-3c96-4aa8-8866-d775945fdf09-output"
+      },
+      "target": {
+        "taskId": "b034e399-782f-45f0-ab21-1b19adbf5d80",
+        "branchType": "input",
+        "branchId": "b034e399-782f-45f0-ab21-1b19adbf5d80-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "cccd5eb5-3c96-4aa8-8866-d775945fdf09",
+        "branchType": "output",
+        "branchId": "cccd5eb5-3c96-4aa8-8866-d775945fdf09-output"
+      },
+      "target": {
+        "taskId": "0e1fb5f9-2747-4b63-9ce5-a144664013d3",
+        "branchType": "input",
+        "branchId": "0e1fb5f9-2747-4b63-9ce5-a144664013d3-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "284d830b-9f3c-4055-bfd5-bf7fb34f0699",
+        "branchType": "output",
+        "branchId": "284d830b-9f3c-4055-bfd5-bf7fb34f0699-output"
+      },
+      "target": {
+        "taskId": "20e51b8b-430e-48e6-a9a0-bd95afb5dd6e",
+        "branchType": "input",
+        "branchId": "20e51b8b-430e-48e6-a9a0-bd95afb5dd6e-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e596befe-a805-4040-a56c-b284dfe1da96",
+        "branchType": "output",
+        "branchId": "e596befe-a805-4040-a56c-b284dfe1da96-output"
+      },
+      "target": {
+        "taskId": "520a5a30-eb78-49e8-9a25-daf4f30c4e2d",
+        "branchType": "input",
+        "branchId": "520a5a30-eb78-49e8-9a25-daf4f30c4e2d-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "e596befe-a805-4040-a56c-b284dfe1da96",
+        "branchType": "output",
+        "branchId": "e596befe-a805-4040-a56c-b284dfe1da96-output"
+      },
+      "target": {
+        "taskId": "7eaa65ed-a77d-4923-96c5-b44c56af247f",
+        "branchType": "input",
+        "branchId": "7eaa65ed-a77d-4923-96c5-b44c56af247f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "85065722-273b-438e-985f-94a81ef6651c",
+        "branchType": "output",
+        "branchId": "85065722-273b-438e-985f-94a81ef6651c-output"
+      },
+      "target": {
+        "taskId": "5149b804-8b0d-4bff-8b01-d01d336a8fc1",
+        "branchType": "input",
+        "branchId": "5149b804-8b0d-4bff-8b01-d01d336a8fc1-input"
+      }
+    }
+  ]
+}

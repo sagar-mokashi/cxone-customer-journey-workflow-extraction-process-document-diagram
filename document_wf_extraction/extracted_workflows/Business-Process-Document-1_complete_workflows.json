@@ -1,0 +1,237 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-03-02 13:14:42",
+    "pdf_path": "Business-Process-Document-1.pdf",
+    "total_pages": 8,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 1,
+        "batches_processed": 1,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.010084,
+        "tokens": {
+          "input": 21980,
+          "output": 1396
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 0,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 2,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 1,
+      "duplicates_removed": 1,
+      "final_count": 1,
+      "duplicate_groups": 1,
+      "llm_summary": "Workflows #0 and #1 are duplicates as they describe the same staffing process with no significant differences in step count or detail.",
+      "filter_stats": {
+        "original_count": 2,
+        "filtered_out": 0,
+        "final_count": 2,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 1297,
+        "output": 172
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            1
+          ],
+          "reason": "Workflows #0 and #1 describe the same Acme Personnel Staffing Process. Workflow #0 is text-based (16 steps), Workflow #1 is diagram-based (16 steps). There is no step count difference, so both are considered equally detailed.",
+          "best_version_index": 0,
+          "confidence": 0.95
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              1
+            ],
+            "reason": "Workflows #0 and #1 describe the same Acme Personnel Staffing Process. Workflow #0 is text-based (16 steps), Workflow #1 is diagram-based (16 steps). There is no step count difference, so both are considered equally detailed.",
+            "best_version_index": 0,
+            "confidence": 0.95
+          }
+        ],
+        "unique_workflows": [],
+        "total_original": 2,
+        "total_after_dedup": 1,
+        "summary": "Workflows #0 and #1 are duplicates as they describe the same staffing process with no significant differences in step count or detail.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 1297,
+          "output_tokens": 172
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "Acme Personnel Staffing Process",
+        "description": "This workflow outlines the end-to-end process for identifying, recruiting, and hiring qualified internal staff to fulfill Acme Corporation's operational division staffing needs through a standardized approach.",
+        "source": "text",
+        "workflow_type": "hybrid",
+        "confidence_score": 0.95,
+        "section_indicator": "Sample Business Process Document",
+        "pdf_page_range": "4-6",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Identify Staffing Need",
+            "step_type": "start",
+            "description": "Acme Corp. operational division identifies an internal staffing need and notifies Human Resources.",
+            "page_reference": "Page 4",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Request Job Details",
+            "step_type": "general",
+            "description": "Human Resources provides the operational division with a data sheet soliciting a detailed job description and a list of key skill sets needed by potential applicants.",
+            "page_reference": "Page 4",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Obtain Executive Approval",
+            "step_type": "general",
+            "description": "Human Resources receives completed data sheet and acquires approval through executive staff to solicit for candidates to fill the staffing need.",
+            "page_reference": "Page 4",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Post Solicitation",
+            "step_type": "general",
+            "description": "Human Resources posts the solicitation on existing job boards and Acme Corp. web site with detailed job description, skill sets, and application deadline date.",
+            "page_reference": "Page 4",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Compile Applications",
+            "step_type": "general",
+            "description": "Upon application deadline date, Human Resources compiles list of applications and forwards to operational division for screening.",
+            "page_reference": "Page 4",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Screen Applicants",
+            "step_type": "general",
+            "description": "Operational division screens qualified applicants and provides Human Resources with names of applicants for initial interviews.",
+            "page_reference": "Page 4",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Schedule Initial Interviews",
+            "step_type": "general",
+            "description": "Human Resources schedules interviews with candidates and operational division.",
+            "page_reference": "Page 5",
+            "next_steps": 8
+          },
+          {
+            "step_number": 8,
+            "step_name": "Notify Candidates for Second Interviews",
+            "step_type": "decision",
+            "description": "Upon completion of initial interviews, operational division notifies Human Resources of names of candidates for second interviews.",
+            "page_reference": "Page 5",
+            "next_steps": {
+              "No Qualified Candidates": 14,
+              "Qualified Candidates": 9
+            }
+          },
+          {
+            "step_number": 9,
+            "step_name": "Schedule Second Interviews",
+            "step_type": "general",
+            "description": "Human Resources Division schedules second interview with candidates and operational division.",
+            "page_reference": "Page 5",
+            "next_steps": 10
+          },
+          {
+            "step_number": 10,
+            "step_name": "Notify Selection",
+            "step_type": "general",
+            "description": "Following second interviews the operational division notifies Human Resources of its selection.",
+            "page_reference": "Page 5",
+            "next_steps": 11
+          },
+          {
+            "step_number": 11,
+            "step_name": "Send Offer Letter",
+            "step_type": "decision",
+            "description": "Human Resources notifies the selected candidate and sends the candidate an offer letter.",
+            "page_reference": "Page 5",
+            "next_steps": {
+              "Candidate Accepts Offer": 12,
+              "Candidate Rejects Offer": 15
+            }
+          },
+          {
+            "step_number": 12,
+            "step_name": "Receive Signed Offer",
+            "step_type": "general",
+            "description": "Human Resources receives the candidate's signed offer letter.",
+            "page_reference": "Page 5",
+            "next_steps": 13
+          },
+          {
+            "step_number": 13,
+            "step_name": "Create Personnel Folder",
+            "step_type": "general",
+            "description": "Human Resources initiates the creation of a new personnel folder for the candidate and schedules a start date.",
+            "page_reference": "Page 5",
+            "next_steps": 16
+          },
+          {
+            "step_number": 14,
+            "step_name": "Revise Job Description",
+            "step_type": "general",
+            "description": "In steps 8-10, if no interviewed candidates are deemed qualified, then the job description and key skill sets will be re-written by the operational division, re-submitted to Human Resources, and the Personnel Staffing Process will begin again.",
+            "page_reference": "Page 5",
+            "next_steps": 1
+          },
+          {
+            "step_number": 15,
+            "step_name": "Notify Alternate Candidate",
+            "step_type": "general",
+            "description": "In step 11, if candidate does not sign and return the offer letter, a successful alternate candidate will be notified and made an offer.",
+            "page_reference": "Page 5",
+            "next_steps": 11
+          },
+          {
+            "step_number": 16,
+            "step_name": "Process Completion",
+            "step_type": "end",
+            "description": "Personnel Staffing Process ends and new employee is handed off to New Employee Onboarding Process.",
+            "page_reference": "Page 5",
+            "next_steps": null
+          }
+        ]
+      }
+    ],
+    "diagram_based": []
+  },
+  "summary": {
+    "total_workflows": 1,
+    "text_workflows": 1,
+    "diagram_workflows": 0,
+    "total_cost": 0.010084
+  }
+}

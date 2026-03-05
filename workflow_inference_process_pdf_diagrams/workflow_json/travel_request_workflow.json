@@ -1,0 +1,516 @@
+{
+  "id": "f25bc38a-f78f-438d-9117-1081f3f1b082",
+  "name": "Business Travel Management",
+  "description": "This workflow manages the complete business travel process from initial request submission and approval through travel arrangements, booking, and final expense reconciliation upon employee return. It handles travel request reviews, quotation approvals, advance payments, accommodation/flight bookings, and expense claim processing with approval loops.",
+  "busNo": 0,
+  "version": "0.1.0",
+  "tasks": {
+    "47ab1f71-e7c5-4631-89d5-48e901db219a": {
+      "id": "47ab1f71-e7c5-4631-89d5-48e901db219a",
+      "data": {
+        "type": "Start",
+        "name": "Start",
+        "description": ""
+      },
+      "startNode": true,
+      "endNode": false
+    },
+    "40e25ae5-ad8d-4013-a3ee-356c443f307f": {
+      "id": "40e25ae5-ad8d-4013-a3ee-356c443f307f",
+      "data": {
+        "type": "General",
+        "name": "Submit Travel Request",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "6fdf57c9-da69-41c4-9be6-65abe470acd6": {
+      "id": "6fdf57c9-da69-41c4-9be6-65abe470acd6",
+      "data": {
+        "type": "General",
+        "name": "Review Travel Request",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a42c66d0-2cba-4fae-ab33-0cbc78cf1953": {
+      "id": "a42c66d0-2cba-4fae-ab33-0cbc78cf1953",
+      "data": {
+        "type": "Decision",
+        "name": "Approved?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Approved\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"fd811b1e-2f88-46a4-bd5b-8824403eb86f\", \"BranchName\": \"Approved\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"62fbb9f8-7090-4b7c-9e6f-6ddd289f9b76\", \"BranchName\": \"Rejected\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "04811658-b1af-44e1-aa72-32aeea18a00c": {
+      "id": "04811658-b1af-44e1-aa72-32aeea18a00c",
+      "data": {
+        "type": "Decision",
+        "name": "Proceed with Travel Arrangements",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Advance Payment Required\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"d9c1070b-62fd-4f24-9006-498dce99997f\", \"BranchName\": \"Advance Payment Required\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"64a01272-2a7a-4213-9118-5504cddedf9f\", \"BranchName\": \"Accommodation and flight Request\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "b037d4da-a3a4-4e58-b032-a030745720eb": {
+      "id": "b037d4da-a3a4-4e58-b032-a030745720eb",
+      "data": {
+        "type": "General",
+        "name": "Send Rejection Notice",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "eb8fe93a-b2f1-4776-81e4-2cc80a377db0": {
+      "id": "eb8fe93a-b2f1-4776-81e4-2cc80a377db0",
+      "data": {
+        "type": "General",
+        "name": "Request Canceled",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a096f46c-ef4c-44c6-a191-f0fd397b0c68": {
+      "id": "a096f46c-ef4c-44c6-a191-f0fd397b0c68",
+      "data": {
+        "type": "General",
+        "name": "Evaluating Quotation",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "10e3ff5e-650e-4610-900d-9ebd147740ca": {
+      "id": "10e3ff5e-650e-4610-900d-9ebd147740ca",
+      "data": {
+        "type": "Decision",
+        "name": "Quotation approval",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Approved\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"634d59ab-cdd5-4239-865d-c9f820b5f1cc\", \"BranchName\": \"Approved\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"dc66b269-67f5-41bf-bbb4-cd5ea38097a9\", \"BranchName\": \"Modify\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "19a56725-1d59-4025-b2f0-6ca5e124da5a": {
+      "id": "19a56725-1d59-4025-b2f0-6ca5e124da5a",
+      "data": {
+        "type": "General",
+        "name": "Sending accommodation and flight information",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "93554194-22a8-40ca-9e61-ac2ac0dcef73": {
+      "id": "93554194-22a8-40ca-9e61-ac2ac0dcef73",
+      "data": {
+        "type": "General",
+        "name": "Providing Travel Advance",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "a703e550-0b74-4eaa-a807-87e3e7976f85": {
+      "id": "a703e550-0b74-4eaa-a807-87e3e7976f85",
+      "data": {
+        "type": "Decision",
+        "name": "Finalize Travel Details",
+        "description": "",
+        "inputs": []
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "81f85c69-4b4b-4049-9126-bc58be4770f5": {
+      "id": "81f85c69-4b4b-4049-9126-bc58be4770f5",
+      "data": {
+        "type": "General",
+        "name": "Wait for Employee Return",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "17064cc5-df1d-4a25-a400-9374c92b943b": {
+      "id": "17064cc5-df1d-4a25-a400-9374c92b943b",
+      "data": {
+        "type": "General",
+        "name": "Request Expenses breakdown",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0": {
+      "id": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0",
+      "data": {
+        "type": "General",
+        "name": "Registering trip expenses",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "8e01402c-bb6d-43d8-bbf3-93ace26bd837": {
+      "id": "8e01402c-bb6d-43d8-bbf3-93ace26bd837",
+      "data": {
+        "type": "General",
+        "name": "Submission of Expense receipts",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "d5be3e04-ed09-400f-b808-f73329292204": {
+      "id": "d5be3e04-ed09-400f-b808-f73329292204",
+      "data": {
+        "type": "General",
+        "name": "Evaluating Expenses",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "bebf00bf-b149-4d5e-8613-d728102acec8": {
+      "id": "bebf00bf-b149-4d5e-8613-d728102acec8",
+      "data": {
+        "type": "Decision",
+        "name": "Were expenses approved?",
+        "description": "",
+        "inputs": [
+          {
+            "name": "conditions",
+            "value": "[{\"Expressions\": [{\"LogicalOperator\": null, \"Field\": \"\", \"IsValue1Mapped\": false, \"ValueType\": \"String\", \"Operator\": \"equals\", \"Value\": \"Approved\", \"IsValue2Mapped\": false}], \"Branch\": {\"BranchId\": \"58a6b490-1255-4d26-9b8a-70fc8685389c\", \"BranchName\": \"Approved\"}}]"
+          },
+          {
+            "name": "defaultBranch",
+            "value": "{\"BranchId\": \"39b7727a-3ceb-42b1-a1a9-67435f61bf45\", \"BranchName\": \"Adjustment Required\"}"
+          }
+        ]
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "97c6c935-035d-46b0-9156-69dbe1522015": {
+      "id": "97c6c935-035d-46b0-9156-69dbe1522015",
+      "data": {
+        "type": "General",
+        "name": "Travel finished",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": false
+    },
+    "017382e9-1fe0-4f5f-8417-f13571c2d680": {
+      "id": "017382e9-1fe0-4f5f-8417-f13571c2d680",
+      "data": {
+        "type": "General",
+        "name": "Booking accommodation and airline tickets",
+        "description": ""
+      },
+      "startNode": false,
+      "endNode": true
+    }
+  },
+  "connections": [
+    {
+      "source": {
+        "taskId": "47ab1f71-e7c5-4631-89d5-48e901db219a",
+        "branchType": "output",
+        "branchId": "47ab1f71-e7c5-4631-89d5-48e901db219a-output"
+      },
+      "target": {
+        "taskId": "40e25ae5-ad8d-4013-a3ee-356c443f307f",
+        "branchType": "input",
+        "branchId": "40e25ae5-ad8d-4013-a3ee-356c443f307f-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "40e25ae5-ad8d-4013-a3ee-356c443f307f",
+        "branchType": "output",
+        "branchId": "40e25ae5-ad8d-4013-a3ee-356c443f307f-output"
+      },
+      "target": {
+        "taskId": "6fdf57c9-da69-41c4-9be6-65abe470acd6",
+        "branchType": "input",
+        "branchId": "6fdf57c9-da69-41c4-9be6-65abe470acd6-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "6fdf57c9-da69-41c4-9be6-65abe470acd6",
+        "branchType": "output",
+        "branchId": "6fdf57c9-da69-41c4-9be6-65abe470acd6-output"
+      },
+      "target": {
+        "taskId": "a42c66d0-2cba-4fae-ab33-0cbc78cf1953",
+        "branchType": "input",
+        "branchId": "a42c66d0-2cba-4fae-ab33-0cbc78cf1953-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "fd811b1e-2f88-46a4-bd5b-8824403eb86f",
+        "branchType": "output",
+        "branchId": "fd811b1e-2f88-46a4-bd5b-8824403eb86f-output"
+      },
+      "target": {
+        "taskId": "04811658-b1af-44e1-aa72-32aeea18a00c",
+        "branchType": "input",
+        "branchId": "04811658-b1af-44e1-aa72-32aeea18a00c-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "62fbb9f8-7090-4b7c-9e6f-6ddd289f9b76",
+        "branchType": "output",
+        "branchId": "62fbb9f8-7090-4b7c-9e6f-6ddd289f9b76-output"
+      },
+      "target": {
+        "taskId": "b037d4da-a3a4-4e58-b032-a030745720eb",
+        "branchType": "input",
+        "branchId": "b037d4da-a3a4-4e58-b032-a030745720eb-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "b037d4da-a3a4-4e58-b032-a030745720eb",
+        "branchType": "output",
+        "branchId": "b037d4da-a3a4-4e58-b032-a030745720eb-output"
+      },
+      "target": {
+        "taskId": "eb8fe93a-b2f1-4776-81e4-2cc80a377db0",
+        "branchType": "input",
+        "branchId": "eb8fe93a-b2f1-4776-81e4-2cc80a377db0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d9c1070b-62fd-4f24-9006-498dce99997f",
+        "branchType": "output",
+        "branchId": "d9c1070b-62fd-4f24-9006-498dce99997f-output"
+      },
+      "target": {
+        "taskId": "a096f46c-ef4c-44c6-a191-f0fd397b0c68",
+        "branchType": "input",
+        "branchId": "a096f46c-ef4c-44c6-a191-f0fd397b0c68-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d9c1070b-62fd-4f24-9006-498dce99997f",
+        "branchType": "output",
+        "branchId": "d9c1070b-62fd-4f24-9006-498dce99997f-output"
+      },
+      "target": {
+        "taskId": "93554194-22a8-40ca-9e61-ac2ac0dcef73",
+        "branchType": "input",
+        "branchId": "93554194-22a8-40ca-9e61-ac2ac0dcef73-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "64a01272-2a7a-4213-9118-5504cddedf9f",
+        "branchType": "output",
+        "branchId": "64a01272-2a7a-4213-9118-5504cddedf9f-output"
+      },
+      "target": {
+        "taskId": "017382e9-1fe0-4f5f-8417-f13571c2d680",
+        "branchType": "input",
+        "branchId": "017382e9-1fe0-4f5f-8417-f13571c2d680-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "a096f46c-ef4c-44c6-a191-f0fd397b0c68",
+        "branchType": "output",
+        "branchId": "a096f46c-ef4c-44c6-a191-f0fd397b0c68-output"
+      },
+      "target": {
+        "taskId": "10e3ff5e-650e-4610-900d-9ebd147740ca",
+        "branchType": "input",
+        "branchId": "10e3ff5e-650e-4610-900d-9ebd147740ca-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "634d59ab-cdd5-4239-865d-c9f820b5f1cc",
+        "branchType": "output",
+        "branchId": "634d59ab-cdd5-4239-865d-c9f820b5f1cc-output"
+      },
+      "target": {
+        "taskId": "19a56725-1d59-4025-b2f0-6ca5e124da5a",
+        "branchType": "input",
+        "branchId": "19a56725-1d59-4025-b2f0-6ca5e124da5a-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "19a56725-1d59-4025-b2f0-6ca5e124da5a",
+        "branchType": "output",
+        "branchId": "19a56725-1d59-4025-b2f0-6ca5e124da5a-output"
+      },
+      "target": {
+        "taskId": "a703e550-0b74-4eaa-a807-87e3e7976f85",
+        "branchType": "input",
+        "branchId": "a703e550-0b74-4eaa-a807-87e3e7976f85-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "93554194-22a8-40ca-9e61-ac2ac0dcef73",
+        "branchType": "output",
+        "branchId": "93554194-22a8-40ca-9e61-ac2ac0dcef73-output"
+      },
+      "target": {
+        "taskId": "a703e550-0b74-4eaa-a807-87e3e7976f85",
+        "branchType": "input",
+        "branchId": "a703e550-0b74-4eaa-a807-87e3e7976f85-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "017382e9-1fe0-4f5f-8417-f13571c2d680",
+        "branchType": "output",
+        "branchId": "017382e9-1fe0-4f5f-8417-f13571c2d680-output"
+      },
+      "target": {
+        "taskId": "a703e550-0b74-4eaa-a807-87e3e7976f85",
+        "branchType": "input",
+        "branchId": "a703e550-0b74-4eaa-a807-87e3e7976f85-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "81f85c69-4b4b-4049-9126-bc58be4770f5",
+        "branchType": "output",
+        "branchId": "81f85c69-4b4b-4049-9126-bc58be4770f5-output"
+      },
+      "target": {
+        "taskId": "17064cc5-df1d-4a25-a400-9374c92b943b",
+        "branchType": "input",
+        "branchId": "17064cc5-df1d-4a25-a400-9374c92b943b-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "17064cc5-df1d-4a25-a400-9374c92b943b",
+        "branchType": "output",
+        "branchId": "17064cc5-df1d-4a25-a400-9374c92b943b-output"
+      },
+      "target": {
+        "taskId": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0",
+        "branchType": "input",
+        "branchId": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0",
+        "branchType": "output",
+        "branchId": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0-output"
+      },
+      "target": {
+        "taskId": "8e01402c-bb6d-43d8-bbf3-93ace26bd837",
+        "branchType": "input",
+        "branchId": "8e01402c-bb6d-43d8-bbf3-93ace26bd837-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "8e01402c-bb6d-43d8-bbf3-93ace26bd837",
+        "branchType": "output",
+        "branchId": "8e01402c-bb6d-43d8-bbf3-93ace26bd837-output"
+      },
+      "target": {
+        "taskId": "d5be3e04-ed09-400f-b808-f73329292204",
+        "branchType": "input",
+        "branchId": "d5be3e04-ed09-400f-b808-f73329292204-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "d5be3e04-ed09-400f-b808-f73329292204",
+        "branchType": "output",
+        "branchId": "d5be3e04-ed09-400f-b808-f73329292204-output"
+      },
+      "target": {
+        "taskId": "bebf00bf-b149-4d5e-8613-d728102acec8",
+        "branchType": "input",
+        "branchId": "bebf00bf-b149-4d5e-8613-d728102acec8-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "58a6b490-1255-4d26-9b8a-70fc8685389c",
+        "branchType": "output",
+        "branchId": "58a6b490-1255-4d26-9b8a-70fc8685389c-output"
+      },
+      "target": {
+        "taskId": "97c6c935-035d-46b0-9156-69dbe1522015",
+        "branchType": "input",
+        "branchId": "97c6c935-035d-46b0-9156-69dbe1522015-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "dc66b269-67f5-41bf-bbb4-cd5ea38097a9",
+        "branchType": "output",
+        "branchId": "dc66b269-67f5-41bf-bbb4-cd5ea38097a9-output"
+      },
+      "target": {
+        "taskId": "a703e550-0b74-4eaa-a807-87e3e7976f85",
+        "branchType": "input",
+        "branchId": "a703e550-0b74-4eaa-a807-87e3e7976f85-input"
+      }
+    },
+    {
+      "source": {
+        "taskId": "39b7727a-3ceb-42b1-a1a9-67435f61bf45",
+        "branchType": "output",
+        "branchId": "39b7727a-3ceb-42b1-a1a9-67435f61bf45-output"
+      },
+      "target": {
+        "taskId": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0",
+        "branchType": "input",
+        "branchId": "5dfd35e2-2992-42e6-a0d1-dabfb9f60cf0-input"
+      }
+    }
+  ]
+}

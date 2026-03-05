@@ -1,0 +1,412 @@
+{
+  "extraction_metadata": {
+    "timestamp": "2026-02-26 12:03:33",
+    "pdf_path": "Business-Process-Analysis-Workflow-Template.pdf",
+    "total_pages": 41,
+    "extraction_phases": {
+      "phase_1_text": {
+        "enabled": true,
+        "workflows_found": 2,
+        "batches_processed": 3,
+        "model_used": "us.amazon.nova-2-omni-v1:0",
+        "cost": 0.0376645,
+        "tokens": {
+          "input": 110790,
+          "output": 1771
+        }
+      },
+      "phase_2_diagram": {
+        "enabled": true,
+        "workflows_found": 1,
+        "method": "3-stage diagram extraction"
+      }
+    },
+    "deduplication": {
+      "method": "llm_batch_with_filter",
+      "model": "us.amazon.nova-lite-v1:0",
+      "original_count": 6,
+      "filtered_count": 0,
+      "duplicates_removed_by_filter": 0,
+      "duplicates_removed_by_llm": 3,
+      "duplicates_removed": 3,
+      "final_count": 3,
+      "duplicate_groups": 2,
+      "llm_summary": "Identified two groups of duplicate workflows. The first group includes three workflows describing the PBHCI referral intake and screening process, with the text-based workflow selected as the best version. The second group includes two workflows describing the patient intake process for warm transfer, with the diagram-based workflow selected as the best version due to its potentially better detail despite fewer steps.",
+      "filter_stats": {
+        "original_count": 6,
+        "filtered_out": 0,
+        "final_count": 6,
+        "reason": "min_steps=3",
+        "removed_details": []
+      },
+      "tokens": {
+        "input": 1887,
+        "output": 371
+      },
+      "duplicate_groups_detail": [
+        {
+          "workflow_indices": [
+            0,
+            2,
+            4
+          ],
+          "reason": "All three describe the PBHCI referral intake and screening process. Workflow #0 is text-based (11 steps), Workflow #2 is diagram (9 steps), Workflow #4 is diagram (13 steps). Text workflow #0 has 18% more steps than diagram #2, and 17% less steps than diagram #4. Since differences are <20%, selecting TEXT version #0 (more detailed text).",
+          "best_version_index": 0,
+          "confidence": 0.95
+        },
+        {
+          "workflow_indices": [
+            3,
+            5
+          ],
+          "reason": "Both describe the patient intake process for warm transfer. Workflow #3 is text-based (26 steps), Workflow #5 is diagram (13 steps). Text workflow #3 has 100% more steps than diagram #5. Since difference is >=30%, selecting diagram #5 as it may be significantly better detailed.",
+          "best_version_index": 5,
+          "confidence": 0.9
+        }
+      ],
+      "llm_raw_response": {
+        "duplicate_groups": [
+          {
+            "workflow_indices": [
+              0,
+              2,
+              4
+            ],
+            "reason": "All three describe the PBHCI referral intake and screening process. Workflow #0 is text-based (11 steps), Workflow #2 is diagram (9 steps), Workflow #4 is diagram (13 steps). Text workflow #0 has 18% more steps than diagram #2, and 17% less steps than diagram #4. Since differences are <20%, selecting TEXT version #0 (more detailed text).",
+            "best_version_index": 0,
+            "confidence": 0.95
+          },
+          {
+            "workflow_indices": [
+              3,
+              5
+            ],
+            "reason": "Both describe the patient intake process for warm transfer. Workflow #3 is text-based (26 steps), Workflow #5 is diagram (13 steps). Text workflow #3 has 100% more steps than diagram #5. Since difference is >=30%, selecting diagram #5 as it may be significantly better detailed.",
+            "best_version_index": 5,
+            "confidence": 0.9
+          }
+        ],
+        "unique_workflows": [
+          1
+        ],
+        "total_original": 6,
+        "total_after_dedup": 4,
+        "summary": "Identified two groups of duplicate workflows. The first group includes three workflows describing the PBHCI referral intake and screening process, with the text-based workflow selected as the best version. The second group includes two workflows describing the patient intake process for warm transfer, with the diagram-based workflow selected as the best version due to its potentially better detail despite fewer steps.",
+        "_llm_metadata": {
+          "model": "us.amazon.nova-lite-v1:0",
+          "input_tokens": 1887,
+          "output_tokens": 371
+        }
+      }
+    }
+  },
+  "workflows": {
+    "text_based": [
+      {
+        "workflow_name": "PBHCI referral intake and screening process",
+        "description": "This workflow outlines the process for handling new referrals to PBHCI (HMBA) services, including patient contact, screening, eligibility determination, and warm transfer procedures.",
+        "source": "text",
+        "confidence_score": 0.85,
+        "section_indicator": "Adult Services > New Referral to PBHCI (HMBA)",
+        "pdf_page_range": "8-16",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Evaluate patient interest and initiate referral",
+            "step_type": "start",
+            "description": "Mental Health Professional assesses patient need and interest, then refers to Wellness Educator for screening.",
+            "page_reference": "Page 14",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Contact patient for appointment scheduling",
+            "step_type": "general",
+            "description": "Wellness Educator contacts patient to determine ability to contact and schedule screening appointment.",
+            "page_reference": "Page 14",
+            "next_steps": {
+              "Able to contact": 3,
+              "Unable to contact": 7
+            }
+          },
+          {
+            "step_number": 3,
+            "step_name": "Conduct initial screening assessment",
+            "step_type": "general",
+            "description": "Wellness Educator conducts screening if patient shows for appointment and determines eligibility.",
+            "page_reference": "Page 14",
+            "next_steps": {
+              "Eligible": 4,
+              "Not Eligible": 8
+            }
+          },
+          {
+            "step_number": 4,
+            "step_name": "Accept warm transfer request",
+            "step_type": "decision",
+            "description": "Nurse Care Manager accepts warm transfer request from Wellness Educator.",
+            "page_reference": "Page 15",
+            "next_steps": {
+              "Yes": 5,
+              "No": 9
+            }
+          },
+          {
+            "step_number": 5,
+            "step_name": "Collect clinical documentation data",
+            "step_type": "general",
+            "description": "Nurse Care Manager collects NOMs, vitals, and samples as part of intake process.",
+            "page_reference": "Page 15",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Refer to primary care provider",
+            "step_type": "general",
+            "description": "Nurse Care Manager refers patient to PCP for follow-up care coordination.",
+            "page_reference": "Page 15",
+            "next_steps": {
+              "Patient shows": 10,
+              "Patient no-show": 11
+            }
+          },
+          {
+            "step_number": 7,
+            "step_name": "Handle unreachable patient scenario",
+            "step_type": "general",
+            "description": "Wellness Educator follows up on patients unable to be contacted for screening.",
+            "page_reference": "Page 14",
+            "next_steps": null
+          },
+          {
+            "step_number": 8,
+            "step_name": "Process ineligible referral outcome",
+            "step_type": "general",
+            "description": "Wellness Educator handles patients determined ineligible for PBHCI services.",
+            "page_reference": "Page 14",
+            "next_steps": null
+          },
+          {
+            "step_number": 9,
+            "step_name": "Handle rejected warm transfer",
+            "step_type": "general",
+            "description": "Nurse Care Manager processes cases where warm transfer request was declined.",
+            "page_reference": "Page 15",
+            "next_steps": null
+          },
+          {
+            "step_number": 10,
+            "step_name": "Complete patient intake session",
+            "step_type": "general",
+            "description": "Primary Care Provider conducts intake session with patient following referral.",
+            "page_reference": "Page 15",
+            "next_steps": null
+          },
+          {
+            "step_number": 11,
+            "step_name": "Address patient no-show situation",
+            "step_type": "general",
+            "description": "Nurse Care Manager handles cases where patient fails to appear for scheduled appointment.",
+            "page_reference": "Page 15",
+            "next_steps": null
+          }
+        ]
+      },
+      {
+        "workflow_name": "Facilitated workflow development process",
+        "description": "This workflow outlines the collaborative process for creating optimized business process narratives through structured facilitation and stakeholder engagement.",
+        "source": "text",
+        "confidence_score": 0.92,
+        "section_indicator": null,
+        "pdf_page_range": "21-24",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Establish facilitation protocol guidelines",
+            "step_type": "start",
+            "description": "It is very important that the facilitator be allowed to effectively moderate the discussion. Otherwise, those involved will either quickly lose sight of the task and/or strong participants will dominate the analysis.",
+            "page_reference": "Page 21",
+            "next_steps": 2
+          },
+          {
+            "step_number": 2,
+            "step_name": "Ensure decision-maker participation",
+            "step_type": "general",
+            "description": "There must be decision-makers at the table who have the authority to make changes in workflows, but the staff implementing the workflow must feel free to talk about what they actually do without fear of consequences.",
+            "page_reference": "Page 21",
+            "next_steps": 3
+          },
+          {
+            "step_number": 3,
+            "step_name": "Gather organizational input sources",
+            "step_type": "general",
+            "description": "There are many sources for input into the analysis. Policies and procedures should be updated and available. Forms, reports and billing tools should be on hand for reference.",
+            "page_reference": "Page 22",
+            "next_steps": 4
+          },
+          {
+            "step_number": 4,
+            "step_name": "Define high-level workflow processes",
+            "step_type": "general",
+            "description": "Make list of workflows around each of these five high level processes (we all do the same things): Screening, Intake, Assessment and Evaluation, Treatment, Discharge.",
+            "page_reference": "Page 23",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "Conduct initial workflow diagramming",
+            "step_type": "general",
+            "description": "The first few sessions should be kept as simple as possible, since the first task is to acquire the skill of workflow diagramming.",
+            "page_reference": "Page 23",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Validate real-world execution patterns",
+            "step_type": "general",
+            "description": "Follow staff around to see if this is what they REALLY do.",
+            "page_reference": "Page 24",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Complete comprehensive documentation",
+            "step_type": "end",
+            "description": "Avoid talking about the \"To Be\" state until you have finished the \"As Is\" snapshot, or you will waste time.",
+            "page_reference": "Page 24",
+            "next_steps": null
+          }
+        ]
+      }
+    ],
+    "diagram_based": [
+      {
+        "workflow_name": "Patient Warm Transfer Intake",
+        "description": "This workflow manages the patient intake process when a warm transfer is accepted, including collecting patient information (NOMs, vitals, samples), referring to primary care, and handling patient appointments. If the warm transfer is declined, it routes to an alternative no warm transfer workflow.",
+        "source": "diagram",
+        "source_image": "page_16_diagram.png",
+        "mermaid_code": "flowchart TD\n    A{\"Accept Warm Transfer?\"}\n    B((\"See No Warm Transfer Workflow\"))\n    C[\"5 minutes\"]\n    D[\"Collect NOMs\"]\n    E[\"Collect vitals\"]\n    F[\"Collect samples\"]\n    G((\"Refer to PCP WF\"))\n    H[\"30 minutes\"]\n    I{\"Patient Shows?\"}\n    J[\"15 minutes\"]\n    K[\"Sees patient\"]\n    L[\"No Show WF\"]\n    M[\"1-5 days\"]\n    \n    A -->|N| B\n    B --> C\n    A -->|Y| D\n    D --> E\n    E --> F\n    F --> G\n    G --> I\n    I -->|Y| K\n    I -->|N| L",
+        "mermaid_file": "page_16_diagram_mermaid.md",
+        "extraction_phase": "phase_2_diagram",
+        "workflow_steps": [
+          {
+            "step_number": 1,
+            "step_name": "Accept Warm Transfer?",
+            "step_type": "decision",
+            "description": "Accept Warm Transfer?",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "N": 2,
+              "Y": 4
+            }
+          },
+          {
+            "step_number": 1,
+            "step_name": "-5 days",
+            "step_type": "general",
+            "description": "1-5 days",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 2,
+            "step_name": "See No Warm Transfer Workflow",
+            "step_type": "general",
+            "description": "See No Warm Transfer Workflow",
+            "page_reference": "Diagram",
+            "next_steps": 5
+          },
+          {
+            "step_number": 4,
+            "step_name": "Collect NOMs",
+            "step_type": "general",
+            "description": "Collect NOMs",
+            "page_reference": "Diagram",
+            "next_steps": 5
+          },
+          {
+            "step_number": 5,
+            "step_name": "minutes",
+            "step_type": "general",
+            "description": "5 minutes",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 5,
+            "step_name": "Collect vitals",
+            "step_type": "general",
+            "description": "Collect vitals",
+            "page_reference": "Diagram",
+            "next_steps": 6
+          },
+          {
+            "step_number": 6,
+            "step_name": "Collect samples",
+            "step_type": "general",
+            "description": "Collect samples",
+            "page_reference": "Diagram",
+            "next_steps": 7
+          },
+          {
+            "step_number": 7,
+            "step_name": "Refer to PCP WF",
+            "step_type": "general",
+            "description": "Refer to PCP WF",
+            "page_reference": "Diagram",
+            "next_steps": 9
+          },
+          {
+            "step_number": 9,
+            "step_name": "Patient Shows?",
+            "step_type": "decision",
+            "description": "Patient Shows?",
+            "page_reference": "Diagram",
+            "next_steps": {
+              "Y": 11,
+              "N": 12
+            }
+          },
+          {
+            "step_number": 11,
+            "step_name": "Sees patient",
+            "step_type": "general",
+            "description": "Sees patient",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 12,
+            "step_name": "No Show WF",
+            "step_type": "general",
+            "description": "No Show WF",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 15,
+            "step_name": "minutes",
+            "step_type": "general",
+            "description": "15 minutes",
+            "page_reference": "Diagram",
+            "next_steps": null
+          },
+          {
+            "step_number": 30,
+            "step_name": "minutes",
+            "step_type": "general",
+            "description": "30 minutes",
+            "page_reference": "Diagram",
+            "next_steps": null
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "total_workflows": 3,
+    "text_workflows": 2,
+    "diagram_workflows": 1,
+    "total_cost": 0.0376645
+  }
+}
